@@ -4,6 +4,17 @@ An Agentforce "Home Advisor" for a fictional multi-brand home furnishing retaile
 
 Status: designed and generated, **not yet deployed to an org** (results come in V6).
 
+## ⚠️ Read this before you touch anything
+
+**Never push directly to `main`.** The `main` branch is NOT technically protected (GitHub's free plan does not enforce rules on private repositories), so this is a team agreement that depends on all of us.
+
+1. Create a branch: `git checkout -b feature/<short-name>`
+2. Commit and push the branch: `git push -u origin feature/<short-name>`
+3. Open a Pull Request (`gh pr create --fill` or on github.com)
+4. **Leandro reviews and approves every merge.** Do not merge your own PR.
+
+Rules of thumb: small PRs, one topic each; no passwords, tokens, auth URLs or real customer data; if `HomeAdvisor.agent` or the Apex `@InvocableVariable` names change, update both. Details in `CONTRIBUTING.md`.
+
 ## Layout
 
 | Folder or file | Content |
