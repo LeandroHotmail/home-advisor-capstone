@@ -13,6 +13,7 @@ Status: designed and generated, **not yet deployed to an org** (results come in 
 | `02 Agent Build/` | First-generation materials (V1): kept for reference |
 | `03 Technical Presentation/` | Technical walkthrough decks (V5 is current) |
 | `04 SFDX Project/` | The deployable Salesforce DX project: metadata, Apex, agent, seed data, tests |
+| `05 Previous Versions/` | Earlier versions (V1 to V4) of the HTML guide |
 
 Start with the HTML guide, then `04 SFDX Project/DEPLOY_GUIDE.md`.
 
