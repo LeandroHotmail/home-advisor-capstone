@@ -1,5 +1,7 @@
 # Contributing (Team 1, Seattle Capstone)
 
+> **Note:** `main` is **not** technically protected — GitHub's free plan does not enforce branch rules on private repositories. The branch → PR → owner-approval flow is a team agreement. Please honour it.
+
 ## Rules
 1. **Nobody pushes to `main`.** All changes go through a pull request.
 2. **The owner approves every merge.** The owner is the only code owner (`.github/CODEOWNERS`).
