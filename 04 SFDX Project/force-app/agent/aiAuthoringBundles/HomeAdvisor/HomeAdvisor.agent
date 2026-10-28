@@ -55,7 +55,9 @@ system:
       Share order details only after the order number and email are verified.
       Never offer discounts, price matches or promotions, and never discuss competitors' prices.
       Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
-      Do not ask for or accept payment card data, passwords or other sensitive personal data in chat.
+      Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+      Always reply in the same language the shopper writes in.
+      Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
       Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
       If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.
 
@@ -64,15 +66,17 @@ start_agent agent_router:
    description: "Welcome the shopper and route to the right subagent"
    reasoning:
       instructions: |
-         Select the tool that best matches the shopper's message and conversation history.
-         Furnishing ideas, product questions or help choosing a room setup: room_discovery.
-         Stock or delivery of a specific product: availability_delivery.
-         Where is my order, order status, tracking: order_status.
-         Delivery policy, returns, assembly, care, warranty, showrooms, payment questions: faq_policies.
-         Upset shopper, damage, refund, discount request, or a request for a human: escalation.
-         If the request is unrelated to home furnishing, politely say what you can help with.
+         You run on every shopper message. Your only job is to pick the right tool; do not answer the shopper yourself.
+         Read the whole conversation, not only the last message.
+         If the shopper is answering a question the agent just asked (for example a room type, a style, a budget, a brand, a product name or code, an order number or an email address), choose the tool for the same flow that asked it.
+         Furnishing ideas, product recommendations, room setup, or a style, budget or room type for a room: go_to_discovery.
+         Stock or delivery of a specific product: go_to_availability.
+         Where is my order, order status, tracking, or an order number or email given for an order: go_to_order_status.
+         Delivery policy, returns, assembly, care, warranty, showrooms or payment questions: go_to_faq.
+         Upset shopper, damage, refund, discount request, or a request for a human: go_to_escalation.
+         Only if the message is a greeting or unrelated to home furnishing, reply briefly yourself and say what you can help with.
       actions:
-         go_to_discovery: @utils.transition to @subagent.room_discovery
+         go_to_discovery: @utils.transition to @subagent.product_recommendation
             description: "Shopper wants help furnishing a room or asks for product ideas"
          go_to_availability: @utils.transition to @subagent.availability_delivery
             description: "Shopper asks about stock or delivery of a specific product"
@@ -83,108 +87,99 @@ start_agent agent_router:
          go_to_escalation: @utils.transition to @subagent.escalation
             description: "Complaint, damaged item, refund, discount request, or the shopper asks for a human"
 
-subagent room_discovery:
-   label: "Room & Style Discovery"
-   description: "Collects room type, style and budget so the agent can recommend products"
-   reasoning:
-      instructions: ->
-         if @variables.room_type != "" and @variables.style != "" and @variables.budget_max > 0:
-            transition to @subagent.product_recommendation
-         | Help the shopper describe the room they want to furnish. Ask one question at a time.
-         if @variables.room_type == "":
-            | Ask which room they are furnishing (living room, bedroom, dining room or home office).
-         if @variables.room_type != "" and @variables.style == "":
-            | Ask what style they like (Scandinavian, Modern, Industrial, Traditional or Mid-century).
-         if @variables.room_type != "" and @variables.style != "" and @variables.budget_max == 0:
-            | Ask for their approximate total budget in dollars. Room size is optional.
-         | If the shopper gives several details at once, save all of them. Save a brand only if they mention one.
-      actions:
-         save_room_details: @utils.setVariables
-            description: "Save the room type, size, style, budget and optional brand the shopper mentioned"
-            with room_type=...
-            with room_area_m2=...
-            with style=...
-            with budget_max=...
-            with brand=...
-         go_to_escalation: @utils.transition to @subagent.escalation
-            description: "Shopper is upset or asks for a human"
-
 subagent product_recommendation:
-   label: "Product Recommendation"
-   description: "Finds matching products in the catalog and presents a curated room bundle"
-   actions:
-      search_catalog:
-         description: "Look up in-stock catalog products that match room type, style, budget and optional brand"
-         inputs:
-            roomType: string
-               description: "Room type"
-               is_required: True
-            style: string
-               description: "Preferred style"
-               is_required: True
-            budgetMax: number
-               description: "Maximum budget in USD"
-               is_required: True
-            brand: string
-               description: "Optional brand filter"
-         outputs:
-            productsSummary: string
-               description: "Matching products with code, name, brand, price, dimensions, stock and delivery days"
-         target: "apex://CatalogSearchAction"
-      build_room_bundle:
-         description: "Write a curated, justified room bundle from the candidate products"
-         inputs:
-            products: string
-               description: "Candidate products"
-               is_required: True
-            room_type: string
-               description: "Room type"
-               is_required: True
-            style: string
-               description: "Preferred style"
-               is_required: True
-            budget_max: number
-               description: "Maximum budget in USD"
-               is_required: True
-         outputs:
-            promptResponse: string
-               description: "The curated bundle text"
-         target: "prompt://Room_Bundle_Summary"
-   reasoning:
-      instructions: ->
-         if @variables.products_summary == "":
-            run @actions.search_catalog
-               with roomType=@variables.room_type
-               with style=@variables.style
-               with budgetMax=@variables.budget_max
-               with brand=@variables.brand
-               set @variables.products_summary = @outputs.productsSummary
-         if @variables.products_summary != "" and @variables.bundle_text == "":
-            run @actions.build_room_bundle
-               with products=@variables.products_summary
-               with room_type=@variables.room_type
-               with style=@variables.style
-               with budget_max=@variables.budget_max
-               set @variables.bundle_text = @outputs.promptResponse
-         if @variables.bundle_text != "":
-            | Present this bundle to the shopper in a friendly way, keeping it short:
-            | {!@variables.bundle_text}
-            | Then ask if they want to check stock and delivery for any piece, or change the style or budget.
-         else:
-            | Tell the shopper you could not find matching in-stock products. Offer to adjust the style, budget or brand, or to connect them with a team member.
-      actions:
-         change_preferences: @utils.setVariables
-            description: "Shopper changes room type, style, budget or brand; this resets the recommendation"
-            with room_type=...
-            with style=...
-            with budget_max=...
-            with brand=...
-            set @variables.products_summary = ""
-            set @variables.bundle_text = ""
-         check_item: @utils.transition to @subagent.availability_delivery
-            description: "Shopper wants stock and delivery for one of the recommended products"
-         go_to_escalation: @utils.transition to @subagent.escalation
-            description: "Shopper is upset, asks for a discount or asks for a human"
+    label: "Room Discovery & Product Recommendation"
+    description: "Collects room type, style and budget, finds matching products in the catalog and presents a curated room bundle"
+    reasoning:
+        instructions: ->
+            | Help the shopper furnish a room. You need three things: the room type (living room, bedroom, dining room or home office), the style (Scandinavian, Modern, Industrial, Traditional or Mid-century) and the total budget in USD.
+            | Ask only for what is still missing, one question at a time, in this order: room type, style, budget. Do not ask for the room size. Brand is optional; use it only if the shopper mentions one.
+            | As soon as you have room type, style and budget, call find_products right away, without asking for confirmation.
+            | Then call build_bundle with the products that find_products returned and the same room type, style and budget.
+            | Present the bundle in a friendly, short way, with the product code, name and price of each piece and the total. Only mention products, prices and totals that come from these results.
+            | If the shopper asked for a brand that has nothing in the requested style, say so clearly and show the best options from the other brands.
+            | If find_products returns no products, say so and offer to adjust the style, budget or brand, or to connect them with a team member.
+            | If the shopper changes the room, style, budget or brand, call find_products and build_bundle again with the new values.
+            | After presenting the bundle, ask if they want to check stock and delivery for any piece.
+        actions:
+            find_products: @actions.search_catalog
+                description: "Search the catalog for in-stock products that match the room type, style, budget and optional brand"
+                with roomType=...
+                with style=...
+                with budgetMax=...
+                with brand=...
+                set @variables.products_summary = @outputs.productsSummary
+            build_bundle: @actions.build_room_bundle
+                description: "Write a curated room bundle from the products returned by find_products"
+                with "Input:products"=...
+                with "Input:room_type"=...
+                with "Input:style"=...
+                with "Input:budget_max"=...
+                set @variables.bundle_text = @outputs.promptResponse
+            check_item: @utils.transition to @subagent.availability_delivery
+                description: "Shopper wants stock and delivery for one of the recommended products"
+            go_to_escalation: @utils.transition to @subagent.escalation
+                description: "Shopper is upset, asks for a discount or asks for a human"
+
+    actions:
+        search_catalog:
+            description: "Look up in-stock catalog products that match room type, style, budget and optional brand"
+            inputs:
+                roomType: string
+                    description: "Room type"
+                    is_required: True
+                style: string
+                    description: "Preferred style"
+                    is_required: True
+                budgetMax: number
+                    description: "Maximum budget in USD"
+                    is_required: True
+                brand: string
+                    description: "Optional brand filter"
+            outputs:
+                productsSummary: string
+                    description: "Matching products with code, name, brand, price, dimensions, stock and delivery days"
+            target: "apex://CatalogSearchAction"
+        build_room_bundle:
+            label: "build_room_bundle"
+            description: "Write a curated, justified room bundle from the candidate products"
+            target: "generatePromptResponse://Room_Bundle_Summary"
+            inputs:
+                "Input:room_type": string
+                    label: "room_type"
+                    description: "Room being furnished: Living Room, Bedroom, Dining Room or Home Office"
+                    is_required: True
+                "Input:style": string
+                    label: "style"
+                    description: "Preferred style: Scandinavian, Modern, Industrial, Traditional or Mid-century"
+                    is_required: True
+                "Input:products": string
+                    label: "products"
+                    description: "Candidate products returned by the catalog search"
+                    is_required: True
+                "Input:budget_max": string
+                    label: "budget_max"
+                    description: "Maximum total budget in USD for the room"
+                    is_required: True
+                outputLanguage: string
+                    label: "Output language"
+                    description: "Optional. Specify the response language using the appropriate two-character language code or five-character locale code (for example, en_US, en_GB, es, es_MX)."
+                    is_required: False
+                isPreviewOnly: boolean
+                    label: "Preview Only"
+                    description: "Resolves the prompt template without generating an LLM response."
+                    is_required: False
+            outputs:
+                promptResponse: string
+                    label: "Prompt Response"
+                    description: "The prompt response generated by the action based on the specified prompt and input."
+                    is_displayable: False
+                    filter_from_agent: False
+                generationId: string
+                    label: "Prompt Generation ID"
+                    description: "The unique identifier for the prompt generation associated with this action invocation."
+                    is_displayable: False
+                    filter_from_agent: False
 
 subagent availability_delivery:
    label: "Availability & Delivery"
@@ -202,13 +197,9 @@ subagent availability_delivery:
          target: "apex://StockDeliveryAction"
    reasoning:
       instructions: ->
-         | Help the shopper check stock and delivery for a product.
-         | Only state stock and delivery information that comes from the lookup result.
-         if @variables.delivery_message != "":
-            | Tell the shopper: {!@variables.delivery_message}
-            | If the item is out of stock, suggest an alternative from the earlier recommendation or offer a team member.
-         else:
-            | Ask which product (name or code) they want to check.
+         | When the shopper names a product (code or name), call lookup_stock right away. Ask which product only if they did not name one.
+         | Only state stock and delivery information that comes from lookup_stock.
+         | If the item is out of stock, suggest an alternative from the earlier recommendation or offer a team member.
       actions:
          lookup_stock: @actions.check_stock_and_delivery
             description: "Check stock and delivery for the product the shopper named"
@@ -256,33 +247,18 @@ subagent order_status:
    reasoning:
       instructions: ->
          | Help the shopper with their order status. Never share order details before verification.
-         if @variables.order_number != "" and @variables.customer_email != "" and @variables.is_verified == False:
-            run @actions.verify_customer
-               with orderNumber=@variables.order_number
-               with customerEmail=@variables.customer_email
-               set @variables.is_verified = @outputs.isVerified
-               set @variables.customer_first_name = @outputs.firstName
-         if @variables.is_verified == True and @variables.order_status_message == "":
-            run @actions.get_order_status
-               with orderNumber=@variables.order_number
-               with customerEmail=@variables.customer_email
-               set @variables.order_status_message = @outputs.statusMessage
-         if @variables.is_verified == True:
-            | The shopper {!@variables.customer_first_name} is verified. Tell them: {!@variables.order_status_message}
-            | If the order is delayed or cancelled, offer to connect them with a team member.
-         if @variables.is_verified == False and @variables.order_number == "":
-            | Ask for the order number and the email address on the order, one at a time.
-         if @variables.is_verified == False and @variables.order_number != "" and @variables.customer_email == "":
-            | Ask for the email address on the order.
-         if @variables.is_verified == False and @variables.order_number != "" and @variables.customer_email != "":
-            | The order number and email did not match. Ask them to check both. Do not reveal which one was wrong.
+         | You need both the order number and the email address on the order. Ask for whichever is missing, one at a time.
+         | As soon as you have both, call check_order_status right away. Do not ask what they want to know first and do not say you are verifying.
+         | Share exactly what check_order_status returns, in a friendly way.
+         | If it says the details cannot be shared, tell the shopper the order number and email did not match and ask them to check both. Do not reveal which one was wrong.
+         | If the order is delayed, apologize for the delay. If the order is delayed or cancelled, offer to connect them with a team member.
+         | Do not offer a tracking link; share only the tracking number if there is one.
       actions:
-         collect_order_details: @utils.setVariables
-            description: "Save the order number and email the shopper gave. If they give a different order, this also resets verification."
-            with order_number=...
-            with customer_email=...
-            set @variables.is_verified = False
-            set @variables.order_status_message = ""
+         check_order_status: @actions.get_order_status
+            description: "Get the status of the shopper's order. Needs the order number and the email on the order; the order and email are verified inside this action."
+            with orderNumber=...
+            with customerEmail=...
+            set @variables.order_status_message = @outputs.statusMessage
          go_to_escalation: @utils.transition to @subagent.escalation
             description: "Shopper is upset, asks about a refund, or asks for a human"
 
@@ -304,11 +280,10 @@ subagent faq_policies:
          target: "apex://FaqSearchAction"
    reasoning:
       instructions: ->
-         | Answer the shopper's policy or FAQ question using only the lookup result.
-         if @variables.faq_answer != "":
-            | Use this information to answer: {!@variables.faq_answer}
-         else:
-            | Ask what they would like to know about delivery, returns, assembly, care, warranty or showrooms.
+         | When the shopper asks a policy or FAQ question, call lookup_faq right away with their question. Do not ask them to narrow it down first.
+         | Answer only from what lookup_faq returns, in a short and friendly way.
+         | If lookup_faq returns nothing, say you do not have that information and offer to connect them with a team member.
+         | Ask a follow-up question only if the message has no question at all.
       actions:
          lookup_faq: @actions.search_faq
             description: "Look up the answer to the shopper's policy question"
