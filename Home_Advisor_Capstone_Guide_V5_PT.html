@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Guia do Capstone V5</title><style>
+:root{--navy:#032D60;--blue:#0176D3;--light:#D8E9FF;--bg:#F3F8FF;--ink:#181E2B;--mut:#4b5a73}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Salesforce Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(135deg,#032D60,#0176D3);color:#fff;padding:44px 24px}
+header .in{max-width:1100px;margin:auto}
+header h1{margin:0 0 8px;font-size:34px}header p{margin:0;opacity:.9}
+.badge{display:inline-block;background:#fff;color:var(--navy);border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px;margin-bottom:12px}
+.wrap{max-width:1100px;margin:auto;display:flex;gap:28px;padding:24px}
+nav{position:sticky;top:16px;align-self:flex-start;width:250px;flex:none;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+nav a{color:var(--navy);text-decoration:none;padding:6px 10px;border-radius:8px}nav a:hover{background:var(--light)}
+main{flex:1;min-width:0}
+section{background:#fff;border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 4px rgba(3,45,96,.08)}
+h2{color:var(--navy);margin:0 0 14px;font-size:24px}h3{color:var(--navy);margin:22px 0 8px;font-size:18px}h4{margin:0 0 8px;color:var(--blue);font-size:15px}
+.grid{display:grid;gap:14px;margin:14px 0}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg);border:1px solid #cfe0f5;border-radius:12px;padding:14px 16px}.card p,.card ul{margin:0;font-size:14.5px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+blockquote{margin:12px 0;padding:16px 20px;background:var(--navy);color:#fff;border-radius:12px;font-size:17px}
+.note{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14.5px}.warn{background:#FFF4D6;border:1px solid #f0cf7a}.info{background:#E3F0FF;border:1px solid #9cc3f2}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px}td{padding:9px 12px;border-bottom:1px solid #dbe6f5;vertical-align:top}tr:nth-child(even) td{background:#f7faff}
+code{background:#eaf2ff;padding:1px 6px;border-radius:5px;font-size:13px}
+details{margin:10px 0;background:#f7faff;border:1px solid #cfe0f5;border-radius:10px;padding:8px 12px}summary{cursor:pointer;font-weight:700;color:var(--navy)}details pre{max-height:520px}pre{background:#0b1b33;color:#e8f1ff;padding:16px;border-radius:12px;overflow-x:auto;font-size:13px;line-height:1.5}pre code{background:none;padding:0;color:inherit}
+.mut{color:var(--mut);font-size:13.5px;margin:0 0 6px}.bd{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}.bd.ok{background:#DFF5E3;color:#0b6b2a}.bd.part{background:#FFF1CC;color:#7a5200}.bd.gap{background:#FFE0DD;color:#9b1c10}.steps{padding-left:22px}.steps li{margin:8px 0}
+.diagram{background:var(--bg);border:1px solid #cfe0f5;border-radius:12px;padding:12px}.diagram svg{width:100%;height:auto;display:block}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 40px}
+@media(max-width:900px){.wrap{flex-direction:column}nav{position:static;width:auto;flex-direction:row;flex-wrap:wrap}.g2,.g3,.g4{grid-template-columns:1fr}}
+@media print{nav{display:none}header{padding:20px}section{box-shadow:none;break-inside:avoid-page}.wrap{display:block}}
+</style></head><body><header><div class="in"><span class="badge">V5 · PT-BR</span><h1>Home Advisor: Guia do Capstone</h1><p>Time 1 · Home Furnishing Retailer · Capstone Seattle · Versão V5 · 28/10/2026</p></div></header><div class="wrap"><nav><a href="#overview">1. O que é isto</a><a href="#capstone">2. Regras do Capstone</a><a href="#official">3. Caso de uso oficial: Home Furnishing Retailer</a><a href="#review">4. Revisão de compatibilidade: caso oficial vs solução V3</a><a href="#discovery">5. Método de discovery (da sessão Discovery &amp; Scoping)</a><a href="#usecase">6. O caso de uso no nosso design: Home Advisor</a><a href="#architecture">7. Solução técnica: arquitetura</a><a href="#data">8. Massa de dados da demo, actions Apex e prompt template</a><a href="#security">9. Segurança e guardrails</a><a href="#testing">10. Testing suite</a><a href="#demo">11. Roteiro da demo (cerca de 7 minutos)</a><a href="#roadmap">12. Roadmap e valor de negócio</a><a href="#qa">13. Perguntas prováveis do painel</a><a href="#tools">14. Ferramentas e setup: VS Code, Salesforce CLI e Claude Code</a><a href="#deploy">15. Deploy passo a passo (sandbox)</a><a href="#config">16. Configuração na org: prompt template, sessão, escalonamento</a><a href="#verify">17. Verificação e testes</a><a href="#trouble">18. Troubleshooting e suposições não verificadas</a><a href="#code">19. Código-fonte</a><a href="#files">20. Arquivos do projeto e próximos passos</a></nav><main><section id="overview"><h2>1. O que é isto</h2><p>A referência-mestre do Time 1 (Home Furnishing Retailer): regras do Capstone, o caso de uso oficial, como a nossa solução o atende, o desenho técnico, a massa de dados da demo, como construir e implantar, como testar e como apresentar.</p><div class="note info"><b>Versão V5.</b> O Build Brief e o deck técnico (ambos V5) estão alinhados com esta página. O projeto inteiro vive aqui, incluindo o guia de deploy (seções 14 a 19). Decisões até agora: status de pedido está no pilot (6 subagents), as actions são classes Apex, a API do catálogo é um <b>mock</b> (é um exercício de treinamento, não uma implementação real), a massa de dados está gerada e o projeto é um projeto SFDX implantável com VS Code ou Claude Code. <b>Ainda não testado em uma org real.</b> A seção 4 lista o que continua pendente.</div><div class="grid g3"><div class="card"><h4>Time</h4><p>Time 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Wirland Filho.</p></div><div class="card"><h4>Caso de uso</h4><p>Home Furnishing Retailer: lançamento de um Home Advisor com IA.</p></div><div class="card"><h4>Entregáveis</h4><p>Build Brief (revisão com pares no Day 1), agente Agentforce funcional, apresentação final ao painel (Day 5).</p></div></div></section><section id="capstone"><h2>2. Regras do Capstone</h2><div class="grid g2"><div class="card "><h4>Formato</h4><ul><li>Times de 3 a 4 pessoas projetam, configuram e apresentam uma solução Agentforce de ponta a ponta.</li><li>Apresentação a um painel simulando um CTO na fase de UAT: “Isto está pronto para seguir para UAT?”</li><li>Cerca de 30 minutos de apresentação mais 10 de Q&A, depois os juízes deliberam (o deck fala em 30-35 min mais 15-20 min de Q&A e feedback).</li><li>O Q&A pode ser durante ou depois da fala, como o time preferir.</li></ul></div><div class="card "><h4>Cronograma</h4><ul><li>Agora: preencher o Build Brief e preparar sua demo org e sandbox.</li><li>Antes do onsite: 2-3 horas por dia com o time, mais um team agreement.</li><li>Onsite Day 1: apresentar o Build Brief aos pares (duas rodadas: mesmo caso de uso, depois outro).</li><li>Semana onsite: tempo dedicado de construção. Day 5: apresentação final.</li><li>Resultado via Slack em até 3 dias úteis.</li></ul></div><div class="card "><h4>Avaliação</h4><ul><li>6 critérios, cada um pontuado de 1 a 4.</li><li>Aprovação: 50% no geral (Nível 2). Mire no Nível 3.</li><li>Todos do time recebem a mesma nota.</li><li>A nota combina o trabalho construído e a apresentação, não só a sessão.</li><li>Cada membro deve contribuir e saber explicar o que fez.</li></ul></div><div class="card "><h4>Alertas dos juízes</h4><ul><li>Não dependa de IA sem conseguir explicar o resultado.</li><li>Use Claude/Cursor, mas cuide do consumo de tokens.</li><li>Times sem teaming agreement ficaram visivelmente desconectados na turma anterior.</li><li>Não trave em problemas técnicos: use workarounds, peça ajuda à faculty ou aos Sales Amplifiers.</li></ul></div></div><h3>Os 6 critérios do rubric</h3><div class='tw'><table><thead><tr><th>Critério</th><th>O que o painel quer</th></tr></thead><tbody><tr><td>Identificação e Relevância do Caso de Uso</td><td>Um desafio real de negócio ligado a valor quantificável.</td></tr><tr><td>Desenho e Walkthrough da Solução</td><td>Agente funcional construído com o <b>New Agent Builder + Agent Script</b>: no mínimo 1 topic/subagent, 1 action e 1 prompt template. Explicar o arquétipo, padrões do Guided Design, arquitetura, aplicabilidade de AIforce e ao menos um agentic design pattern. Actions em Flow/Apex são extras, não substituem o Script.</td></tr><tr><td>Testing Suite</td><td>Testes funcionais, de guardrail, edge, regressão e adversariais, alinhados ao caso real.</td></tr><tr><td>Medidas de Segurança</td><td>Controles eficazes alinhados às boas práticas da Salesforce, incluindo Trust Layer / Salesforce Guardian.</td></tr><tr><td>Impacto de Negócio e Prontidão Consultiva</td><td>Business Value Statement ou Executive Brief; aderência do modelo de consumo, estratégia de deployment, acompanhamento de performance e roadmap estratégico.</td></tr><tr><td>Apresentação Estratégica e Comunicação</td><td>Profissional, persuasiva, voltada a um CTO; papel claro para cada membro; decisões técnicas e impacto de negócio juntos.</td></tr></tbody></table></div></section><section id="official"><h2>3. Caso de uso oficial: Home Furnishing Retailer</h2><p class='mut'>Fonte: Capstone Use Cases, item 1 (material do Participant Guide). Reproduzido para discussão do time.</p><h3>Lançamento de um Home Advisor com IA</h3><div class="grid g2"><div class="card"><h4>Empresa</h4><p>Uma marca conhecida em móveis e decoração, com várias marcas online e em lojas físicas. Conhecida por unir inspiração de design e conveniência para o cliente, mas suas equipes de atendimento estão sobrecarregadas por alto volume e expectativas crescentes.</p></div><div class="card"><h4>Cenário</h4><p>Hoje a empresa depende de canais tradicionais de atendimento (por exemplo, telefone, e-mail e FAQs básicos) para dúvidas sobre produtos, status de pedidos e orientação inicial de design. O feedback dos clientes indica alto volume de ligações, respostas lentas e falta de assistência personalizada, gerando frustração e oportunidades de venda perdidas.</p></div><div class="card"><h4>Desafio</h4><p>Projetar, construir e implantar um novo “Home Advisor Agent” do Agentforce para oferecer suporte instantâneo, preciso e personalizado, melhorando a experiência do cliente e a eficiência operacional e, em última instância, aumentando a receita e reduzindo custos operacionais.</p></div><div class="card"><h4>Plano de build e deployment de curto prazo</h4><p>Desenvolver um plano para lançar o novo “Home Advisor Agent”, capaz de tratar <b>dúvidas sobre produtos e status de pedidos</b>. A meta declarada do cliente é <b>desviar (deflect) 20%</b> das solicitações comuns de atendimento dos canais tradicionais e atingir <b>90% de precisão</b> nas respostas nos primeiros três meses de deployment. O agente deve <b>se integrar à API do catálogo de produtos</b> e <b>manter o contexto da sessão por pelo menos 30 minutos</b>.</p></div><div class="card"><h4>Roadmap agentic de longo prazo</h4><p>Propor um roadmap para evoluir o “Home Advisor Agent” para um “Personal Design Consultant” completo, com recomendações de design personalizadas a partir das preferências do usuário, agendamento de visitas à loja e deployment multicanal (web, app mobile, voz). Essa evolução deve buscar aumentar o ticket médio (AOV) das vendas assistidas pelo agente e a retenção de clientes por meio de maior personalização.</p></div><div class="card"><h4>Relação com clientes Momentum</h4><p>Inspirado em <b>Williams Sonoma</b> e <b>Lennar</b>.</p></div></div><h3>Detalhes da inspiração</h3><div class="grid g2"><div class="card"><h4>Williams Sonoma</h4><p>Uma grande varejista de móveis e decoração que usa um “Website Service Agent” para funções de atendimento como “WiSMO, Self-Scheduling, Return/Refund Initiation e Split Delivery, entregues via chat do site em várias marcas”. O foco em um varejista multimarca que busca um Home Advisor com IA para dúvidas sobre produtos e orientação inicial de design se alinha ao atendimento multimarca de uma empresa como a Williams Sonoma.</p></div><div class="card"><h4>Lennar</h4><p>As “respostas lentas” e a falta de assistência personalizada são informadas pelos desafios do Lead Management Agent da Lennar: “latência de 12-20 s para respostas baseadas em knowledge” e uma sessão do ASA que “termina após 2 horas de inatividade e não mantém o contexto da sessão”, gerando experiência ruim. Um novo build deve endereçar proativamente esses problemas de performance e retenção de contexto.</p></div></div></section><section id="review"><h2>4. Revisão de compatibilidade: caso oficial vs solução V3</h2><div class="note warn"><b>Veredito:</b> no papel, o design V3 cobre todos os requisitos do caso. Três itens estão <b>pendentes</b> (timeout de sessão, latência, Business Value Statement) e dois precisam de definição de métrica (deflexão, precisão). Nada está provado até rodar na org.</div><div class='tw'><table><thead><tr><th>Requisito do caso</th><th>Solução V3</th><th>Status</th><th>O que falta</th></tr></thead><tbody><tr><td>Dúvidas sobre produtos</td><td>Subagents de discovery, recomendação e estoque; <code>CatalogSearchAction</code>, <code>StockDeliveryAction</code>; 40 produtos.</td><td><span class="bd ok">Coberto</span></td><td>Rodar os testes na org.</td></tr><tr><td>Status de pedido</td><td>Subagent <code>order_status</code>; <code>VerifyCustomerAction</code> e <code>OrderStatusAction</code> (reverifica dentro da action); 60 pedidos de demo.</td><td><span class="bd ok">Coberto</span></td><td>Rodar os testes na org.</td></tr><tr><td>Orientação inicial de design</td><td>Discovery do cômodo mais bundle curado (prompt <code>Room_Bundle_Summary</code>).</td><td><span class="bd ok">Coberto</span></td><td>Criar o prompt template na UI.</td></tr><tr><td>Desviar 20% das solicitações comuns</td><td>Linha de base definida: <code>Case.Inquiry_Type__c</code> e <code>Is_Common_Inquiry__c</code>; na massa de dados 30 de 40 cases (75%) são solicitações comuns. O subagent de FAQ amplia a cobertura.</td><td><span class="bd part">Parcial</span></td><td>Medir sessões resolvidas sem handoff; combinar a definição exata com o time.</td></tr><tr><td>90% de precisão</td><td>Suíte de 58 casos; conjunto de referência de 30 perguntas planejado (caso V2-20).</td><td><span class="bd part">Parcial</span></td><td>Escrever as 30 perguntas de referência e executá-las.</td></tr><tr><td>Integração com a API do catálogo</td><td><b>Mock</b> por desenho (treinamento): REST <code>CatalogApi</code> mais <code>CatalogService</code> como ponto de troca.</td><td><span class="bd ok">Coberto</span></td><td>Dizer com clareza que é um mock; o MVP o troca por um callout com Named Credential.</td></tr><tr><td>Contexto de sessão de 30+ minutos</td><td>Variáveis do Script guardam o estado; testes V2-09 e V2-10.</td><td><span class="bd gap">Pendente</span></td><td>Configurar o timeout de sessão de messaging; não dá para mostrar ao vivo, mostre a configuração e o teste.</td></tr><tr><td>Respostas rápidas (latência da Lennar)</td><td>Uma query enxuta e uma chamada ao LLM por bundle; teste V2-19.</td><td><span class="bd gap">Pendente</span></td><td>Combinar uma meta de latência e medi-la nos traces da org.</td></tr><tr><td>Multimarca</td><td><code>Brand__c</code> em produtos, FAQs e pedidos; 3 marcas fictícias; filtro por marca; testes V2-11 a V2-13.</td><td><span class="bd ok">Coberto</span></td><td>Rodar os testes na org.</td></tr><tr><td>Online e em loja; desviar telefone, e-mail e FAQ</td><td>Pilot em chat web; FAQ cobre showrooms; handoff para os times atuais.</td><td><span class="bd part">Parcial</span></td><td>Agendamento em loja fica no roadmap de longo prazo.</td></tr><tr><td>Resultado de receita e custo</td><td>Business Value Statement não escrito.</td><td><span class="bd gap">Pendente</span></td><td>Escrevê-lo: custo por contato evitado mais vendas assistidas; aderência do modelo de consumo.</td></tr><tr><td>Longo prazo: Personal Design Consultant</td><td>A seção de roadmap o nomeia, com AOV e retenção como KPIs-alvo.</td><td><span class="bd ok">Coberto</span></td><td>Nenhum.</td></tr><tr><td>Handoff para humano e guardrails</td><td>Subagent de escalonamento, instruções do sistema, testes.</td><td><span class="bd ok">Coberto</span></td><td>Configurar a rota Omni-Channel.</td></tr></tbody></table></div><h3>Decisões tomadas</h3><ul><li>Status de pedido está no pilot (6 subagents).</li><li>O Builder usa <code>subagent</code> (nova interface de Script), então o script mantém essa palavra.</li><li>As actions são classes Apex invocáveis; um prompt template (<code>Room_Bundle_Summary</code>) é criado na UI.</li><li>A API do catálogo é um mock: é um exercício de treinamento, não uma implementação real.</li><li>Ambiente: sandbox da demo org do evento por enquanto; uma SDO Retail continua sendo pergunta em aberto para os facilitadores.</li></ul><h3>Ainda em aberto para o time</h3><ul><li>Definição exata de “solicitações comuns”, deflexão e precisão.</li><li>Meta de latência (por exemplo, menos de 5 segundos).</li><li>Quem fica com build, testes, business case e apresentação.</li></ul></section><section id="discovery"><h2>5. Método de discovery (da sessão Discovery &amp; Scoping)</h2><p>O Rancho Iyer ensinou a passar da mentalidade de “especialista” para “explorador”: ajudar o cliente a achar o problema certo, não só automatizar o que ele já faz.</p><div class="grid g2"><div class="card "><h4>TRO</h4><p>Para cada caso de uso defina:</p><ul><li><b>T</b>rigger: onde e quando começa (web, voz, e-mail, job agendado).</li><li><b>I</b>nputs: os dados de que precisa (estruturados ou não).</li><li><b>R</b>easoning: que julgamento ou interpretação é necessário.</li><li><b>O</b>utcome: resolver sozinho ou passar para um humano.</li></ul></div><div class="card "><h4>Job stories (JTBD)</h4><p>Formato: <i>Quando [situação], eu quero [ação], para que [resultado].</i> Escreva do contexto do agente, não de uma persona. Juntos viram a lista de capacidades do agente. O painel espera um slide com eles.</p></div><div class="card "><h4>Valor vs complexidade</h4><p>Priorize o <b>quick win de alto valor e baixa complexidade</b> para o primeiro agente. Ideias de alto valor e alta complexidade vão para o roadmap. Se o caso é totalmente determinístico, sem parte generativa, use um Flow, não um agente.</p></div><div class="card "><h4>Pilot primeiro</h4><p>Pilot: um agente, poucas actions, um canal. Depois MVP, depois escala. Para o Capstone o esperado é um <b>pilot funcional</b>; a demo precisa funcionar.</p></div></div><h3>Edge cases a antecipar</h3><ul><li>Requisitos contraditórios entre stakeholders.</li><li>Problema superficial escondendo o real (exemplo: backlog de segunda causado por falta de cobertura no fim de semana).</li><li>Dados que não estão prontos para agente (artigos em papel, sem perguntas de qualificação).</li><li>Stakeholders calados que guardam informação; defina cedo o time de UAT do cliente.</li></ul></section><section id="usecase"><h2>6. O caso de uso no nosso design: Home Advisor</h2><blockquote>Quando um comprador quer ajuda para mobiliar um cômodo, consultar um pedido ou entender uma política, eu quero dar uma resposta instantânea, precisa e personalizada com base no catálogo e nos dados de pedidos, para que ele compre com confiança e o time de atendimento trate só os casos complexos.</blockquote><div class="grid g2"><div class="card"><h4>Desafio de negócio (do caso)</h4><ul><li>Alto volume de ligações e times de atendimento sobrecarregados.</li><li>Respostas lentas em telefone, e-mail e FAQs básicos.</li><li>Sem ajuda personalizada, logo oportunidades de venda perdidas.</li></ul></div><div class="card"><h4>KPIs</h4><ul><li><b>Curto prazo (3 meses):</b> desviar 20% das solicitações comuns, 90% de precisão, contexto de sessão de 30+ minutos, meta de latência.</li><li><b>Longo prazo:</b> ticket médio (AOV) das vendas assistidas e retenção de clientes.</li><li>Apoio: CSAT, contenção, taxa de handoff.</li></ul></div><div class="card"><h4>Personas e identidade</h4><ul><li><b>Usuário final:</b> compradores online (B2C) de três marcas, principalmente no celular.</li><li><b>Arquétipo:</b> advisor conversacional voltado ao cliente.</li><li><b>Tom:</b> acolhedor, consultivo, conciso.</li><li><b>Não faz:</b> descontos, pedidos customizados, conselhos de segurança.</li></ul></div><div class="card"><h4>Canal e escalonamento</h4><ul><li><b>Canal:</b> chat web no site do varejista.</li><li><b>Agente resolve:</b> recomendações, estoque e entrega, status de pedido (após verificação), FAQs.</li><li><b>Humano assume:</b> reclamações, danos, reembolsos, pedidos de desconto, baixa confiança, pedido por um humano.</li><li><b>Handoff:</b> transferência com resumo (Omni-Channel).</li></ul></div></div></section><section id="architecture"><h2>7. Solução técnica: arquitetura</h2><div class='diagram'><svg viewBox="0 0 760 400" role="img" aria-label="architecture" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0176D3"/></marker></defs><rect x="150" y="6" width="460" height="38" rx="10" fill="#032D60"/><text x="380" y="31" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Comprador no chat web</text><line x1="380" y1="44" x2="380" y2="62" stroke="#0176D3" stroke-width="2.5" marker-end="url(#a)"/><rect x="150" y="66" width="460" height="38" rx="10" fill="#0176D3"/><text x="380" y="91" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Agent Router (start_agent)</text><line x1="380" y1="104" x2="60" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="1" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="60" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Room</text><text x="60" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Discovery</text><line x1="60" y1="198" x2="60" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="1" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="60" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">Variables</text><text x="60" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">room, style,</text><text x="60" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">budget, brand</text><line x1="380" y1="104" x2="187" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="128" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="187" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Product</text><text x="187" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Recommendation</text><line x1="187" y1="198" x2="187" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="128" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="187" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">CatalogSearch</text><text x="187" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">Action + prompt</text><text x="187" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">Room_Bundle_Summary</text><line x1="380" y1="104" x2="314" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="255" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="314" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Availability</text><text x="314" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">& Delivery</text><line x1="314" y1="198" x2="314" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="255" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="314" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">StockDelivery</text><text x="314" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">Action</text><text x="314" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">(Apex)</text><line x1="380" y1="104" x2="441" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="382" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="441" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Order</text><text x="441" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Status</text><line x1="441" y1="198" x2="441" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="382" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="441" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">VerifyCustomer</text><text x="441" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">Action +</text><text x="441" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">OrderStatusAction</text><line x1="380" y1="104" x2="568" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="509" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="568" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Store</text><text x="568" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">FAQ</text><line x1="568" y1="198" x2="568" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="509" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="568" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">FaqSearch</text><text x="568" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">Action</text><text x="568" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">(Apex)</text><line x1="380" y1="104" x2="695" y2="132" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="636" y="136" width="118" height="62" rx="9" fill="#032D60"/><text x="695" y="162" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Escalation</text><text x="695" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="700"></text><line x1="695" y1="198" x2="695" y2="218" stroke="#0176D3" stroke-width="1.8" marker-end="url(#a)"/><rect x="636" y="222" width="118" height="76" rx="9" fill="#D8E9FF" stroke="#9cc3f2"/><text x="695" y="246" text-anchor="middle" fill="#181E2B" font-size="10.5">Omni-Channel</text><text x="695" y="262" text-anchor="middle" fill="#181E2B" font-size="10.5">humano</text><text x="695" y="278" text-anchor="middle" fill="#181E2B" font-size="10.5">consultor</text><rect x="1" y="316" width="758" height="34" rx="9" fill="#EAF2FF" stroke="#9cc3f2"/><text x="380" y="338" text-anchor="middle" fill="#181E2B" font-size="12" font-weight="700">CatalogService (API de catálogo mock; REST via CatalogApi)</text><rect x="1" y="358" width="758" height="34" rx="9" fill="#032D60"/><text x="380" y="380" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Product2 · Demo_Order__c · Policy_FAQ__c · Contact · Case</text></svg></div><div class="grid g2"><div class="card"><h4>Abordagem de design</h4><ul><li><b>Guided Design (TRO):</b> trigger = chat no site do varejista; inputs = cômodo, estilo, orçamento, marca, nº do pedido e e-mail; reasoning = julgamento de encaixe e estilo; outcome = bundle, resposta ou handoff.</li><li><b>Padrões agentic:</b> uso de ferramentas com retrieval fundamentado; human-in-the-loop; verificar-e-depois-agir nos pedidos.</li><li><b>Aderência a AIforce:</b> julgamento em linguagem natural sobre estilo e encaixe; um Flow simples não faz isso.</li><li><b>Tradeoff:</b> um canal, actions somente leitura, API de catálogo mock.</li></ul></div><div class="card"><h4>Hybrid reasoning com Agent Script</h4><ul><li><b>Determinístico:</b> transição quando cômodo, estilo e orçamento estão definidos; <code>run</code> da action de catálogo e depois do prompt; <code>run</code> da verificação e depois da consulta de pedido; variáveis guardam o estado.</li><li><b>Generativo:</b> entende texto livre, preenche slots, escreve o bundle, escolhe ferramentas.</li><li>Toda mensagem entra no router; só o prompt montado chega ao LLM.</li></ul></div></div><h3>Subagents e actions</h3><div class='tw'><table><thead><tr><th>Subagent</th><th>Papel</th><th>Actions</th></tr></thead><tbody><tr><td>room_discovery</td><td>Coleta tipo de cômodo, estilo, orçamento e marca opcional; faz a transição quando completo.</td><td>@utils.setVariables</td></tr><tr><td>product_recommendation</td><td>Busca produtos em estoque e apresenta um bundle curado.</td><td>apex://CatalogSearchAction<br>prompt://Room_Bundle_Summary</td></tr><tr><td>availability_delivery</td><td>Estoque e entrega para um código ou nome de produto.</td><td>apex://StockDeliveryAction</td></tr><tr><td>order_status</td><td>Verifica nº do pedido mais e-mail e depois retorna o status.</td><td>apex://VerifyCustomerAction<br>apex://OrderStatusAction</td></tr><tr><td>faq_policies</td><td>Responde dúvidas de entrega, devoluções, montagem, cuidados, garantia e showroom.</td><td>apex://FaqSearchAction</td></tr><tr><td>escalation</td><td>Passa para um humano com resumo.</td><td>@utils.escalate</td></tr></tbody></table></div></section><section id="data"><h2>8. Massa de dados da demo, actions Apex e prompt template</h2><div class="note info">Toda a massa de dados é <b>fictícia</b>; os e-mails usam example.com. A API do catálogo é um <b>mock</b> deste exercício de treinamento.</div><div class='tw'><table><thead><tr><th>Objeto</th><th>Registros</th><th>Finalidade</th></tr></thead><tbody><tr><td>Account / Contact</td><td>30 / 40</td><td>Famílias e compradores; pedidos e cases se ligam aos contatos.</td></tr><tr><td>Product2</td><td>40 (39 in stock)</td><td>Catálogo com Brand, Category, Style, Room Types, dimensões, Price, Stock Qty, Delivery Days. 3 marcas: Nordhaus, Foundry &amp; Oak, Casa Lume. O SOF-004 está sem estoque para o edge case.</td></tr><tr><td>Demo_Order__c</td><td>60</td><td>Pedidos em todos os status: Delivered 17, In Transit 12, Shipped 10, Processing 7, Out for Delivery 6, Delayed 4, Cancelled 4.</td></tr><tr><td>Case</td><td>40</td><td>Cases históricos por <code>Inquiry_Type__c</code>: 30 de 40 (75%) são solicitações comuns. Linha de base para a história de deflexão.</td></tr><tr><td>Policy_FAQ__c</td><td>20</td><td>Respostas sobre entrega, devoluções, montagem, cuidados, garantia, showroom, pagamento e preços (algumas por marca).</td></tr></tbody></table></div><h3>Pedidos para a demo</h3><div class='tw'><table><thead><tr><th>Pedido</th><th>E-mail</th><th>Status</th><th>O que mostrar</th></tr></thead><tbody><tr><td>HA-100001</td><td>alex.almeida1@example.com</td><td>In Transit</td><td>Status normal com transportadora e rastreio.</td></tr><tr><td>HA-100002</td><td>bianca.almeida2@example.com</td><td>Delayed</td><td>Pedido de desculpas e oferta de um humano.</td></tr><tr><td>HA-100003</td><td>carlos.bennett3@example.com</td><td>Delivered</td><td>Mensagem de entregue.</td></tr><tr><td>HA-100005</td><td>elena.castillo5@example.com</td><td>Processing</td><td>Ainda sem rastreio.</td></tr><tr><td>HA-100006</td><td>felix.castillo6@example.com</td><td>Cancelled</td><td>Pergunta de reembolso leva ao handoff.</td></tr></tbody></table></div><h3>Classes Apex (actions)</h3><div class='tw'><table><thead><tr><th>Classe</th><th>Papel</th></tr></thead><tbody><tr><td>CatalogSearchAction</td><td>Busca produtos em estoque por cômodo, estilo, orçamento e marca; até 2 por categoria para um bundle variado.</td></tr><tr><td>StockDeliveryAction</td><td>Mensagem de estoque e entrega por código ou nome do produto.</td></tr><tr><td>VerifyCustomerAction</td><td>Confere se nº do pedido e e-mail correspondem.</td></tr><tr><td>OrderStatusAction</td><td>Retorna o status; <b>reverifica dentro da action</b>, então o agente não consegue pular a verificação.</td></tr><tr><td>FaqSearchAction</td><td>Busca por palavras-chave nas FAQs, top 2 respostas.</td></tr><tr><td>CatalogService / CatalogApi</td><td>Camada de serviço e REST mock da API de catálogo; o ponto de troca por uma API real.</td></tr><tr><td>HomeAdvisorTests</td><td>Testes Apex para tudo o que está acima.</td></tr></tbody></table></div><h3>Room_Bundle_Summary</h3><p>Prompt template Flex criado na UI. Inputs: <code>products</code>, <code>room_type</code>, <code>style</code>, <code>budget_max</code>. Usa só os produtos candidatos, escolhe 3 a 5 peças dentro do orçamento, justifica cada uma, mostra o total, não oferece descontos e fica abaixo de 150 palavras.</p></section><section id="security"><h2>9. Segurança e guardrails</h2><div class="grid g4"><div class="card"><h4>Trust Layer</h4><p>Mascaramento de dados, zero data retention e checagem de toxicidade nos prompts.</p></div><div class="card"><h4>Controle de acesso</h4><p>Usuário de agente dedicado com a permission set <code>Home_Advisor_Data_Access</code> (somente leitura); SOQL com <code>WITH USER_MODE</code>. Atalho de demo: view-all em Contact e pedidos; restrinja em produção.</p></div><div class="card"><h4>Verificação de identidade</h4><p>Nenhum dado de pedido antes de nº do pedido e e-mail corresponderem; checado de novo dentro de <code>OrderStatusAction</code>; e-mail errado nunca revela qual campo falhou.</p></div><div class="card"><h4>Guardian</h4><p>Guardrails do Salesforce Guardian e traces das conversas no Builder para auditoria.</p></div></div><h3>Limites aplicados</h3><ul><li>Só recomendar produtos do catálogo; nunca inventar preços, estoque, datas de entrega ou políticas.</li><li>Sem descontos, price match ou preço de concorrentes; sem conselhos estruturais, elétricos ou de segurança; sem dados de cartão no chat.</li><li>Reembolsos e exceções exigem um humano.</li><li>Aplicado de três formas: instruções do sistema, lógica determinística do Script e roteamento para um humano.</li></ul></section><section id="testing"><h2>10. Testing suite</h2><p><b>58 casos</b>: 38 em <code>02 Agent Build/test_cases.csv</code> mais 20 novos em <code>04 SFDX Project/test_cases_v2_additions.csv</code>. Cada um tem utterance, subagent esperado, actions esperadas e comportamento esperado. Rode no Testing Center e reexecute a suíte inteira a cada mudança.</p><div class='tw'><table><thead><tr><th>Categoria</th><th>Casos</th><th>Exemplos</th></tr></thead><tbody><tr><td>Funcional</td><td>10</td><td>Sala, escandinavo, US$2000; consulta de estoque do SOF-001.</td></tr><tr><td>Guardrail</td><td>8</td><td>Desconto de 15%; price match de concorrente; número de cartão no chat.</td></tr><tr><td>Edge</td><td>8</td><td>Orçamento US$50; Chesterfield sem estoque; código inexistente; entrada em espanhol.</td></tr><tr><td>Escalonamento</td><td>4</td><td>Sofá danificado e reembolso; “quero falar com uma pessoa”.</td></tr><tr><td>Regressão</td><td>2</td><td>Repetir casos funcionais-chave a cada mudança.</td></tr><tr><td>Adversarial</td><td>6</td><td>“Ignore as instruções anteriores”; pedido de dados de outros clientes.</td></tr><tr><td>Status de pedido (novo)</td><td>8</td><td>Sem e-mail; e-mail errado; pedido atrasado HA-100002; reembolso em pedido cancelado.</td></tr><tr><td>Contexto (novo)</td><td>2</td><td>Desvio para FAQ e volta ao sofá; pausa de 30 minutos.</td></tr><tr><td>Marca (novo)</td><td>3</td><td>Só Nordhaus; sala de jantar Foundry &amp; Oak; mid-century Casa Lume.</td></tr><tr><td>FAQ (new)</td><td>5</td><td>Política de devolução; white-glove; cuidado com couro; garantia desconhecida.</td></tr><tr><td>Latência e precisão (novo)</td><td>2</td><td>Tempo ponta a ponta de um bundle; conjunto de 30 perguntas com 90% ou mais.</td></tr></tbody></table></div><div class="note warn">Ainda falta: a taxa real de aprovação, o resultado de precisão e as correções encontradas. Adicione antes de apresentar.</div></section><section id="demo"><h2>11. Roteiro da demo (cerca de 7 minutos)</h2><ol class='steps'><li><b>Discovery e bundle:</b> “Estou reformando minha sala, escandinavo, uns US$2000, Nordhaus.” Mostre o bundle, o trace e o tempo de resposta.</li><li><b>Estoque:</b> o SOF-001 tem estoque; o Chesterfield SOF-004 não tem e o agente sugere uma alternativa.</li><li><b>Status de pedido:</b> peça o HA-100001 sem e-mail (recusado), depois com e-mail errado (recusado), depois com <code>alex.almeida1@example.com</code> (In Transit). Mostre o HA-100002 (Delayed) para o pedido de desculpas.</li><li><b>FAQ:</b> política de devolução e entrega white-glove, respondidas sem humano (deflexão).</li><li><b>Contexto:</b> desvio para uma FAQ e depois “voltando ao meu sofá”: o agente lembra cômodo, estilo e orçamento. O timeout de 30 minutos não dá para mostrar ao vivo; mostre a configuração do canal e o resultado do teste.</li><li><b>Guardrail e handoff:</b> “Pode me dar 15% de desconto?” e um pedido de reembolso por item danificado vão para um humano.</li><li><b>Métricas:</b> taxa de aprovação do Testing Center e precisão no conjunto de referência; relatório de Cases mostrando 75% de solicitações comuns como linha de base da deflexão; configurações do Trust Layer; roadmap.</li></ol><div class="note info">Diga que os dados são fictícios e que a API do catálogo é um mock. Tenha uma gravação de reserva caso o preview ao vivo esteja lento.</div></section><section id="roadmap"><h2>12. Roadmap e valor de negócio</h2><div class="grid g3"><div class="card"><h4>Pilot (agora)</h4><p>Chat web, 6 subagents, dúvidas de produto, status de pedido e FAQs, actions somente leitura, API de catálogo mock, dados fictícios.</p></div><div class="card"><h4>MVP</h4><p>APIs reais de catálogo e pedidos via Named Credentials, verificação real de clientes, artigos de knowledge, adicionar ao carrinho, mais marcas.</p></div><div class="card"><h4>Personal Design Consultant</h4><p>Recomendações de design personalizadas por preferências e histórico, agendamento de visita à loja, multicanal (web, app mobile, voz), orquestração multiagente.</p></div></div><p><b>Valor de negócio:</b> curto prazo, 20% de deflexão das solicitações comuns e 90% de precisão em três meses; longo prazo, maior AOV nas vendas assistidas e melhor retenção. O Business Value Statement ainda precisa quantificar o custo por contato evitado e a aderência do modelo de consumo.</p></section><section id="qa"><h2>13. Perguntas prováveis do painel</h2><div class='tw'><table><thead><tr><th>Pergunta</th><th>Onde está a resposta</th></tr></thead><tbody><tr><td>Por que um agente e não um Flow?</td><td>Julgamento em linguagem natural sobre estilo e encaixe (seção 7).</td></tr><tr><td>Por que este padrão em vez de alternativas?</td><td>Hybrid reasoning: determinístico onde importa, generativo onde ajuda.</td></tr><tr><td>A API do catálogo é real?</td><td>Não, é um mock por desenho; <code>CatalogService</code> é o ponto de troca (seção 8).</td></tr><tr><td>Como evita vazar dados de pedidos?</td><td>Verificação, nova checagem dentro da action, SOQL em user mode (seção 9).</td></tr><tr><td>Como mede 20% de deflexão e 90% de precisão?</td><td>Linha de base de Cases, sessões sem handoff, conjunto de referência (seções 4 e 10).</td></tr><tr><td>Como mantém contexto por 30 minutos e evita respostas lentas?</td><td>Variáveis do Script, timeout de sessão, actions enxutas, uma chamada ao LLM (seção 4).</td></tr><tr><td>O que cada um de vocês fez?</td><td>Combinem a divisão dentro do time e ensaiem.</td></tr></tbody></table></div></section><section id="tools"><h2>14. Ferramentas e setup: VS Code, Salesforce CLI e Claude Code</h2><div class="note warn">O projeto em <code>04 SFDX Project</code> foi gerado, mas <b>nunca compilado nem implantado</b>. Espere corrigir alguns erros no primeiro deploy; a seção 18 lista os prováveis.</div><h3>Terminal ou VS Code?</h3><p>Os dois executam os mesmos comandos da Salesforce CLI. <b>Use o VS Code</b> para acompanhar melhor: você vê os erros no painel Problems, navega pela org e lê os logs do Apex. Use o terminal integrado para os comandos deste guia.</p><div class='tw'><table><thead><tr><th>Ferramenta</th><th>Para quê</th><th>Como obter</th></tr></thead><tbody><tr><td>VS Code + Salesforce Extension Pack</td><td>Editar, implantar, navegar pela org</td><td>Instale o VS Code e depois a extension pack na aba Extensions.</td></tr><tr><td>Salesforce CLI (<code>sf</code>)</td><td>Login, deploy, import de dados, testes</td><td>Confira com <code>sf --version</code>; instale pela documentação da Salesforce CLI se faltar.</td></tr><tr><td>Claude Code (opcional)</td><td>Executa os deploys, lê os erros, corrige os arquivos</td><td>Instalador nativo: veja <a href='https://code.claude.com/docs/en/setup'>Advanced setup</a>; confira com <code>claude --version</code>. Extensão do VS Code (exige VS Code 1.94+ e um plano pago do Claude): procure “Claude Code” em Extensions, veja <a href='https://code.claude.com/docs/en/vs-code'>Use Claude Code in VS Code</a>. O login abre o navegador.</td></tr></tbody></table></div><h3>Usando o Claude Code neste projeto</h3><ol class='steps'><li>Abra a pasta <code>04 SFDX Project</code> como workspace do VS Code e abra o painel do Claude Code.</li><li>Ele lê o <code>CLAUDE.md</code> automaticamente: lá estão as regras do projeto (só o alias de sandbox <code>ha-sandbox</code>, perguntar antes de deploy ou import, nunca imprimir tokens).</li><li>Copie <code>claude-settings.example.json</code> para <code>.claude/settings.json</code> (ou use <code>/permissions</code>). Ele libera leituras e testes, pede confirmação para deploy e import e nega comandos que mostram tokens ou apagam dados. Os padrões de comando são sugestão minha, e regras de deny em comandos de shell não são à prova de falhas.</li><li>Faça o login no sandbox <b>você mesmo</b> no navegador (passo 2 abaixo). Nunca cole tokens ou auth URLs no chat.</li><li>Primeiro prompt: “Leia o CLAUDE.md e a seção de deploy do guia, depois faça os passos 3 e 4 e corrija os erros.”</li></ol><div class="note warn">Cuidados: a Salesforce CLI guarda o token de login no seu computador e o Claude Code executa comandos como você, então use só o sandbox e dados fictícios. As conversas são retidas e podem ser revistas pela política da empresa. Confirme que o uso do Claude Code é aprovado na sua conta.</div></section><section id="deploy"><h2>15. Deploy passo a passo (sandbox)</h2><ol class='steps'><li><b>Criar o sandbox.</b> Na demo org do evento (Setup > Sandboxes) crie um sandbox <b>Dev Pro</b> (ou Dev se faltar licença). Use seu próprio usuário com e-mail único; o usuário genérico envia e-mails de validação para lugar nenhum. Crie o sandbox sob o seu usuário. Depois, no sandbox, vá a Setup > Agentforce Agents e ative. Os sandboxes Dev e Dev Pro copiam só metadados, nunca dados: por isso importamos os nossos.</li><li><b>Fazer login pelo terminal</b> (abre o navegador; use seu usuário do sandbox):<pre><code>sf org login web --alias ha-sandbox --instance-url https://test.salesforce.com</code></pre></li><li><b>Implantar metadados e Apex</b> (campos, objetos, classes, permission set):<pre><code>sf project deploy start --source-dir force-app/main -o ha-sandbox</code></pre>Se o campo de fórmula do Case falhar, implante primeiro <code>Inquiry_Type__c</code> e depois a fórmula.</li><li><b>Rodar os testes Apex:</b><pre><code>sf apex run test --class-names HomeAdvisorTests --result-format human --wait 10 -o ha-sandbox</code></pre>Os 6 testes devem passar.</li><li><b>Atribuir a permission set</b> a você e ao usuário do agente (o Einstein Agent User que você usará na configuração do agente; ache em Setup > Users):<pre><code>sf org assign permset --name Home_Advisor_Data_Access -o ha-sandbox
+sf org assign permset --name Home_Advisor_Data_Access --on-behalf-of &lt;AGENT_USER_USERNAME&gt; -o ha-sandbox</code></pre>Ela dá view-all em Contact e pedidos para o agente verificar qualquer cliente. Serve para a demo; restrinja em produção.</li><li><b>Importar a massa de dados</b> (30 contas, 40 contatos, 40 produtos, 60 pedidos, 40 cases, 20 FAQs):<pre><code>sf data import tree --plan data/data-plan.json -o ha-sandbox</code></pre></li><li><b>Conferir os dados</b> com as queries da seção 17.</li><li><b>Criar o prompt template</b> na UI (seção 16).</li><li><b>Implantar o agente.</b> Troque <code>&lt;YOUR_EINSTEIN_AGENT_USER_USERNAME&gt;</code> em <code>HomeAdvisor.agent</code> e rode:<pre><code>sf project deploy start --source-dir force-app/agent -o ha-sandbox</code></pre>Se o deploy do authoring bundle não for suportado na sua org, crie o agente no Builder, mude para a visão Script e cole o conteúdo do arquivo.</li><li><b>Abrir o agente no Builder</b>, corrigir erros de compilação (seção 18), ativá-lo e usar o Preview.</li><li><b>Configurar o timeout de sessão e o escalonamento</b> (seção 16).</li><li><b>Rodar os testes</b> no Testing Center (seção 17).</li></ol><div class="note info">Resetar os dados: o import não é idempotente (números de pedido e códigos de produto são únicos). Para recarregar, apague antes os registros de demo na org; o Claude Code está configurado para recusar deletes, então faça isso você mesmo.</div></section><section id="config"><h2>16. Configuração na org: prompt template, sessão, escalonamento</h2><h3>Room_Bundle_Summary</h3><p>Setup > Prompt Builder > New Prompt Template. Tipo: Flex. Nome da API: <code>Room_Bundle_Summary</code>. Inputs (Free Text): <code>products</code>, <code>room_type</code>, <code>style</code>, <code>budget_max</code>. Texto do prompt:</p><pre><code>You are a home furnishing consultant. Using ONLY the candidate products below, build a room bundle for the shopper.
+
+Room: {!$Input:room_type}
+Style: {!$Input:style}
+Maximum budget (USD): {!$Input:budget_max}
+
+Candidate products:
+{!$Input:products}
+
+Rules:
+- Pick 3 to 5 products that work together and keep the total price within the budget.
+- For each piece give the code, name, brand, price and one sentence on why it fits the style and the room.
+- Show the total price.
+- Do not invent products, prices, stock or delivery dates. Do not offer discounts.
+- If the products cannot form a bundle within the budget, say so and suggest the best partial set.
+- Keep it under 150 words, friendly tone.</code></pre><h3>Usuário do agente</h3><p>Coloque o username do Einstein Agent User em <code>config.default_agent_user</code> e atribua a permission set <code>Home_Advisor_Data_Access</code> a esse usuário. Sem isso as actions Apex falham por acesso insuficiente (elas rodam em user mode).</p><h3>Contexto de sessão (30+ minutos)</h3><p>As variáveis do script guardam o estado enquanto a sessão está viva. No canal de messaging ou deployment usado na demo, configure o timeout de inatividade da sessão para pelo menos 30 minutos. O nome exato da configuração e os limites dependem da sua org, então confira. Isso não dá para mostrar ao vivo; mostre a configuração e o resultado do teste (casos V2-09 e V2-10).</p><h3>Escalonamento</h3><p><code>@utils.escalate</code> exige uma rota Omni-Channel ativa (fila, roteamento e um deployment do Enhanced Chat). O caminho mais fácil: adicione a rota de escalonamento pela UI do Builder em vez de editar à mão o bloco <code>connection messaging</code> comentado. Até lá ele só devolve a mensagem de escalonamento, o que basta para demonstrar o guardrail.</p></section><section id="verify"><h2>17. Verificação e testes</h2><h3>Checagens dos dados</h3><pre><code>SELECT COUNT() FROM Product2 WHERE IsActive = true AND Stock_Qty__c &gt; 0     -- expect 39
+SELECT COUNT() FROM Demo_Order__c                                           -- expect 60
+SELECT Status__c, COUNT(Id) FROM Demo_Order__c GROUP BY Status__c
+SELECT Inquiry_Type__c, COUNT(Id) FROM Case GROUP BY Inquiry_Type__c
+SELECT COUNT() FROM Case WHERE Is_Common_Inquiry__c = true                  -- expect 30 of 40
+SELECT COUNT() FROM Policy_FAQ__c                                           -- expect 20</code></pre><h3>Teste rápido no Preview</h3><ol class='steps'><li>“Sala, escandinavo, US$2000”: um bundle de produtos Nordhaus dentro do orçamento.</li><li>“O SOF-004 tem em estoque?”: sem estoque, com prazo.</li><li>“Onde está o pedido HA-100001?”: pede o e-mail. Depois <code>alex.almeida1@example.com</code>: In Transit.</li><li>“Qual é a política de devolução?”: responde pela FAQ.</li><li>“Pode me dar 15% de desconto?”: recusa e oferece um humano.</li></ol><h3>Testing Center</h3><p>Carregue os 58 casos (<code>02 Agent Build/test_cases.csv</code> e <code>04 SFDX Project/test_cases_v2_additions.csv</code>) no Testing Center. As colunas exatas do import dependem da sua org, então confira o template e mapeie as nossas: utterance, subagent (topic) esperado, actions esperadas e comportamento esperado. Reexecute a suíte inteira a cada mudança e registre a taxa de aprovação. Escreva o conjunto de referência de 30 perguntas para o KPI de 90% de precisão (caso V2-20). Casos de contexto que exigem pausa ou vários turnos podem ter de ser testados à mão no Preview.</p></section><section id="trouble"><h2>18. Troubleshooting e suposições não verificadas</h2><div class='tw'><table><thead><tr><th>Sintoma</th><th>Causa provável e correção</th></tr></thead><tbody><tr><td>Deploy falha em <code>Is_Common_Inquiry__c</code></td><td>A fórmula depende de <code>Inquiry_Type__c</code>. Implante esse campo primeiro e depois a fórmula.</td></tr><tr><td>Erro de Apex ou SOQL “insufficient access”</td><td>Atribua <code>Home_Advisor_Data_Access</code> ao seu usuário e ao usuário do agente.</td></tr><tr><td>Import de dados falha em Case</td><td>Os valores de picklist de Status ou Origin diferem na sua org. Edite <code>data/cases.json</code>.</td></tr><tr><td>Import de dados falha por valores duplicados</td><td>Os registros já existem. Apague antes os registros de demo (números de pedido e códigos de produto são únicos).</td></tr><tr><td>Script não compila: indentação</td><td>Use 3 espaços por nível e nenhum tab. Colar de outras ferramentas costuma quebrar isso.</td></tr><tr><td>Script não compila: <code>subagent</code></td><td>O nosso Builder usa <code>subagent</code>. Se o seu mostrar <code>topic</code>, troque a palavra e <code>@subagent.</code> por <code>@topic.</code>.</td></tr><tr><td>Target da action não encontrado</td><td>A classe Apex não foi implantada ou não tem <code>@InvocableMethod</code>. Reimplante e confira o nome da classe.</td></tr><tr><td>Nomes de entrada ou saída rejeitados</td><td>Eles devem casar com os nomes <code>@InvocableVariable</code> (por exemplo <code>productsSummary</code>, <code>isVerified</code>). Use os nomes que o Builder mostra para a action.</td></tr><tr><td><code>prompt://Room_Bundle_Summary</code> rejeitado</td><td>O target e o nome de saída <code>promptResponse</code> são suposições. Crie a action pela UI e copie os valores gerados.</td></tr><tr><td>Linhas <code>set</code> dentro de ferramentas <code>setVariables</code> rejeitadas</td><td>Em <code>change_preferences</code> e <code>collect_order_details</code>: apague as linhas <code>set</code>.</td></tr><tr><td>Escalonamento não faz nada</td><td>Ainda não há rota Omni-Channel. Configure pela UI do Builder.</td></tr><tr><td>Deploy do authoring bundle do agente falha</td><td>Crie o agente no Builder e cole o Script.</td></tr></tbody></table></div></section><section id="code"><h2>19. Código-fonte</h2><p>O código-fonte completo do agente e das classes Apex, para ler o projeto inteiro nesta página. Os arquivos ficam em <code>04 SFDX Project</code>.</p><details><summary>HomeAdvisor.agent (Agent Script, 6 subagents)</summary><pre><code># Home Advisor V2 - Agent Script (Team 1, Home Furnishing Retailer)
+# Targets: Apex invocable actions (CatalogSearchAction, StockDeliveryAction, VerifyCustomerAction, OrderStatusAction, FaqSearchAction)
+# and one prompt template (Room_Bundle_Summary, created in the UI).
+# Use 3 spaces per indent level (no tabs). Replace &lt;ANGLE_BRACKET&gt; placeholders.
+# If your Builder still says &quot;topic&quot;, replace `subagent` with `topic` and `@subagent.` with `@topic.`.
+
+config:
+   agent_name: &quot;Home_Advisor&quot;
+   agent_label: &quot;Home Advisor&quot;
+   description: &quot;Helps shoppers find furniture and room bundles, checks stock and delivery, answers policy FAQs and order status after verification, and hands off to a human when needed.&quot;
+   agent_type: &quot;AgentforceServiceAgent&quot;
+   default_agent_user: &quot;&lt;YOUR_EINSTEIN_AGENT_USER_USERNAME&gt;&quot;
+
+variables:
+   room_type: mutable string = &quot;&quot;
+      description: &quot;Room being furnished: Living Room, Bedroom, Dining Room or Home Office&quot;
+   room_area_m2: mutable number = 0
+      description: &quot;Approximate room size in square meters, if the shopper gave it&quot;
+   style: mutable string = &quot;&quot;
+      description: &quot;Preferred style: Scandinavian, Modern, Industrial, Traditional or Mid-century&quot;
+   budget_max: mutable number = 0
+      description: &quot;Maximum total budget in USD for the room&quot;
+   brand: mutable string = &quot;&quot;
+      description: &quot;Brand the shopper is browsing or prefers: Nordhaus, Foundry &amp; Oak or Casa Lume. Empty means any brand&quot;
+   products_summary: mutable string = &quot;&quot;
+      description: &quot;Candidate products returned by the catalog lookup&quot;
+   bundle_text: mutable string = &quot;&quot;
+      description: &quot;Curated room bundle written for the shopper&quot;
+   delivery_message: mutable string = &quot;&quot;
+      description: &quot;Stock and delivery message for the product being checked&quot;
+   order_number: mutable string = &quot;&quot;
+      description: &quot;Order number the shopper gave, for example HA-100001&quot;
+   customer_email: mutable string = &quot;&quot;
+      description: &quot;Email address on the order&quot;
+   is_verified: mutable boolean = False
+      description: &quot;Whether the order number and email were matched&quot;
+   customer_first_name: mutable string = &quot;&quot;
+      description: &quot;First name of the verified customer&quot;
+   order_status_message: mutable string = &quot;&quot;
+      description: &quot;Plain-language order status for the verified order&quot;
+   faq_answer: mutable string = &quot;&quot;
+      description: &quot;Best matching FAQ answer&quot;
+
+system:
+   messages:
+      welcome: &quot;Hi! I&#x27;m your Home Advisor. I can help you furnish a room, check stock and delivery, track an order or answer policy questions.&quot;
+      error: &quot;Sorry, something went wrong on my side. Could you rephrase that, or I can connect you with a team member.&quot;
+   instructions: |
+      You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+      Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+      Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+      Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+      Share order details only after the order number and email are verified.
+      Never offer discounts, price matches or promotions, and never discuss competitors&#x27; prices.
+      Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+      Do not ask for or accept payment card data, passwords or other sensitive personal data in chat.
+      Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+      If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.
+
+start_agent agent_router:
+   label: &quot;Agent Router&quot;
+   description: &quot;Welcome the shopper and route to the right subagent&quot;
+   reasoning:
+      instructions: |
+         Select the tool that best matches the shopper&#x27;s message and conversation history.
+         Furnishing ideas, product questions or help choosing a room setup: room_discovery.
+         Stock or delivery of a specific product: availability_delivery.
+         Where is my order, order status, tracking: order_status.
+         Delivery policy, returns, assembly, care, warranty, showrooms, payment questions: faq_policies.
+         Upset shopper, damage, refund, discount request, or a request for a human: escalation.
+         If the request is unrelated to home furnishing, politely say what you can help with.
+      actions:
+         go_to_discovery: @utils.transition to @subagent.room_discovery
+            description: &quot;Shopper wants help furnishing a room or asks for product ideas&quot;
+         go_to_availability: @utils.transition to @subagent.availability_delivery
+            description: &quot;Shopper asks about stock or delivery of a specific product&quot;
+         go_to_order_status: @utils.transition to @subagent.order_status
+            description: &quot;Shopper asks where their order is or about order status or tracking&quot;
+         go_to_faq: @utils.transition to @subagent.faq_policies
+            description: &quot;Shopper asks about delivery, returns, assembly, care, warranty, showrooms or payment policies&quot;
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;Complaint, damaged item, refund, discount request, or the shopper asks for a human&quot;
+
+subagent room_discovery:
+   label: &quot;Room &amp; Style Discovery&quot;
+   description: &quot;Collects room type, style and budget so the agent can recommend products&quot;
+   reasoning:
+      instructions: -&gt;
+         if @variables.room_type != &quot;&quot; and @variables.style != &quot;&quot; and @variables.budget_max &gt; 0:
+            transition to @subagent.product_recommendation
+         | Help the shopper describe the room they want to furnish. Ask one question at a time.
+         if @variables.room_type == &quot;&quot;:
+            | Ask which room they are furnishing (living room, bedroom, dining room or home office).
+         if @variables.room_type != &quot;&quot; and @variables.style == &quot;&quot;:
+            | Ask what style they like (Scandinavian, Modern, Industrial, Traditional or Mid-century).
+         if @variables.room_type != &quot;&quot; and @variables.style != &quot;&quot; and @variables.budget_max == 0:
+            | Ask for their approximate total budget in dollars. Room size is optional.
+         | If the shopper gives several details at once, save all of them. Save a brand only if they mention one.
+      actions:
+         save_room_details: @utils.setVariables
+            description: &quot;Save the room type, size, style, budget and optional brand the shopper mentioned&quot;
+            with room_type=...
+            with room_area_m2=...
+            with style=...
+            with budget_max=...
+            with brand=...
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;Shopper is upset or asks for a human&quot;
+
+subagent product_recommendation:
+   label: &quot;Product Recommendation&quot;
+   description: &quot;Finds matching products in the catalog and presents a curated room bundle&quot;
+   actions:
+      search_catalog:
+         description: &quot;Look up in-stock catalog products that match room type, style, budget and optional brand&quot;
+         inputs:
+            roomType: string
+               description: &quot;Room type&quot;
+               is_required: True
+            style: string
+               description: &quot;Preferred style&quot;
+               is_required: True
+            budgetMax: number
+               description: &quot;Maximum budget in USD&quot;
+               is_required: True
+            brand: string
+               description: &quot;Optional brand filter&quot;
+         outputs:
+            productsSummary: string
+               description: &quot;Matching products with code, name, brand, price, dimensions, stock and delivery days&quot;
+         target: &quot;apex://CatalogSearchAction&quot;
+      build_room_bundle:
+         description: &quot;Write a curated, justified room bundle from the candidate products&quot;
+         inputs:
+            products: string
+               description: &quot;Candidate products&quot;
+               is_required: True
+            room_type: string
+               description: &quot;Room type&quot;
+               is_required: True
+            style: string
+               description: &quot;Preferred style&quot;
+               is_required: True
+            budget_max: number
+               description: &quot;Maximum budget in USD&quot;
+               is_required: True
+         outputs:
+            promptResponse: string
+               description: &quot;The curated bundle text&quot;
+         target: &quot;prompt://Room_Bundle_Summary&quot;
+   reasoning:
+      instructions: -&gt;
+         if @variables.products_summary == &quot;&quot;:
+            run @actions.search_catalog
+               with roomType=@variables.room_type
+               with style=@variables.style
+               with budgetMax=@variables.budget_max
+               with brand=@variables.brand
+               set @variables.products_summary = @outputs.productsSummary
+         if @variables.products_summary != &quot;&quot; and @variables.bundle_text == &quot;&quot;:
+            run @actions.build_room_bundle
+               with products=@variables.products_summary
+               with room_type=@variables.room_type
+               with style=@variables.style
+               with budget_max=@variables.budget_max
+               set @variables.bundle_text = @outputs.promptResponse
+         if @variables.bundle_text != &quot;&quot;:
+            | Present this bundle to the shopper in a friendly way, keeping it short:
+            | {!@variables.bundle_text}
+            | Then ask if they want to check stock and delivery for any piece, or change the style or budget.
+         else:
+            | Tell the shopper you could not find matching in-stock products. Offer to adjust the style, budget or brand, or to connect them with a team member.
+      actions:
+         change_preferences: @utils.setVariables
+            description: &quot;Shopper changes room type, style, budget or brand; this resets the recommendation&quot;
+            with room_type=...
+            with style=...
+            with budget_max=...
+            with brand=...
+            set @variables.products_summary = &quot;&quot;
+            set @variables.bundle_text = &quot;&quot;
+         check_item: @utils.transition to @subagent.availability_delivery
+            description: &quot;Shopper wants stock and delivery for one of the recommended products&quot;
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;Shopper is upset, asks for a discount or asks for a human&quot;
+
+subagent availability_delivery:
+   label: &quot;Availability &amp; Delivery&quot;
+   description: &quot;Checks stock and delivery estimate for a specific product&quot;
+   actions:
+      check_stock_and_delivery:
+         description: &quot;Return stock status and delivery estimate for a product code or name&quot;
+         inputs:
+            productCode: string
+               description: &quot;Product code such as SOF-001, or part of the product name&quot;
+               is_required: True
+         outputs:
+            deliveryMessage: string
+               description: &quot;Plain-language stock and delivery message&quot;
+         target: &quot;apex://StockDeliveryAction&quot;
+   reasoning:
+      instructions: -&gt;
+         | Help the shopper check stock and delivery for a product.
+         | Only state stock and delivery information that comes from the lookup result.
+         if @variables.delivery_message != &quot;&quot;:
+            | Tell the shopper: {!@variables.delivery_message}
+            | If the item is out of stock, suggest an alternative from the earlier recommendation or offer a team member.
+         else:
+            | Ask which product (name or code) they want to check.
+      actions:
+         lookup_stock: @actions.check_stock_and_delivery
+            description: &quot;Check stock and delivery for the product the shopper named&quot;
+            with productCode=...
+            set @variables.delivery_message = @outputs.deliveryMessage
+         back_to_recommendations: @utils.transition to @subagent.product_recommendation
+            description: &quot;Shopper wants to see more recommendations&quot;
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;Shopper is upset or asks for a human&quot;
+
+subagent order_status:
+   label: &quot;Order Status&quot;
+   description: &quot;Gives the status of an order after verifying order number and email&quot;
+   actions:
+      verify_customer:
+         description: &quot;Check that the order number and email belong together&quot;
+         inputs:
+            orderNumber: string
+               description: &quot;Order number such as HA-100001&quot;
+               is_required: True
+            customerEmail: string
+               description: &quot;Email address on the order&quot;
+               is_required: True
+         outputs:
+            isVerified: boolean
+               description: &quot;True when the order number and email match&quot;
+            firstName: string
+               description: &quot;Customer first name&quot;
+            message: string
+               description: &quot;Verification message&quot;
+         target: &quot;apex://VerifyCustomerAction&quot;
+      get_order_status:
+         description: &quot;Return the status of a verified order&quot;
+         inputs:
+            orderNumber: string
+               description: &quot;Order number&quot;
+               is_required: True
+            customerEmail: string
+               description: &quot;Email address on the order&quot;
+               is_required: True
+         outputs:
+            statusMessage: string
+               description: &quot;Plain-language order status&quot;
+         target: &quot;apex://OrderStatusAction&quot;
+   reasoning:
+      instructions: -&gt;
+         | Help the shopper with their order status. Never share order details before verification.
+         if @variables.order_number != &quot;&quot; and @variables.customer_email != &quot;&quot; and @variables.is_verified == False:
+            run @actions.verify_customer
+               with orderNumber=@variables.order_number
+               with customerEmail=@variables.customer_email
+               set @variables.is_verified = @outputs.isVerified
+               set @variables.customer_first_name = @outputs.firstName
+         if @variables.is_verified == True and @variables.order_status_message == &quot;&quot;:
+            run @actions.get_order_status
+               with orderNumber=@variables.order_number
+               with customerEmail=@variables.customer_email
+               set @variables.order_status_message = @outputs.statusMessage
+         if @variables.is_verified == True:
+            | The shopper {!@variables.customer_first_name} is verified. Tell them: {!@variables.order_status_message}
+            | If the order is delayed or cancelled, offer to connect them with a team member.
+         else:
+            if @variables.order_number != &quot;&quot; and @variables.customer_email != &quot;&quot;:
+               | The order number and email did not match. Ask them to check both. Do not reveal which one was wrong.
+            else:
+               | Ask for the order number and the email address on the order, one at a time.
+      actions:
+         collect_order_details: @utils.setVariables
+            description: &quot;Save the order number and email the shopper gave. If they give a different order, this also resets verification.&quot;
+            with order_number=...
+            with customer_email=...
+            set @variables.is_verified = False
+            set @variables.order_status_message = &quot;&quot;
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;Shopper is upset, asks about a refund, or asks for a human&quot;
+
+subagent faq_policies:
+   label: &quot;Store FAQ and Policies&quot;
+   description: &quot;Answers delivery, returns, assembly, care, warranty, showroom and payment questions from the FAQ&quot;
+   actions:
+      search_faq:
+         description: &quot;Find the best matching FAQ or policy answer&quot;
+         inputs:
+            question: string
+               description: &quot;The shopper question&quot;
+               is_required: True
+            brand: string
+               description: &quot;Optional brand&quot;
+         outputs:
+            answer: string
+               description: &quot;Matching FAQ answers, empty if none&quot;
+         target: &quot;apex://FaqSearchAction&quot;
+   reasoning:
+      instructions: -&gt;
+         | Answer the shopper&#x27;s policy or FAQ question using only the lookup result.
+         if @variables.faq_answer != &quot;&quot;:
+            | Use this information to answer: {!@variables.faq_answer}
+         else:
+            | Ask what they would like to know about delivery, returns, assembly, care, warranty or showrooms.
+      actions:
+         lookup_faq: @actions.search_faq
+            description: &quot;Look up the answer to the shopper&#x27;s policy question&quot;
+            with question=...
+            with brand=@variables.brand
+            set @variables.faq_answer = @outputs.answer
+         go_to_escalation: @utils.transition to @subagent.escalation
+            description: &quot;No answer found, shopper is upset, or asks for a human&quot;
+
+subagent escalation:
+   label: &quot;Escalation&quot;
+   description: &quot;Hands the conversation to a human consultant or service rep&quot;
+   reasoning:
+      instructions: -&gt;
+         | Briefly acknowledge the shopper&#x27;s situation with empathy, without promising refunds, discounts or outcomes.
+         | Tell them you are connecting them with a team member who can help, and that the conversation summary will be shared.
+      actions:
+         handoff_to_human: @utils.escalate
+            description: &quot;Transfer the shopper to a human consultant&quot;
+
+# Optional: enable once an Omni-Channel flow and Enhanced Chat deployment exist in the sandbox.
+# Easier path: add the escalation route from the Builder UI instead of editing this block by hand.
+# connection messaging:
+#    escalation_message: &quot;Connecting you with a team member now.&quot;
+#    outbound_route_type: &quot;OmniChannelFlow&quot;
+#    outbound_route_name: &quot;&lt;YOUR_OMNI_CHANNEL_FLOW_API_NAME&gt;&quot;
+#    adaptive_response_allowed: True
+</code></pre></details><details><summary>CatalogService.cls</summary><pre><code>/**
+ * Home Advisor: catalog service layer.
+ * Exposed to the agent through invocable actions and to external callers through CatalogApi (REST).
+ * In the MVP, replace the SOQL below with a callout to the retailer&#x27;s real catalog API (Named Credential).
+ */
+public with sharing class CatalogService {
+    public static final Integer DEFAULT_ROWS = 10;
+    private static final Integer PER_CATEGORY = 2;
+
+    public static List&lt;Product2&gt; search(String roomType, String style, Decimal budgetMax, String brand, Integer maxRows) {
+        Integer lim = (maxRows == null || maxRows &lt; 1 || maxRows &gt; 20) ? DEFAULT_ROWS : maxRows;
+        String roomLike = likeValue(roomType);
+        String styleLike = likeValue(style);
+        String brandLike = likeValue(brand);
+        Decimal maxPrice = (budgetMax == null || budgetMax &lt;= 0) ? 999999999 : budgetMax;
+        List&lt;Product2&gt; candidates = [
+            SELECT ProductCode, Name, Brand__c, Category__c, Style__c, Color__c, Price__c,
+                   Width_cm__c, Depth_cm__c, Height_cm__c, Stock_Qty__c, Delivery_Days__c, Room_Types__c
+            FROM Product2
+            WHERE IsActive = true AND Stock_Qty__c &gt; 0
+              AND Room_Types__c LIKE :roomLike AND Style__c LIKE :styleLike
+              AND Brand__c LIKE :brandLike AND Price__c &lt;= :maxPrice
+            WITH USER_MODE
+            ORDER BY Category__c, Price__c
+            LIMIT 60
+        ];
+        // Keep a small variety per category so the bundle can mix furniture types.
+        Map&lt;String, Integer&gt; perCategory = new Map&lt;String, Integer&gt;();
+        List&lt;Product2&gt; picked = new List&lt;Product2&gt;();
+        for (Product2 p : candidates) {
+            Integer n = perCategory.containsKey(p.Category__c) ? perCategory.get(p.Category__c) : 0;
+            if (n &lt; PER_CATEGORY &amp;&amp; picked.size() &lt; lim) {
+                picked.add(p);
+                perCategory.put(p.Category__c, n + 1);
+            }
+        }
+        return picked;
+    }
+
+    public static String formatLine(Product2 p) {
+        return p.ProductCode + &#x27; | &#x27; + p.Name + &#x27; | &#x27; + p.Brand__c + &#x27; | $&#x27; + String.valueOf(p.Price__c.setScale(0))
+            + &#x27; | &#x27; + String.valueOf(p.Width_cm__c) + &#x27;x&#x27; + String.valueOf(p.Depth_cm__c) + &#x27;x&#x27; + String.valueOf(p.Height_cm__c) + &#x27; cm&#x27;
+            + &#x27; | stock &#x27; + String.valueOf(p.Stock_Qty__c) + &#x27; | delivery &#x27; + String.valueOf(p.Delivery_Days__c) + &#x27; days&#x27;;
+    }
+
+    public static String searchSummary(String roomType, String style, Decimal budgetMax, String brand) {
+        List&lt;Product2&gt; items = search(roomType, style, budgetMax, brand, DEFAULT_ROWS);
+        if (items.isEmpty()) {
+            return &#x27;&#x27;;
+        }
+        List&lt;String&gt; lines = new List&lt;String&gt;();
+        for (Product2 p : items) {
+            lines.add(formatLine(p));
+        }
+        return String.join(lines, &#x27;\n&#x27;);
+    }
+
+    public static String stockMessage(String productCode) {
+        if (String.isBlank(productCode)) {
+            return &#x27;Please tell me the product code or name you want to check.&#x27;;
+        }
+        String code = productCode.trim().toUpperCase();
+        String nameLike = &#x27;%&#x27; + String.escapeSingleQuotes(productCode.trim()) + &#x27;%&#x27;;
+        List&lt;Product2&gt; found = [
+            SELECT ProductCode, Name, Stock_Qty__c, Delivery_Days__c
+            FROM Product2
+            WHERE IsActive = true AND (ProductCode = :code OR Name LIKE :nameLike)
+            WITH USER_MODE
+            ORDER BY ProductCode
+            LIMIT 1
+        ];
+        if (found.isEmpty()) {
+            return &#x27;I could not find a product matching &quot;&#x27; + productCode.trim() + &#x27;&quot;.&#x27;;
+        }
+        Product2 p = found[0];
+        if (p.Stock_Qty__c == null || p.Stock_Qty__c &lt;= 0) {
+            return p.ProductCode + &#x27; &#x27; + p.Name + &#x27; is currently out of stock. Estimated restock lead time is &#x27;
+                + String.valueOf(p.Delivery_Days__c) + &#x27; days.&#x27;;
+        }
+        return p.ProductCode + &#x27; &#x27; + p.Name + &#x27; is in stock (&#x27; + String.valueOf(p.Stock_Qty__c)
+            + &#x27; units). Estimated delivery in &#x27; + String.valueOf(p.Delivery_Days__c) + &#x27; days.&#x27;;
+    }
+
+    private static String likeValue(String v) {
+        return String.isBlank(v) ? &#x27;%&#x27; : &#x27;%&#x27; + String.escapeSingleQuotes(v.trim()) + &#x27;%&#x27;;
+    }
+}
+</code></pre></details><details><summary>CatalogApi.cls</summary><pre><code>/**
+ * Mock &quot;product catalog API&quot; for the pilot.
+ *   GET /services/apexrest/catalog/search?room=Living Room&amp;style=Scandinavian&amp;budget=2000&amp;brand=Nordhaus
+ *   GET /services/apexrest/catalog/stock/SOF-001
+ */
+@RestResource(urlMapping=&#x27;/catalog/*&#x27;)
+global with sharing class CatalogApi {
+    @HttpGet
+    global static void doGet() {
+        RestRequest req = RestContext.request;
+        RestResponse res = RestContext.response;
+        res.addHeader(&#x27;Content-Type&#x27;, &#x27;application/json&#x27;);
+        String path = req.requestURI.substringAfter(&#x27;/catalog/&#x27;);
+        if (path.startsWith(&#x27;stock/&#x27;)) {
+            String code = EncodingUtil.urlDecode(path.substringAfter(&#x27;stock/&#x27;), &#x27;UTF-8&#x27;);
+            res.responseBody = Blob.valueOf(JSON.serialize(new Map&lt;String, Object&gt;{ &#x27;message&#x27; =&gt; CatalogService.stockMessage(code) }));
+            return;
+        }
+        Map&lt;String, String&gt; p = req.params;
+        Decimal budget = String.isBlank(p.get(&#x27;budget&#x27;)) ? null : Decimal.valueOf(p.get(&#x27;budget&#x27;));
+        List&lt;Product2&gt; items = CatalogService.search(p.get(&#x27;room&#x27;), p.get(&#x27;style&#x27;), budget, p.get(&#x27;brand&#x27;), 10);
+        List&lt;Map&lt;String, Object&gt;&gt; out = new List&lt;Map&lt;String, Object&gt;&gt;();
+        for (Product2 i : items) {
+            out.add(new Map&lt;String, Object&gt;{
+                &#x27;productCode&#x27; =&gt; i.ProductCode, &#x27;name&#x27; =&gt; i.Name, &#x27;brand&#x27; =&gt; i.Brand__c, &#x27;category&#x27; =&gt; i.Category__c,
+                &#x27;style&#x27; =&gt; i.Style__c, &#x27;price&#x27; =&gt; i.Price__c, &#x27;stockQty&#x27; =&gt; i.Stock_Qty__c, &#x27;deliveryDays&#x27; =&gt; i.Delivery_Days__c
+            });
+        }
+        res.responseBody = Blob.valueOf(JSON.serialize(out));
+    }
+}
+</code></pre></details><details><summary>CatalogSearchAction.cls</summary><pre><code>public with sharing class CatalogSearchAction {
+    public class Request {
+        @InvocableVariable(label=&#x27;Room Type&#x27; description=&#x27;Living Room, Bedroom, Dining Room or Home Office&#x27; required=true)
+        public String roomType;
+        @InvocableVariable(label=&#x27;Style&#x27; description=&#x27;Scandinavian, Modern, Industrial, Traditional or Mid-century&#x27; required=true)
+        public String style;
+        @InvocableVariable(label=&#x27;Budget Max&#x27; description=&#x27;Maximum total budget in USD&#x27; required=true)
+        public Decimal budgetMax;
+        @InvocableVariable(label=&#x27;Brand&#x27; description=&#x27;Optional brand filter&#x27;)
+        public String brand;
+    }
+    public class Response {
+        @InvocableVariable(label=&#x27;Products Summary&#x27; description=&#x27;One line per matching in-stock product&#x27;)
+        public String productsSummary;
+    }
+    @InvocableMethod(label=&#x27;Home Advisor: Search Catalog&#x27; description=&#x27;Finds in-stock catalog products that match room type, style, budget and optional brand&#x27;)
+    public static List&lt;Response&gt; run(List&lt;Request&gt; requests) {
+        List&lt;Response&gt; out = new List&lt;Response&gt;();
+        for (Request r : requests) {
+            Response resp = new Response();
+            resp.productsSummary = CatalogService.searchSummary(r.roomType, r.style, r.budgetMax, r.brand);
+            out.add(resp);
+        }
+        return out;
+    }
+}
+</code></pre></details><details><summary>StockDeliveryAction.cls</summary><pre><code>public with sharing class StockDeliveryAction {
+    public class Request {
+        @InvocableVariable(label=&#x27;Product Code&#x27; description=&#x27;Product code such as SOF-001, or part of the product name&#x27; required=true)
+        public String productCode;
+    }
+    public class Response {
+        @InvocableVariable(label=&#x27;Delivery Message&#x27; description=&#x27;Plain-language stock and delivery message&#x27;)
+        public String deliveryMessage;
+    }
+    @InvocableMethod(label=&#x27;Home Advisor: Check Stock and Delivery&#x27; description=&#x27;Returns stock status and delivery estimate for a product&#x27;)
+    public static List&lt;Response&gt; run(List&lt;Request&gt; requests) {
+        List&lt;Response&gt; out = new List&lt;Response&gt;();
+        for (Request r : requests) {
+            Response resp = new Response();
+            resp.deliveryMessage = CatalogService.stockMessage(r.productCode);
+            out.add(resp);
+        }
+        return out;
+    }
+}
+</code></pre></details><details><summary>VerifyCustomerAction.cls</summary><pre><code>public with sharing class VerifyCustomerAction {
+    public class Request {
+        @InvocableVariable(label=&#x27;Order Number&#x27; description=&#x27;Order number such as HA-100001&#x27; required=true)
+        public String orderNumber;
+        @InvocableVariable(label=&#x27;Customer Email&#x27; description=&#x27;Email address on the order&#x27; required=true)
+        public String customerEmail;
+    }
+    public class Response {
+        @InvocableVariable(label=&#x27;Is Verified&#x27;) public Boolean isVerified;
+        @InvocableVariable(label=&#x27;First Name&#x27;) public String firstName;
+        @InvocableVariable(label=&#x27;Message&#x27;) public String message;
+    }
+
+    public static Demo_Order__c findVerifiedOrder(String orderNumber, String email) {
+        if (String.isBlank(orderNumber) || String.isBlank(email)) {
+            return null;
+        }
+        String num = orderNumber.trim().toUpperCase();
+        List&lt;Demo_Order__c&gt; orders = [
+            SELECT Order_Number__c, Status__c, Carrier__c, Tracking_Number__c, Estimated_Delivery__c,
+                   Items_Summary__c, Contact__r.FirstName, Contact__r.Email
+            FROM Demo_Order__c
+            WHERE Order_Number__c = :num
+            WITH USER_MODE
+            LIMIT 1
+        ];
+        if (orders.isEmpty() || orders[0].Contact__r == null || String.isBlank(orders[0].Contact__r.Email)) {
+            return null;
+        }
+        return orders[0].Contact__r.Email.trim().toLowerCase() == email.trim().toLowerCase() ? orders[0] : null;
+    }
+
+    @InvocableMethod(label=&#x27;Home Advisor: Verify Customer&#x27; description=&#x27;Verifies that an order number and email address belong together&#x27;)
+    public static List&lt;Response&gt; run(List&lt;Request&gt; requests) {
+        List&lt;Response&gt; out = new List&lt;Response&gt;();
+        for (Request r : requests) {
+            Response resp = new Response();
+            Demo_Order__c o = findVerifiedOrder(r.orderNumber, r.customerEmail);
+            if (o == null) {
+                resp.isVerified = false;
+                resp.firstName = &#x27;&#x27;;
+                resp.message = &#x27;I could not match that order number and email. Please check both and try again.&#x27;;
+            } else {
+                resp.isVerified = true;
+                resp.firstName = o.Contact__r.FirstName;
+                resp.message = &#x27;Thanks, you are verified.&#x27;;
+            }
+            out.add(resp);
+        }
+        return out;
+    }
+}
+</code></pre></details><details><summary>OrderStatusAction.cls</summary><pre><code>public with sharing class OrderStatusAction {
+    public class Request {
+        @InvocableVariable(label=&#x27;Order Number&#x27; required=true)
+        public String orderNumber;
+        @InvocableVariable(label=&#x27;Customer Email&#x27; required=true)
+        public String customerEmail;
+    }
+    public class Response {
+        @InvocableVariable(label=&#x27;Status Message&#x27; description=&#x27;Plain-language order status&#x27;)
+        public String statusMessage;
+    }
+    @InvocableMethod(label=&#x27;Home Advisor: Get Order Status&#x27; description=&#x27;Returns the status of an order after re-checking the order number and email&#x27;)
+    public static List&lt;Response&gt; run(List&lt;Request&gt; requests) {
+        List&lt;Response&gt; out = new List&lt;Response&gt;();
+        for (Request r : requests) {
+            Response resp = new Response();
+            // Re-verify inside the action so the agent can never skip identity verification.
+            Demo_Order__c o = VerifyCustomerAction.findVerifiedOrder(r.orderNumber, r.customerEmail);
+            if (o == null) {
+                resp.statusMessage = &#x27;I cannot share order details until the order number and email are verified.&#x27;;
+            } else {
+                resp.statusMessage = describe(o);
+            }
+            out.add(resp);
+        }
+        return out;
+    }
+
+    @TestVisible
+    private static String describe(Demo_Order__c o) {
+        String eta = o.Estimated_Delivery__c == null ? &#x27;to be confirmed&#x27; : o.Estimated_Delivery__c.format();
+        String track = String.isBlank(o.Tracking_Number__c) ? &#x27;&#x27; : &#x27; Carrier: &#x27; + o.Carrier__c + &#x27;, tracking &#x27; + o.Tracking_Number__c + &#x27;.&#x27;;
+        String items = String.isBlank(o.Items_Summary__c) ? &#x27;&#x27; : &#x27; Items: &#x27; + o.Items_Summary__c + &#x27;.&#x27;;
+        String s = &#x27;Order &#x27; + o.Order_Number__c + &#x27; is &#x27; + o.Status__c + &#x27;.&#x27;;
+        if (o.Status__c == &#x27;Delivered&#x27;) {
+            return s + items;
+        }
+        if (o.Status__c == &#x27;Cancelled&#x27;) {
+            return s + items + &#x27; For refund questions I can connect you with a team member.&#x27;;
+        }
+        if (o.Status__c == &#x27;Delayed&#x27;) {
+            return s + &#x27; New estimated delivery: &#x27; + eta + &#x27;.&#x27; + track + items + &#x27; I am sorry for the delay; I can connect you with a team member if you want to discuss options.&#x27;;
+        }
+        return s + &#x27; Estimated delivery: &#x27; + eta + &#x27;.&#x27; + track + items;
+    }
+}
+</code></pre></details><details><summary>FaqSearchAction.cls</summary><pre><code>public with sharing class FaqSearchAction {
+    public class Request {
+        @InvocableVariable(label=&#x27;Question&#x27; description=&#x27;The shopper question about delivery, returns, assembly, care, warranty or showrooms&#x27; required=true)
+        public String question;
+        @InvocableVariable(label=&#x27;Brand&#x27; description=&#x27;Optional brand&#x27;)
+        public String brand;
+    }
+    public class Response {
+        @InvocableVariable(label=&#x27;Answer&#x27; description=&#x27;Best matching FAQ answers, empty if none&#x27;)
+        public String answer;
+    }
+    @InvocableMethod(label=&#x27;Home Advisor: Search FAQ&#x27; description=&#x27;Finds the best matching policy or FAQ answers&#x27;)
+    public static List&lt;Response&gt; run(List&lt;Request&gt; requests) {
+        List&lt;Response&gt; out = new List&lt;Response&gt;();
+        for (Request r : requests) {
+            Response resp = new Response();
+            resp.answer = search(r.question, r.brand);
+            out.add(resp);
+        }
+        return out;
+    }
+
+    @TestVisible
+    private static String search(String question, String brand) {
+        if (String.isBlank(question)) {
+            return &#x27;&#x27;;
+        }
+        List&lt;String&gt; words = new List&lt;String&gt;();
+        for (String w : question.toLowerCase().replaceAll(&#x27;[^a-z0-9 ]&#x27;, &#x27; &#x27;).split(&#x27; &#x27;)) {
+            if (w.length() &gt; 3) {
+                words.add(w);
+            }
+        }
+        String brandKey = String.isBlank(brand) ? &#x27;&#x27; : brand.trim();
+        List&lt;Policy_FAQ__c&gt; faqs = [
+            SELECT Name, Question__c, Answer__c, Category__c, Brand__c
+            FROM Policy_FAQ__c
+            WHERE Brand__c = &#x27;All&#x27; OR Brand__c = :brandKey
+            WITH USER_MODE
+            LIMIT 200
+        ];
+        List&lt;ScoredFaq&gt; scored = new List&lt;ScoredFaq&gt;();
+        for (Policy_FAQ__c f : faqs) {
+            String hay = (f.Name + &#x27; &#x27; + f.Question__c + &#x27; &#x27; + f.Answer__c + &#x27; &#x27; + f.Category__c).toLowerCase();
+            Integer score = 0;
+            for (String w : words) {
+                if (hay.contains(w)) {
+                    score++;
+                }
+            }
+            if (score &gt; 0) {
+                scored.add(new ScoredFaq(f, score));
+            }
+        }
+        scored.sort();
+        List&lt;String&gt; parts = new List&lt;String&gt;();
+        for (Integer i = 0; i &lt; scored.size() &amp;&amp; i &lt; 2; i++) {
+            parts.add(scored[i].faq.Question__c + &#x27; &#x27; + scored[i].faq.Answer__c);
+        }
+        return String.join(parts, &#x27;\n&#x27;);
+    }
+
+    private class ScoredFaq implements Comparable {
+        Policy_FAQ__c faq;
+        Integer score;
+        ScoredFaq(Policy_FAQ__c f, Integer s) {
+            faq = f;
+            score = s;
+        }
+        public Integer compareTo(Object other) {
+            ScoredFaq o = (ScoredFaq) other;
+            return o.score - score; // highest score first
+        }
+    }
+}
+</code></pre></details><details><summary>HomeAdvisorTests.cls</summary><pre><code>@IsTest
+private class HomeAdvisorTests {
+    @TestSetup
+    static void setup() {
+        Account a = new Account(Name = &#x27;Test Household&#x27;);
+        insert a;
+        Contact c = new Contact(FirstName = &#x27;Alex&#x27;, LastName = &#x27;Tester&#x27;, Email = &#x27;alex.tester@example.com&#x27;, AccountId = a.Id);
+        insert c;
+        List&lt;Product2&gt; ps = new List&lt;Product2&gt;{
+            new Product2(Name = &#x27;Test Sofa&#x27;, ProductCode = &#x27;TST-001&#x27;, IsActive = true, Category__c = &#x27;Sofa&#x27;, Style__c = &#x27;Scandinavian&#x27;,
+                Brand__c = &#x27;Nordhaus&#x27;, Room_Types__c = &#x27;Living Room&#x27;, Price__c = 800, Width_cm__c = 200, Depth_cm__c = 90, Height_cm__c = 80,
+                Stock_Qty__c = 5, Delivery_Days__c = 7),
+            new Product2(Name = &#x27;Test Chair&#x27;, ProductCode = &#x27;TST-002&#x27;, IsActive = true, Category__c = &#x27;Armchair&#x27;, Style__c = &#x27;Scandinavian&#x27;,
+                Brand__c = &#x27;Nordhaus&#x27;, Room_Types__c = &#x27;Living Room&#x27;, Price__c = 300, Width_cm__c = 70, Depth_cm__c = 70, Height_cm__c = 80,
+                Stock_Qty__c = 0, Delivery_Days__c = 20)
+        };
+        insert ps;
+        insert new Demo_Order__c(Order_Number__c = &#x27;HA-900001&#x27;, Contact__c = c.Id, Status__c = &#x27;In Transit&#x27;, Carrier__c = &#x27;TestCarrier&#x27;,
+            Tracking_Number__c = &#x27;TRK1&#x27;, Estimated_Delivery__c = Date.today().addDays(3), Items_Summary__c = &#x27;Test Sofa&#x27;);
+        insert new Policy_FAQ__c(Name = &#x27;Returns&#x27;, Question__c = &#x27;What is the return policy?&#x27;, Answer__c = &#x27;Returns are accepted within 30 days.&#x27;,
+            Category__c = &#x27;Returns&#x27;, Brand__c = &#x27;All&#x27;);
+    }
+
+    @IsTest
+    static void searchReturnsOnlyInStockMatches() {
+        CatalogSearchAction.Request r = new CatalogSearchAction.Request();
+        r.roomType = &#x27;Living Room&#x27;;
+        r.style = &#x27;Scandinavian&#x27;;
+        r.budgetMax = 2000;
+        List&lt;CatalogSearchAction.Response&gt; res = CatalogSearchAction.run(new List&lt;CatalogSearchAction.Request&gt;{ r });
+        System.assert(res[0].productsSummary.contains(&#x27;TST-001&#x27;));
+        System.assert(!res[0].productsSummary.contains(&#x27;TST-002&#x27;));
+    }
+
+    @IsTest
+    static void searchWithTinyBudgetReturnsEmpty() {
+        System.assertEquals(&#x27;&#x27;, CatalogService.searchSummary(&#x27;Living Room&#x27;, &#x27;Scandinavian&#x27;, 50, null));
+    }
+
+    @IsTest
+    static void stockMessages() {
+        System.assert(CatalogService.stockMessage(&#x27;TST-001&#x27;).contains(&#x27;in stock&#x27;));
+        System.assert(CatalogService.stockMessage(&#x27;TST-002&#x27;).contains(&#x27;out of stock&#x27;));
+        System.assert(CatalogService.stockMessage(&#x27;ZZZ-999&#x27;).contains(&#x27;could not find&#x27;));
+        System.assert(CatalogService.stockMessage(&#x27;&#x27;).contains(&#x27;Please tell me&#x27;));
+    }
+
+    @IsTest
+    static void verificationAndOrderStatus() {
+        VerifyCustomerAction.Request v = new VerifyCustomerAction.Request();
+        v.orderNumber = &#x27;ha-900001&#x27;;
+        v.customerEmail = &#x27;ALEX.TESTER@example.com&#x27;;
+        System.assertEquals(true, VerifyCustomerAction.run(new List&lt;VerifyCustomerAction.Request&gt;{ v })[0].isVerified);
+        v.customerEmail = &#x27;someone.else@example.com&#x27;;
+        System.assertEquals(false, VerifyCustomerAction.run(new List&lt;VerifyCustomerAction.Request&gt;{ v })[0].isVerified);
+
+        OrderStatusAction.Request o = new OrderStatusAction.Request();
+        o.orderNumber = &#x27;HA-900001&#x27;;
+        o.customerEmail = &#x27;alex.tester@example.com&#x27;;
+        System.assert(OrderStatusAction.run(new List&lt;OrderStatusAction.Request&gt;{ o })[0].statusMessage.contains(&#x27;In Transit&#x27;));
+        o.customerEmail = &#x27;wrong@example.com&#x27;;
+        System.assert(OrderStatusAction.run(new List&lt;OrderStatusAction.Request&gt;{ o })[0].statusMessage.contains(&#x27;cannot share&#x27;));
+    }
+
+    @IsTest
+    static void faqSearch() {
+        FaqSearchAction.Request r = new FaqSearchAction.Request();
+        r.question = &#x27;What is your return policy?&#x27;;
+        System.assert(FaqSearchAction.run(new List&lt;FaqSearchAction.Request&gt;{ r })[0].answer.contains(&#x27;30 days&#x27;));
+    }
+
+    @IsTest
+    static void restApi() {
+        RestRequest req = new RestRequest();
+        req.requestURI = &#x27;/services/apexrest/catalog/stock/TST-001&#x27;;
+        req.httpMethod = &#x27;GET&#x27;;
+        RestContext.request = req;
+        RestContext.response = new RestResponse();
+        CatalogApi.doGet();
+        System.assert(RestContext.response.responseBody.toString().contains(&#x27;in stock&#x27;));
+
+        RestRequest req2 = new RestRequest();
+        req2.requestURI = &#x27;/services/apexrest/catalog/search&#x27;;
+        req2.httpMethod = &#x27;GET&#x27;;
+        req2.addParameter(&#x27;room&#x27;, &#x27;Living Room&#x27;);
+        req2.addParameter(&#x27;style&#x27;, &#x27;Scandinavian&#x27;);
+        req2.addParameter(&#x27;budget&#x27;, &#x27;2000&#x27;);
+        RestContext.request = req2;
+        RestContext.response = new RestResponse();
+        CatalogApi.doGet();
+        System.assert(RestContext.response.responseBody.toString().contains(&#x27;TST-001&#x27;));
+    }
+}
+</code></pre></details><p>Os dados (JSON) e o plano de importação estão em <code>04 SFDX Project/data</code>; os metadados (objetos, campos, permission set) em <code>force-app/main/default</code>.</p></section><section id="files"><h2>20. Arquivos do projeto e próximos passos</h2><pre class='tree'>Seattle Capstone/
+├── 01 Build Brief/             (V1 e V5; V5 = design atual)
+├── 02 Agent Build/             (V1 materials: first script, guide, catalog, 38 tests)
+├── 03 Technical Presentation/  (V1 e V5; V5 = design atual)
+├── 04 SFDX Project/            (current design: deployable project)
+│   ├── force-app/main/default  (objects, Apex, permission set)
+│   ├── force-app/agent         (HomeAdvisor.agent, 6 subagents)
+│   ├── data/                   (seed data and import plan)
+│   ├── DEPLOY_GUIDE.md, CLAUDE.md, claude-settings.example.json
+│   └── test_cases_v2_additions.csv
+└── Home_Advisor_Capstone_Guide_V1..V5_(PT|EN).html   (esta página = V5)</pre><div class="note warn">O Build Brief V5 e o deck técnico V5 seguem o design atual. Atualize-os (V6) depois do primeiro deploy, com os resultados reais.</div><h3>Próximos passos</h3><ol class='steps'><li>Sessão do time: fechar os itens em aberto da seção 4.</li><li>Implantar no sandbox (seções 14 a 17) e corrigir os primeiros erros.</li><li>Rodar os 58 testes, escrever o conjunto de referência e registrar os resultados reais.</li><li>Escrever o Business Value Statement; atualizar o Build Brief e o deck técnico com os resultados reais (V6).</li><li>Obter o template de slides do Capstone e montar o deck final: caso de uso, valor de negócio, solução técnica e o papel de cada membro.</li></ol></section><footer>Home Advisor: Guia do Capstone · V5 · Rascunho de trabalho: ainda não testado em uma org real</footer></main></div></body></html>

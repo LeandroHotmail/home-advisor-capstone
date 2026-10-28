@@ -1,0 +1,93 @@
+@IsTest
+private class HomeAdvisorTests {
+    @TestSetup
+    static void setup() {
+        Account a = new Account(Name = 'Test Household');
+        insert a;
+        Contact c = new Contact(FirstName = 'Alex', LastName = 'Tester', Email = 'alex.tester@example.com', AccountId = a.Id);
+        insert c;
+        List<Product2> ps = new List<Product2>{
+            new Product2(Name = 'Test Sofa', ProductCode = 'TST-001', IsActive = true, Category__c = 'Sofa', Style__c = 'Scandinavian',
+                Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = 800, Width_cm__c = 200, Depth_cm__c = 90, Height_cm__c = 80,
+                Stock_Qty__c = 5, Delivery_Days__c = 7),
+            new Product2(Name = 'Test Chair', ProductCode = 'TST-002', IsActive = true, Category__c = 'Armchair', Style__c = 'Scandinavian',
+                Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = 300, Width_cm__c = 70, Depth_cm__c = 70, Height_cm__c = 80,
+                Stock_Qty__c = 0, Delivery_Days__c = 20)
+        };
+        insert ps;
+        insert new Demo_Order__c(Order_Number__c = 'HA-900001', Contact__c = c.Id, Status__c = 'In Transit', Carrier__c = 'TestCarrier',
+            Tracking_Number__c = 'TRK1', Estimated_Delivery__c = Date.today().addDays(3), Items_Summary__c = 'Test Sofa');
+        insert new Policy_FAQ__c(Name = 'Returns', Question__c = 'What is the return policy?', Answer__c = 'Returns are accepted within 30 days.',
+            Category__c = 'Returns', Brand__c = 'All');
+    }
+
+    @IsTest
+    static void searchReturnsOnlyInStockMatches() {
+        CatalogSearchAction.Request r = new CatalogSearchAction.Request();
+        r.roomType = 'Living Room';
+        r.style = 'Scandinavian';
+        r.budgetMax = 2000;
+        List<CatalogSearchAction.Response> res = CatalogSearchAction.run(new List<CatalogSearchAction.Request>{ r });
+        System.assert(res[0].productsSummary.contains('TST-001'));
+        System.assert(!res[0].productsSummary.contains('TST-002'));
+    }
+
+    @IsTest
+    static void searchWithTinyBudgetReturnsEmpty() {
+        System.assertEquals('', CatalogService.searchSummary('Living Room', 'Scandinavian', 50, null));
+    }
+
+    @IsTest
+    static void stockMessages() {
+        System.assert(CatalogService.stockMessage('TST-001').contains('in stock'));
+        System.assert(CatalogService.stockMessage('TST-002').contains('out of stock'));
+        System.assert(CatalogService.stockMessage('ZZZ-999').contains('could not find'));
+        System.assert(CatalogService.stockMessage('').contains('Please tell me'));
+    }
+
+    @IsTest
+    static void verificationAndOrderStatus() {
+        VerifyCustomerAction.Request v = new VerifyCustomerAction.Request();
+        v.orderNumber = 'ha-900001';
+        v.customerEmail = 'ALEX.TESTER@example.com';
+        System.assertEquals(true, VerifyCustomerAction.run(new List<VerifyCustomerAction.Request>{ v })[0].isVerified);
+        v.customerEmail = 'someone.else@example.com';
+        System.assertEquals(false, VerifyCustomerAction.run(new List<VerifyCustomerAction.Request>{ v })[0].isVerified);
+
+        OrderStatusAction.Request o = new OrderStatusAction.Request();
+        o.orderNumber = 'HA-900001';
+        o.customerEmail = 'alex.tester@example.com';
+        System.assert(OrderStatusAction.run(new List<OrderStatusAction.Request>{ o })[0].statusMessage.contains('In Transit'));
+        o.customerEmail = 'wrong@example.com';
+        System.assert(OrderStatusAction.run(new List<OrderStatusAction.Request>{ o })[0].statusMessage.contains('cannot share'));
+    }
+
+    @IsTest
+    static void faqSearch() {
+        FaqSearchAction.Request r = new FaqSearchAction.Request();
+        r.question = 'What is your return policy?';
+        System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('30 days'));
+    }
+
+    @IsTest
+    static void restApi() {
+        RestRequest req = new RestRequest();
+        req.requestURI = '/services/apexrest/catalog/stock/TST-001';
+        req.httpMethod = 'GET';
+        RestContext.request = req;
+        RestContext.response = new RestResponse();
+        CatalogApi.doGet();
+        System.assert(RestContext.response.responseBody.toString().contains('in stock'));
+
+        RestRequest req2 = new RestRequest();
+        req2.requestURI = '/services/apexrest/catalog/search';
+        req2.httpMethod = 'GET';
+        req2.addParameter('room', 'Living Room');
+        req2.addParameter('style', 'Scandinavian');
+        req2.addParameter('budget', '2000');
+        RestContext.request = req2;
+        RestContext.response = new RestResponse();
+        CatalogApi.doGet();
+        System.assert(RestContext.response.responseBody.toString().contains('TST-001'));
+    }
+}

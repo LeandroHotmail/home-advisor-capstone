@@ -1,0 +1,25 @@
+ProductCode,Name,Category__c,Style__c,Color__c,Width_cm__c,Depth_cm__c,Height_cm__c,Price__c,Room_Types__c,Stock_Qty__c,Delivery_Days__c,Description
+SOF-001,Nordby 3-Seater Sofa,Sofa,Scandinavian,Light Grey,210,90,82,899,Living Room,14,7,Linen-blend 3-seater with beech legs
+SOF-002,Halden Compact 2-Seater,Sofa,Scandinavian,Sage Green,160,85,80,649,Living Room,9,5,Compact sofa for small living rooms
+SOF-003,Brixton Leather Sofa,Sofa,Industrial,Cognac,220,95,85,1599,Living Room,3,14,Genuine leather sofa with metal frame
+SOF-004,Carlton Chesterfield,Sofa,Traditional,Navy,205,92,78,1899,Living Room,0,21,Tufted velvet Chesterfield (out of stock)
+SOF-005,Monroe Modular Sectional,Sofa,Modern,Charcoal,300,170,85,2199,Living Room,5,18,4-piece modular sectional
+ARM-001,Oslo Accent Armchair,Armchair,Scandinavian,Mustard,72,78,80,329,Living Room,20,5,Accent chair with oak legs
+ARM-002,Eames-style Lounge Chair,Armchair,Mid-century,Walnut/Black,84,80,88,749,Living Room,6,12,Moulded plywood lounge chair
+TBL-001,Fjord Coffee Table,Coffee Table,Scandinavian,Oak,110,60,42,249,Living Room,18,6,Solid oak coffee table
+TBL-002,Forge Coffee Table,Coffee Table,Industrial,Black/Walnut,120,60,45,279,Living Room,11,6,Steel and walnut coffee table
+TV-001,Lund TV Unit 160,TV Unit,Scandinavian,White/Oak,160,40,50,399,Living Room,8,8,TV unit up to 65 inch
+RUG-001,Nordic Wool Rug 200x300,Rug,Scandinavian,Cream,200,300,2,459,Living Room;Bedroom,12,6,Hand-tufted wool rug
+RUG-002,Kilim Vintage Rug 160x230,Rug,Traditional,Multi,160,230,1,319,Living Room;Bedroom;Dining Room,7,9,Vintage-style flatweave rug
+LMP-001,Arc Floor Lamp,Lighting,Modern,Brushed Brass,40,40,190,189,Living Room;Bedroom;Home Office,25,4,Arc floor lamp with dimmer
+BED-001,Sola Queen Bed Frame,Bed,Scandinavian,Natural Pine,165,215,95,599,Bedroom,10,10,Queen bed frame with slatted base
+BED-002,Vesper King Upholstered Bed,Bed,Modern,Dove Grey,195,225,120,1099,Bedroom,4,15,King bed with tall headboard
+NGT-001,Sola Nightstand,Nightstand,Scandinavian,Natural Pine,45,38,50,89,Bedroom,30,4,Single-drawer nightstand
+DRS-001,Hadley 6-Drawer Dresser,Dresser,Mid-century,Walnut,150,45,80,699,Bedroom,5,12,Walnut-veneer dresser
+DIN-001,Aspen Dining Table 180,Dining Table,Scandinavian,Oak,180,90,75,799,Dining Room,6,10,"Seats 6-8, solid oak"
+DIN-002,Foundry Dining Table 160,Dining Table,Industrial,Black/Pine,160,80,76,599,Dining Room,9,8,"Reclaimed pine top, steel base"
+CHR-001,Nora Dining Chair (set of 2),Dining Chair,Scandinavian,Grey,48,52,82,229,Dining Room;Home Office,22,5,Upholstered dining chairs
+DSK-001,Lund Desk 140,Desk,Scandinavian,White/Oak,140,65,75,349,Home Office,13,6,Desk with cable management
+DSK-002,Atlas Standing Desk,Desk,Modern,Black,150,75,120,629,Home Office,7,9,Electric height-adjustable desk
+BKS-001,Cube Bookshelf 5-Tier,Bookshelf,Modern,White,80,30,180,229,Home Office;Living Room,16,5,"Open bookshelf, tool-free assembly"
+CHR-002,ErgoFlex Office Chair,Office Chair,Modern,Black,65,65,115,289,Home Office,19,6,Ergonomic mesh office chair

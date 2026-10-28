@@ -1,0 +1,224 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq1"
+   },
+   "Name": "Delivery windows",
+   "Category__c": "Delivery",
+   "Brand__c": "All",
+   "Question__c": "How long does delivery take?",
+   "Answer__c": "Most in-stock items arrive in 4 to 14 days depending on size. The delivery estimate for each product is shown by the Home Advisor."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq2"
+   },
+   "Name": "White-glove delivery",
+   "Category__c": "Delivery",
+   "Brand__c": "All",
+   "Question__c": "Do you offer white-glove delivery?",
+   "Answer__c": "Yes. White-glove delivery places the item in the room of your choice and removes packaging. It is available on large furniture for an additional fee."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq3"
+   },
+   "Name": "Changing delivery date",
+   "Category__c": "Delivery",
+   "Brand__c": "All",
+   "Question__c": "Can I change my delivery date?",
+   "Answer__c": "You can reschedule up to 48 hours before the scheduled delivery. A team member can help with changes."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq4"
+   },
+   "Name": "Delivery area",
+   "Category__c": "Delivery",
+   "Brand__c": "All",
+   "Question__c": "Where do you deliver?",
+   "Answer__c": "We deliver across the continental United States. Alaska and Hawaii have longer lead times."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq5"
+   },
+   "Name": "Return window",
+   "Category__c": "Returns",
+   "Brand__c": "All",
+   "Question__c": "What is the return policy?",
+   "Answer__c": "Most items can be returned within 30 days of delivery in original condition. Large furniture returns require a pickup appointment."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq6"
+   },
+   "Name": "Return shipping",
+   "Category__c": "Returns",
+   "Brand__c": "All",
+   "Question__c": "Who pays for return shipping?",
+   "Answer__c": "Return pickup is free for defective or damaged items. For other returns a pickup fee may apply."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq7"
+   },
+   "Name": "Damaged items",
+   "Category__c": "Returns",
+   "Brand__c": "All",
+   "Question__c": "What if my item arrives damaged?",
+   "Answer__c": "Please report damage within 7 days with photos. A team member will arrange a replacement or refund."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq8"
+   },
+   "Name": "Refund timing",
+   "Category__c": "Returns",
+   "Brand__c": "All",
+   "Question__c": "How long do refunds take?",
+   "Answer__c": "Refunds are issued to the original payment method within 5 to 10 business days after the return is received."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq9"
+   },
+   "Name": "Assembly",
+   "Category__c": "Assembly",
+   "Brand__c": "All",
+   "Question__c": "Does my furniture require assembly?",
+   "Answer__c": "Most items ship partially assembled with tool-free assembly instructions. White-glove assembly is available on request."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq10"
+   },
+   "Name": "Missing parts",
+   "Category__c": "Assembly",
+   "Brand__c": "All",
+   "Question__c": "What if parts are missing?",
+   "Answer__c": "Contact us with the product code and photos and we will send the missing parts at no charge."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq11"
+   },
+   "Name": "Leather care",
+   "Category__c": "Care",
+   "Brand__c": "Foundry & Oak",
+   "Question__c": "How do I care for leather furniture?",
+   "Answer__c": "Dust weekly, wipe with a damp cloth and use a leather conditioner twice a year. Keep away from direct sunlight and heat."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq12"
+   },
+   "Name": "Wood care",
+   "Category__c": "Care",
+   "Brand__c": "Nordhaus",
+   "Question__c": "How do I care for oak and pine furniture?",
+   "Answer__c": "Wipe with a soft damp cloth, avoid standing water and use coasters. Oil oak surfaces once or twice a year."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq13"
+   },
+   "Name": "Fabric care",
+   "Category__c": "Care",
+   "Brand__c": "All",
+   "Question__c": "How do I clean upholstered fabric?",
+   "Answer__c": "Vacuum weekly and blot spills immediately with a clean cloth. Check the care label for cleaning codes."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq14"
+   },
+   "Name": "Walnut care",
+   "Category__c": "Care",
+   "Brand__c": "Casa Lume",
+   "Question__c": "How do I care for walnut furniture?",
+   "Answer__c": "Dust with a dry cloth, avoid direct sun and use a wood polish designed for walnut a few times a year."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq15"
+   },
+   "Name": "Warranty",
+   "Category__c": "Warranty",
+   "Brand__c": "All",
+   "Question__c": "What warranty do you offer?",
+   "Answer__c": "Furniture has a one-year limited warranty against manufacturing defects. Normal wear and misuse are not covered."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq16"
+   },
+   "Name": "Showrooms",
+   "Category__c": "Showroom",
+   "Brand__c": "All",
+   "Question__c": "Can I see items in a showroom?",
+   "Answer__c": "Many items are on display in our showrooms. In-store appointments are planned for a later release of the Home Advisor."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq17"
+   },
+   "Name": "Price adjustments",
+   "Category__c": "Pricing",
+   "Brand__c": "All",
+   "Question__c": "Do you price match or give discounts?",
+   "Answer__c": "The Home Advisor cannot offer discounts or price matches. A team member can explain current promotions."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq18"
+   },
+   "Name": "Payment",
+   "Category__c": "Payment",
+   "Brand__c": "All",
+   "Question__c": "How can I pay?",
+   "Answer__c": "Payment is handled at secure checkout. Never share card numbers in chat."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq19"
+   },
+   "Name": "Dimensions",
+   "Category__c": "Product",
+   "Brand__c": "All",
+   "Question__c": "Where can I find product dimensions?",
+   "Answer__c": "Dimensions (width, depth, height in cm) are listed for every product and the Home Advisor can share them."
+  },
+  {
+   "attributes": {
+    "type": "Policy_FAQ__c",
+    "referenceId": "Faq20"
+   },
+   "Name": "Fit check",
+   "Category__c": "Product",
+   "Brand__c": "All",
+   "Question__c": "How do I know if a sofa fits my room?",
+   "Answer__c": "Measure the room and doorways. As a rule leave at least 60 cm of walkway around furniture. The Home Advisor can suggest compact options."
+  }
+ ]
+}

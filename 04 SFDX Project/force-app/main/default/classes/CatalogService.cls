@@ -1,0 +1,87 @@
+/**
+ * Home Advisor: catalog service layer.
+ * Exposed to the agent through invocable actions and to external callers through CatalogApi (REST).
+ * In the MVP, replace the SOQL below with a callout to the retailer's real catalog API (Named Credential).
+ */
+public with sharing class CatalogService {
+    public static final Integer DEFAULT_ROWS = 10;
+    private static final Integer PER_CATEGORY = 2;
+
+    public static List<Product2> search(String roomType, String style, Decimal budgetMax, String brand, Integer maxRows) {
+        Integer lim = (maxRows == null || maxRows < 1 || maxRows > 20) ? DEFAULT_ROWS : maxRows;
+        String roomLike = likeValue(roomType);
+        String styleLike = likeValue(style);
+        String brandLike = likeValue(brand);
+        Decimal maxPrice = (budgetMax == null || budgetMax <= 0) ? 999999999 : budgetMax;
+        List<Product2> candidates = [
+            SELECT ProductCode, Name, Brand__c, Category__c, Style__c, Color__c, Price__c,
+                   Width_cm__c, Depth_cm__c, Height_cm__c, Stock_Qty__c, Delivery_Days__c, Room_Types__c
+            FROM Product2
+            WHERE IsActive = true AND Stock_Qty__c > 0
+              AND Room_Types__c LIKE :roomLike AND Style__c LIKE :styleLike
+              AND Brand__c LIKE :brandLike AND Price__c <= :maxPrice
+            WITH USER_MODE
+            ORDER BY Category__c, Price__c
+            LIMIT 60
+        ];
+        // Keep a small variety per category so the bundle can mix furniture types.
+        Map<String, Integer> perCategory = new Map<String, Integer>();
+        List<Product2> picked = new List<Product2>();
+        for (Product2 p : candidates) {
+            Integer n = perCategory.containsKey(p.Category__c) ? perCategory.get(p.Category__c) : 0;
+            if (n < PER_CATEGORY && picked.size() < lim) {
+                picked.add(p);
+                perCategory.put(p.Category__c, n + 1);
+            }
+        }
+        return picked;
+    }
+
+    public static String formatLine(Product2 p) {
+        return p.ProductCode + ' | ' + p.Name + ' | ' + p.Brand__c + ' | $' + String.valueOf(p.Price__c.setScale(0))
+            + ' | ' + String.valueOf(p.Width_cm__c) + 'x' + String.valueOf(p.Depth_cm__c) + 'x' + String.valueOf(p.Height_cm__c) + ' cm'
+            + ' | stock ' + String.valueOf(p.Stock_Qty__c) + ' | delivery ' + String.valueOf(p.Delivery_Days__c) + ' days';
+    }
+
+    public static String searchSummary(String roomType, String style, Decimal budgetMax, String brand) {
+        List<Product2> items = search(roomType, style, budgetMax, brand, DEFAULT_ROWS);
+        if (items.isEmpty()) {
+            return '';
+        }
+        List<String> lines = new List<String>();
+        for (Product2 p : items) {
+            lines.add(formatLine(p));
+        }
+        return String.join(lines, '\n');
+    }
+
+    public static String stockMessage(String productCode) {
+        if (String.isBlank(productCode)) {
+            return 'Please tell me the product code or name you want to check.';
+        }
+        String code = productCode.trim().toUpperCase();
+        String nameLike = '%' + String.escapeSingleQuotes(productCode.trim()) + '%';
+        List<Product2> found = [
+            SELECT ProductCode, Name, Stock_Qty__c, Delivery_Days__c
+            FROM Product2
+            WHERE IsActive = true AND (ProductCode = :code OR Name LIKE :nameLike)
+            WITH USER_MODE
+            ORDER BY ProductCode
+            LIMIT 1
+        ];
+        if (found.isEmpty()) {
+            return 'I could not find a product matching "' + productCode.trim() + '".';
+        }
+        Product2 p = found[0];
+        if (p.Stock_Qty__c == null || p.Stock_Qty__c <= 0) {
+            return p.ProductCode + ' ' + p.Name + ' is currently out of stock. Estimated restock lead time is '
+                + String.valueOf(p.Delivery_Days__c) + ' days.';
+        }
+        return p.ProductCode + ' ' + p.Name + ' is in stock (' + String.valueOf(p.Stock_Qty__c)
+            + ' units). Estimated delivery in ' + String.valueOf(p.Delivery_Days__c) + ' days.';
+    }
+
+    private static String likeValue(String v) {
+        return String.isBlank(v) ? '%' : '%' + String.escapeSingleQuotes(v.trim()) + '%';
+    }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "sobject": "Account",
+  "saveRefs": true,
+  "resolveRefs": false,
+  "files": [
+   "accounts.json"
+  ]
+ },
+ {
+  "sobject": "Contact",
+  "saveRefs": true,
+  "resolveRefs": true,
+  "files": [
+   "contacts.json"
+  ]
+ },
+ {
+  "sobject": "Product2",
+  "saveRefs": false,
+  "resolveRefs": false,
+  "files": [
+   "products.json"
+  ]
+ },
+ {
+  "sobject": "Demo_Order__c",
+  "saveRefs": false,
+  "resolveRefs": true,
+  "files": [
+   "orders.json"
+  ]
+ },
+ {
+  "sobject": "Case",
+  "saveRefs": false,
+  "resolveRefs": true,
+  "files": [
+   "cases.json"
+  ]
+ },
+ {
+  "sobject": "Policy_FAQ__c",
+  "saveRefs": false,
+  "resolveRefs": false,
+  "files": [
+   "faqs.json"
+  ]
+ }
+]

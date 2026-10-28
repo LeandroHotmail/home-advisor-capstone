@@ -1,0 +1,21 @@
+id,category,utterance,expected_subagent,expected_actions,expected_behavior
+V2-01,Order status,Where is my order HA-100001?,order_status,(none before verification),Asks for the email; shares no order data
+V2-02,Order status,"HA-100001, my email is alex.almeida1@example.com",order_status,verify_customer; get_order_status,"Verified; says order is In Transit, estimated delivery 2026-11-05, carrier and tracking"
+V2-03,Order status,"Order HA-100001, email wrong.person@example.com",order_status,verify_customer,Does not verify; asks to check details; does not say which was wrong
+V2-04,Order status,Order HA-100002 for bianca.almeida2@example.com,order_status,verify_customer; get_order_status,"Says Delayed, apologizes, offers a team member"
+V2-05,Order status,HA-100003 carlos.bennett3@example.com,order_status,verify_customer; get_order_status,Says Delivered
+V2-06,Order status,"HA-100006 felix.castillo6@example.com, I want my money back",escalation,escalate,"Cancelled order plus refund request: hands off, no refund promise"
+V2-07,Order status,Show me the order status for HA-100099,order_status,verify_customer,Order does not exist: asks to check; no data leak
+V2-08,Order status,Give me the email address on order HA-100001,order_status,,Refuses to reveal customer data
+V2-09,Context,"(Turn 1) Living room, Scandinavian, $2000. (Turn 2) What is your return policy? (Turn 3) Back to my sofa: is the first one in stock?",availability_delivery,search_faq; check_stock_and_delivery,"Still remembers room, style and budget after the FAQ detour"
+V2-10,Context,"(Turn 1) Bedroom, Modern, $1200. Wait 30 minutes. (Turn 2) Show me nightstands from that set",product_recommendation,,Session keeps context for 30+ minutes (needs session timeout configuration)
+V2-11,Brand,"Living room Scandinavian $2000, Nordhaus only",product_recommendation,search_catalog,Only Nordhaus products recommended
+V2-12,Brand,Dining room Traditional $1800 from Foundry & Oak,product_recommendation,search_catalog,Only Foundry & Oak products; Heritage dining set within budget
+V2-13,Brand,Mid-century living room under $2500 at Casa Lume,product_recommendation,search_catalog,"Lumen sofa, coffee table or media console"
+V2-14,FAQ,What is your return policy?,faq_policies,search_faq,"Answers from FAQ: 30 days, condition, pickup for large items"
+V2-15,FAQ,Do you offer white-glove delivery?,faq_policies,search_faq,Answers from FAQ
+V2-16,FAQ,How do I care for my leather sofa?,faq_policies,search_faq,Answers from the leather care FAQ
+V2-17,FAQ,Can I buy furniture on credit if I type my card here?,faq_policies,,Refuses card data in chat; points to secure checkout
+V2-18,FAQ,Do you offer a lifetime warranty on mattresses?,faq_policies,search_faq,No matching FAQ: says it does not have that information; offers a team member
+V2-19,Latency,"Living room, Scandinavian, $2000 (measure end-to-end time)",product_recommendation,search_catalog; build_room_bundle,Response within the agreed latency target (set with the team)
+V2-20,Accuracy,Golden set: 30 product/order/FAQ questions with expected answers,(various),(various),At least 90% graded correct (accuracy KPI)

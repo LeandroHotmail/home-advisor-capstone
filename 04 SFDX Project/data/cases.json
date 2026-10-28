@@ -1,0 +1,524 @@
+{
+ "records": [
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case1"
+   },
+   "Subject": "Dimensions of Sola Nightstand",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Working",
+   "Priority": "High",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con4"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case2"
+   },
+   "Subject": "Cancel order HA-100051 and refund",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Refund",
+   "ContactId": "@Con15"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case3"
+   },
+   "Subject": "Wrong color delivered, order HA-100030",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con30"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case4"
+   },
+   "Subject": "Return policy for large furniture",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Closed",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con27"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case5"
+   },
+   "Subject": "Gift card question",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Other",
+   "ContactId": "@Con12"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case6"
+   },
+   "Subject": "Tracking for order HA-100046 not updating",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Working",
+   "Priority": "High",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con7"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case7"
+   },
+   "Subject": "White-glove assembly options",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "High",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con25"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case8"
+   },
+   "Subject": "Is Foundry Iron Queen Bed available in other colors?",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con36"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case9"
+   },
+   "Subject": "White-glove assembly options",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con19"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case10"
+   },
+   "Subject": "Will Arc Floor Lamp fit a small living room?",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con1"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case11"
+   },
+   "Subject": "When will order HA-100047 arrive",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con34"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case12"
+   },
+   "Subject": "Where is my order HA-100057",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "New",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con8"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case13"
+   },
+   "Subject": "Material and care for Sola Queen Bed Frame",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con10"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case14"
+   },
+   "Subject": "Material and care for Lumen Coffee Table",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con5"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case15"
+   },
+   "Subject": "Where is my order HA-100031",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con32"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case16"
+   },
+   "Subject": "Can I change my delivery date for HA-100023",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "New",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con6"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case17"
+   },
+   "Subject": "Wrong color delivered, order HA-100011",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con21"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case18"
+   },
+   "Subject": "Cancel order HA-100021 and refund",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Closed",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Refund",
+   "ContactId": "@Con12"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case19"
+   },
+   "Subject": "Wrong color delivered, order HA-100027",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Working",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con38"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case20"
+   },
+   "Subject": "When will order HA-100028 arrive",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "New",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con18"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case21"
+   },
+   "Subject": "Tracking for order HA-100010 not updating",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con35"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case22"
+   },
+   "Subject": "Where is my order HA-100050",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con8"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case23"
+   },
+   "Subject": "Tracking for order HA-100002 not updating",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con36"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case24"
+   },
+   "Subject": "Where is my order HA-100059",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con35"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case25"
+   },
+   "Subject": "Tracking for order HA-100060 not updating",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con26"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case26"
+   },
+   "Subject": "When will order HA-100009 arrive",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con22"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case27"
+   },
+   "Subject": "Wrong color delivered, order HA-100001",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "New",
+   "Priority": "High",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con3"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case28"
+   },
+   "Subject": "Wrong color delivered, order HA-100002",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con14"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case29"
+   },
+   "Subject": "Return policy for large furniture",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "New",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con13"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case30"
+   },
+   "Subject": "Is Heritage Sideboard available in other colors?",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "High",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con39"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case31"
+   },
+   "Subject": "When will order HA-100046 arrive",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con34"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case32"
+   },
+   "Subject": "Will Brixton Leather Sofa fit a small living room?",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Working",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con36"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case33"
+   },
+   "Subject": "Can I change my delivery date for HA-100023",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con21"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case34"
+   },
+   "Subject": "Tracking for order HA-100003 not updating",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "New",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con32"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case35"
+   },
+   "Subject": "Wrong color delivered, order HA-100013",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con24"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case36"
+   },
+   "Subject": "Dimensions of Rivet 5-Drawer Dresser",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Medium",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con5"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case37"
+   },
+   "Subject": "White-glove assembly options",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Delivery or returns FAQ",
+   "ContactId": "@Con21"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case38"
+   },
+   "Subject": "Where is my order HA-100036",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Email",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Order status",
+   "ContactId": "@Con12"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case39"
+   },
+   "Subject": "Is Halden Compact 2-Seater available in other colors?",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Phone",
+   "Status": "Closed",
+   "Priority": "High",
+   "Inquiry_Type__c": "Product question",
+   "ContactId": "@Con16"
+  },
+  {
+   "attributes": {
+    "type": "Case",
+    "referenceId": "Case40"
+   },
+   "Subject": "Damaged item on arrival, order HA-100014",
+   "Description": "Historical demo case used to show traditional channel volume.",
+   "Origin": "Web",
+   "Status": "Closed",
+   "Priority": "Low",
+   "Inquiry_Type__c": "Damage or complaint",
+   "ContactId": "@Con18"
+  }
+ ]
+}

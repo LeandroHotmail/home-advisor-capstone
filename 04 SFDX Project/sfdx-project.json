@@ -1,0 +1,15 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app/main",
+      "default": true
+    },
+    {
+      "path": "force-app/agent"
+    }
+  ],
+  "name": "home-advisor",
+  "namespace": "",
+  "sfdcLoginUrl": "https://test.salesforce.com",
+  "sourceApiVersion": "64.0"
+}

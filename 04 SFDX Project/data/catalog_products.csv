@@ -1,0 +1,41 @@
+ProductCode,Name,Description,Category__c,Style__c,Color__c,Room_Types__c,Brand__c,Width_cm__c,Depth_cm__c,Height_cm__c,Price__c,Stock_Qty__c,Delivery_Days__c
+SOF-001,Nordby 3-Seater Sofa,Linen-blend 3-seater with beech legs,Sofa,Scandinavian,Light Grey,Living Room,Nordhaus,210,90,82,899,14,7
+SOF-002,Halden Compact 2-Seater,Compact sofa for small living rooms,Sofa,Scandinavian,Sage Green,Living Room,Nordhaus,160,85,80,649,9,5
+SOF-003,Brixton Leather Sofa,Genuine leather sofa with metal frame,Sofa,Industrial,Cognac,Living Room,Foundry & Oak,220,95,85,1599,3,14
+SOF-004,Carlton Chesterfield,Tufted velvet Chesterfield (out of stock),Sofa,Traditional,Navy,Living Room,Foundry & Oak,205,92,78,1899,0,21
+SOF-005,Monroe Modular Sectional,4-piece modular sectional,Sofa,Modern,Charcoal,Living Room,Nordhaus,300,170,85,2199,5,18
+ARM-001,Oslo Accent Armchair,Accent chair with oak legs,Armchair,Scandinavian,Mustard,Living Room,Nordhaus,72,78,80,329,20,5
+ARM-002,Eames-style Lounge Chair,Moulded plywood lounge chair,Armchair,Mid-century,Walnut/Black,Living Room,Casa Lume,84,80,88,749,6,12
+TBL-001,Fjord Coffee Table,Solid oak coffee table,Coffee Table,Scandinavian,Oak,Living Room,Nordhaus,110,60,42,249,18,6
+TBL-002,Forge Coffee Table,Steel and walnut coffee table,Coffee Table,Industrial,Black/Walnut,Living Room,Foundry & Oak,120,60,45,279,11,6
+TV-001,Lund TV Unit 160,TV unit up to 65 inch,TV Unit,Scandinavian,White/Oak,Living Room,Nordhaus,160,40,50,399,8,8
+RUG-001,Nordic Wool Rug 200x300,Hand-tufted wool rug,Rug,Scandinavian,Cream,Living Room;Bedroom,Nordhaus,200,300,2,459,12,6
+RUG-002,Kilim Vintage Rug 160x230,Vintage-style flatweave rug,Rug,Traditional,Multi,Living Room;Bedroom;Dining Room,Foundry & Oak,160,230,1,319,7,9
+LMP-001,Arc Floor Lamp,Arc floor lamp with dimmer,Lighting,Modern,Brushed Brass,Living Room;Bedroom;Home Office,Nordhaus,40,40,190,189,25,4
+BED-001,Sola Queen Bed Frame,Queen bed frame with slatted base,Bed,Scandinavian,Natural Pine,Bedroom,Nordhaus,165,215,95,599,10,10
+BED-002,Vesper King Upholstered Bed,King bed with tall headboard,Bed,Modern,Dove Grey,Bedroom,Nordhaus,195,225,120,1099,4,15
+NGT-001,Sola Nightstand,Single-drawer nightstand,Nightstand,Scandinavian,Natural Pine,Bedroom,Nordhaus,45,38,50,89,30,4
+DRS-001,Hadley 6-Drawer Dresser,Walnut-veneer dresser,Dresser,Mid-century,Walnut,Bedroom,Casa Lume,150,45,80,699,5,12
+DIN-001,Aspen Dining Table 180,"Seats 6-8, solid oak",Dining Table,Scandinavian,Oak,Dining Room,Nordhaus,180,90,75,799,6,10
+DIN-002,Foundry Dining Table 160,"Reclaimed pine top, steel base",Dining Table,Industrial,Black/Pine,Dining Room,Foundry & Oak,160,80,76,599,9,8
+CHR-001,Nora Dining Chair (set of 2),Upholstered dining chairs,Dining Chair,Scandinavian,Grey,Dining Room;Home Office,Nordhaus,48,52,82,229,22,5
+DSK-001,Lund Desk 140,Desk with cable management,Desk,Scandinavian,White/Oak,Home Office,Nordhaus,140,65,75,349,13,6
+DSK-002,Atlas Standing Desk,Electric height-adjustable desk,Desk,Modern,Black,Home Office,Casa Lume,150,75,120,629,7,9
+BKS-001,Cube Bookshelf 5-Tier,"Open bookshelf, tool-free assembly",Bookshelf,Modern,White,Home Office;Living Room,Nordhaus,80,30,180,229,16,5
+CHR-002,ErgoFlex Office Chair,Ergonomic mesh office chair,Office Chair,Modern,Black,Home Office,Casa Lume,65,65,115,289,19,6
+BED-003,Foundry Iron Queen Bed,Black iron queen bed frame,Bed,Industrial,Black,Bedroom,Foundry & Oak,165,215,110,799,6,12
+NGT-002,Foundry Nightstand,Steel nightstand with walnut top,Nightstand,Industrial,Black/Walnut,Bedroom,Foundry & Oak,45,38,55,129,10,6
+DRS-002,Rivet 5-Drawer Dresser,Metal-framed dresser,Dresser,Industrial,Charcoal,Bedroom,Foundry & Oak,140,45,95,649,4,14
+DIN-003,Heritage Dining Table 200,Extendable mahogany dining table,Dining Table,Traditional,Mahogany,Dining Room,Foundry & Oak,200,100,76,1299,3,16
+CHR-003,Heritage Dining Chair (set of 2),Carved-back dining chairs,Dining Chair,Traditional,Mahogany/Cream,Dining Room,Foundry & Oak,50,55,98,349,8,12
+SDB-001,Heritage Sideboard,Dining sideboard with cabinets,Sideboard,Traditional,Mahogany,Dining Room,Foundry & Oak,160,45,85,899,5,14
+SOF-006,Lumen Mid-century Sofa,Mid-century 3-seater with wooden frame,Sofa,Mid-century,Walnut/Olive,Living Room,Casa Lume,190,85,80,1099,7,10
+TBL-003,Lumen Coffee Table,Walnut coffee table with tapered legs,Coffee Table,Mid-century,Walnut,Living Room,Casa Lume,105,55,40,299,9,8
+TV-002,Lumen Media Console,Media console with sliding doors,TV Unit,Mid-century,Walnut,Living Room,Casa Lume,150,40,55,549,6,10
+BED-004,Lumen Platform Bed Queen,Low platform queen bed,Bed,Mid-century,Walnut,Bedroom,Casa Lume,160,210,85,899,5,12
+DSK-003,Foundry Work Desk,Industrial work desk,Desk,Industrial,Black/Oak,Home Office,Foundry & Oak,150,70,76,449,8,9
+BKS-002,Foundry Pipe Bookshelf,Pipe-frame bookshelf,Bookshelf,Industrial,Black/Pine,Home Office;Living Room,Foundry & Oak,90,32,185,329,9,8
+NGT-003,Casa Floating Nightstand,Wall-mounted nightstand,Nightstand,Modern,White,Bedroom,Nordhaus,40,30,25,99,14,5
+DIN-005,Kova Round Dining Table,Round table seats 4-5,Dining Table,Modern,White/Oak,Dining Room,Casa Lume,120,120,75,699,6,9
+CHR-004,Kova Dining Chair (set of 2),Minimal moulded dining chairs,Dining Chair,Modern,Black,Dining Room,Nordhaus,45,50,82,259,12,6
+DSK-004,Heritage Writing Desk,Writing desk with drawers,Desk,Traditional,Mahogany,Home Office,Foundry & Oak,120,60,76,579,4,15

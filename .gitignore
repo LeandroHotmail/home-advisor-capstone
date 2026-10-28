@@ -1,0 +1,28 @@
+# OS and editor
+.DS_Store
+*.swp
+.vscode/*.local.json
+
+# Salesforce CLI local state and credentials (never commit)
+.sf/
+.sfdx/
+**/.sf/
+**/.sfdx/
+*.authurl
+*.sfdx-url
+.localdevserver/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code local-only settings
+.claude/settings.local.json
+
+# Build and tooling output
+node_modules/
+*.log
+*.pdf
+.~lock.*
