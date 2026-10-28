@@ -31,27 +31,28 @@ Prerequisites: VS Code, Salesforce Extension Pack, Salesforce CLI (`sf --version
    sf project deploy start --source-dir force-app/main -o ha-sandbox
    ```
    If a deploy of the Case formula field fails, deploy `Inquiry_Type__c` first, then the formula.
-3. **Run the Apex tests:**
-   ```
-   sf apex run test --class-names HomeAdvisorTests --result-format human --wait 10 -o ha-sandbox
-   ```
-4. **Assign the permission set** to yourself and to the agent user (Setup > Agentforce Agents > your agent > the agent user, usually an "Einstein Agent User"):
+3. **Assign the permission set** to yourself and to the agent user (Setup > Agentforce Agents > your agent > the agent user, usually an "Einstein Agent User"):
    ```
    sf org assign permset --name Home_Advisor_Data_Access -o ha-sandbox
    sf org assign permset --name Home_Advisor_Data_Access --on-behalf-of <AGENT_USER_USERNAME> -o ha-sandbox
    ```
    Note: the permission set gives view-all on Contact and Demo_Order__c so the agent can verify any customer. That is acceptable for a demo; in production scope it down.
-5. **Import the demo data** (30 accounts, 40 contacts, 40 products, 60 orders, 40 cases, 20 FAQs):
+   **Important:** assign the permission set before running the Apex tests. The test class uses `WITH USER_MODE` in SOQL, so without the permset the custom fields are not visible and all tests fail with `No such column`.
+4. **Run the Apex tests:**
+   ```
+   sf apex run test --class-names HomeAdvisorTests --result-format human --wait 10 -o ha-sandbox
+   ```
+5. **Import the demo data** (30 accounts, 40 contacts, 42 products, 60 orders, 40 cases, 20 FAQs):
    ```
    sf data import tree --plan data/data-plan.json -o ha-sandbox
    ```
 6. **Verify the data** (Developer Console > Query Editor, or `sf data query`):
    ```
-   SELECT COUNT() FROM Product2 WHERE IsActive = true AND Stock_Qty__c > 0   -- expect 39
+   SELECT COUNT() FROM Product2 WHERE IsActive = true AND Stock_Qty__c > 0   -- expect 41
    SELECT Status__c, COUNT(Id) FROM Demo_Order__c GROUP BY Status__c
    SELECT Inquiry_Type__c, COUNT(Id) FROM Case GROUP BY Inquiry_Type__c
    ```
-7. **Create the prompt template in the UI** (Setup > Prompt Builder > New Prompt Template, type Flex, API name `Room_Bundle_Summary`, inputs as Free Text: `products`, `room_type`, `style`, `budget_max`). Use the text in `../02 Agent Build/Build_Guide.md`, section 4.
+7. **Deploy the prompt template** — it is now stored in `force-app/main/default/genAiPromptTemplates/` and is deployed together with `force-app/main` in step 2. No manual UI creation needed. If Prompt Builder rejects the deploy, fall back to: Setup > Prompt Builder > New Prompt Template, type Flex, API name `Room_Bundle_Summary`, inputs as Free Text: `products`, `room_type`, `style`, `budget_max`; use the text in `../02 Agent Build/Build_Guide.md`, section 4.
 8. **Enable Agentforce and the New Agent Builder** if not done: Setup > Agentforce Agents > toggle on.
 9. **Deploy the agent:**
    ```

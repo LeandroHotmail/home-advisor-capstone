@@ -762,7 +762,7 @@
     "referenceId": "Prod37"
    },
    "ProductCode": "NGT-003",
-   "Name": "Casa Floating Nightstand",
+   "Name": "Nordhaus Floating Nightstand",
    "Description": "Wall-mounted nightstand",
    "IsActive": true,
    "Category__c": "Nightstand",
@@ -839,6 +839,48 @@
    "Price__c": 579,
    "Stock_Qty__c": 4,
    "Delivery_Days__c": 15
+  },
+  {
+   "attributes": {
+    "type": "Product2",
+    "referenceId": "Prod41"
+   },
+   "ProductCode": "CHR-005",
+   "Name": "Foundry Iron Dining Chair (set of 2)",
+   "Description": "Industrial iron dining chairs with Black/Pine finish",
+   "IsActive": true,
+   "Category__c": "Dining Chair",
+   "Style__c": "Industrial",
+   "Color__c": "Black/Pine",
+   "Room_Types__c": "Dining Room",
+   "Brand__c": "Foundry & Oak",
+   "Width_cm__c": 55,
+   "Depth_cm__c": 55,
+   "Height_cm__c": 90,
+   "Price__c": 279,
+   "Stock_Qty__c": 10,
+   "Delivery_Days__c": 7
+  },
+  {
+   "attributes": {
+    "type": "Product2",
+    "referenceId": "Prod42"
+   },
+   "ProductCode": "SDB-002",
+   "Name": "Foundry Iron Sideboard",
+   "Description": "Industrial iron sideboard with Black/Pine finish",
+   "IsActive": true,
+   "Category__c": "Sideboard",
+   "Style__c": "Industrial",
+   "Color__c": "Black/Pine",
+   "Room_Types__c": "Dining Room",
+   "Brand__c": "Foundry & Oak",
+   "Width_cm__c": 160,
+   "Depth_cm__c": 45,
+   "Height_cm__c": 80,
+   "Price__c": 749,
+   "Stock_Qty__c": 4,
+   "Delivery_Days__c": 12
   }
  ]
 }

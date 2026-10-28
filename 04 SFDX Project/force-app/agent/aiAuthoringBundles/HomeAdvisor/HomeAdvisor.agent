@@ -9,6 +9,8 @@ config:
    agent_label: "Home Advisor"
    description: "Helps shoppers find furniture and room bundles, checks stock and delivery, answers policy FAQs and order status after verification, and hands off to a human when needed."
    agent_type: "AgentforceServiceAgent"
+
+access:
    default_agent_user: "<YOUR_EINSTEIN_AGENT_USER_USERNAME>"
 
 variables:
@@ -268,11 +270,12 @@ subagent order_status:
          if @variables.is_verified == True:
             | The shopper {!@variables.customer_first_name} is verified. Tell them: {!@variables.order_status_message}
             | If the order is delayed or cancelled, offer to connect them with a team member.
-         else:
-            if @variables.order_number != "" and @variables.customer_email != "":
-               | The order number and email did not match. Ask them to check both. Do not reveal which one was wrong.
-            else:
-               | Ask for the order number and the email address on the order, one at a time.
+         if @variables.is_verified == False and @variables.order_number == "":
+            | Ask for the order number and the email address on the order, one at a time.
+         if @variables.is_verified == False and @variables.order_number != "" and @variables.customer_email == "":
+            | Ask for the email address on the order.
+         if @variables.is_verified == False and @variables.order_number != "" and @variables.customer_email != "":
+            | The order number and email did not match. Ask them to check both. Do not reveal which one was wrong.
       actions:
          collect_order_details: @utils.setVariables
             description: "Save the order number and email the shopper gave. If they give a different order, this also resets verification."
