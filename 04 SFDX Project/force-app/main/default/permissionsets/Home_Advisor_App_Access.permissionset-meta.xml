@@ -7,6 +7,14 @@
     <description>Shows the Home Advisor app and the Demo Order and Policy FAQ tabs to demo users. Data access stays in Home_Advisor_Data_Access.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Home Advisor App Access</label>
+    <servicePresenceStatusAccesses>
+        <enabled>true</enabled>
+        <servicePresenceStatus>Available_Live_Message</servicePresenceStatus>
+    </servicePresenceStatusAccesses>
+    <servicePresenceStatusAccesses>
+        <enabled>true</enabled>
+        <servicePresenceStatus>Busy</servicePresenceStatus>
+    </servicePresenceStatusAccesses>
     <tabSettings>
         <tab>Demo_Order__c</tab>
         <visibility>Visible</visibility>
