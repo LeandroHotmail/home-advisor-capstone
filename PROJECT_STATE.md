@@ -42,6 +42,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Generators | `tools/generators/` (Python that rebuilds guides, decks, hub and test CSVs; see its README) |
 | Old versions | `05 Previous Versions/` |
 | Sandbox | Dev sandbox of the event org, CLI alias **`ha-sandbox`** (always pass `-o ha-sandbox`; other orgs are also connected) |
+| MessagingSession record page | Lightning Record Page (App Builder), assigned to **Home Advisor Console** app; contains the *Enhanced Conversation* component so agents see the full chat + related Case. Retrieved to `force-app/main/default/flexipages/` |
 
 ## 4. Solution as built and tested
 
@@ -58,7 +59,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 - `VerifyCustomerAction` is deployed and tested but no longer called. Unused variables remain in the Script (task T22).
 - Prompt template `Room_Bundle_Summary`: Flex, GPT 5 Mini, inputs `products`, `room_type`, `style`, `budget_max`; preview 2.49 s / 707 tokens. Now in the repo as metadata.
 - Agent user: `access.default_agent_user` holds the Einstein service agent username **only locally**; the repo keeps `<YOUR_EINSTEIN_AGENT_USER_USERNAME>`. Never commit sandbox usernames.
-- Agent version in the org: **Version 1 (Draft)**, which is what Preview and the Testing Center use. Freeze a version before the final demo.
+- Agent version in the org: **Version 3 (Active)**. Version 2 had the `connection messaging` block; Version 3 added the explicit `{!@actions.handoff_to_human}` call instruction. Freeze a version before the final demo.
 - Seed data (fictional, example.com): 30 accounts, 40 contacts, **42 products (41 in stock)**, 60 orders (7 statuses), 40 cases (30 common = 75% deflection baseline), 20 FAQs. NGT-003 renamed Nordhaus Floating Nightstand; CHR-005 and SDB-002 added.
 - Demo orders: HA-100001 alex.almeida1@example.com (In Transit), HA-100002 bianca.almeida2 (Delayed), HA-100003 carlos.bennett3 (Delivered), HA-100005 elena.castillo5 (Processing), HA-100006 felix.castillo6 (Cancelled). Mismatch test: HA-100001 + bianca's email.
 
@@ -82,6 +83,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 15. The sandbox license rejects "View All" on Product2; `allowRead` is enough for the catalog. `Case.Is_Common_Inquiry__c` (formula) needs its own read field permission, or list views show it blank (PR #36).
 16. **`@utils.escalate` only transfers to Omni-Channel** when the Agent Script has a `connection messaging` block with `outbound_route_type: "OmniChannelFlow"` and `outbound_route_name: "flow://ApiName"` (the `flow://` prefix is mandatory; a plain API name fails silently — the agent sends the escalation message but the shopper stays in the bot).
 17. **Case auto-creation on handoff**: add `recordCreates` (Case) → `recordUpdates` (MessagingSession.CaseId) → `routeWork` in the Routing Flow. Put `faultConnector` on both data elements pointing to `routeWork` so a Case DML error never blocks the Omni-Channel transfer. Store the new Case Id with `assignRecordIdToReference` in a String variable.
+18. **The escalation subagent must tell the LLM to CALL the escalate tool.** Instructions that only say "tell them you are connecting them with a team member" make the LLM reply with text and skip the transfer entirely. The instruction must explicitly say `Call {!@actions.handoff_to_human} right away, in this same turn` — and suppress any surrounding message, since `connection messaging.escalation_message` already sends it automatically.
 
 ## 6. Decisions log
 
@@ -105,13 +107,14 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 
 **Done (2026-10-29, PR #34):** Home Advisor Lightning app in the App Launcher (T25): app, tabs for Demo_Order__c and Policy_FAQ__c, 4 "Home Advisor:" list views, permission set `Home_Advisor_App_Access`. Files in `force-app/main/default/{applications,tabs,permissionsets,objects/*/listViews}`. Demo use: open the record behind each answer (Products for search_catalog/stock, Demo Orders for get_order_status, Policy FAQs for search_faq, Cases for the 75% deflection baseline).
 
-**T24 in progress (2026-10-29, PR #37):** Handoff from the agent to the Omni-Channel queue now works end-to-end:
-- `connection messaging` block added to the Agent Script (`flow://Route_to_Home_Advisor_Queue`).
-- Routing Flow updated: auto-creates a Case on every handoff, links `MessagingSession.CaseId`, then routes to "Home Advisor Queue".
-- Home Advisor Console app (`navType: Console`) + UtilityBar FlexiPage retrieved and committed.
-- **Blocked (Leandro to complete):** Create the MessagingSession record page in Lightning App Builder (Setup → App Builder → New Lightning Record Page, type Messaging Session), add the *Enhanced Conversation* component, assign it to the Home Advisor Console app, then tell Claude Code to retrieve it.
+**T24 in progress (2026-10-29, PR #40 merged; PR #41 open):** Handoff from the agent to the Omni-Channel queue now works end-to-end:
+- `connection messaging` block in the Agent Script (`flow://Route_to_Home_Advisor_Queue`).
+- Routing Flow: auto-creates a Case, links `MessagingSession.CaseId`, routes to "Home Advisor Queue".
+- Home Advisor Console app (`navType: Console`) + UtilityBar FlexiPage committed.
+- Escalation subagent instructions updated to explicitly call `{!@actions.handoff_to_human}` (Version 3 active). Previous instructions caused the LLM to reply with text and skip the tool call.
+- MessagingSession record page created in App Builder (Enhanced Conversation component, assigned to Home Advisor Console) — FlexiPage retrieved and committed.
 
-**Next, together with Leandro:** Finish T24: complete the MessagingSession record page, verify the live handoff in the sandbox (chat → escalation → Case + Omni-Channel queue), then freeze an agent version before the demo.
+**Next:** verify the live handoff end-to-end in the sandbox (chat → escalation → Case created → Omni-Channel queue → agent sees Enhanced Conversation in the console), then freeze an agent version before the demo.
 
 **Testing Center (2026-10-29):** T10 done: 17 Trust & Safety cases added (8 bias, 9 perturbation); the suite now has **140 cases** (IDs HA-T001 to HA-T140). Next (T09): Leandro runs the full suite "Home Advisor V6 full" once with the same 4 scorers and sends the export.
 

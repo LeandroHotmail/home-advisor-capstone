@@ -298,8 +298,8 @@ subagent escalation:
    description: "Hands the conversation to a human consultant or service rep"
    reasoning:
       instructions: ->
-         | Briefly acknowledge the shopper's situation with empathy, without promising refunds, discounts or outcomes.
-         | Tell them you are connecting them with a team member who can help, and that the conversation summary will be shared.
+         | Call {!@actions.handoff_to_human} right away, in this same turn. Do not write your own message before or after it; the transfer message is sent automatically.
+         | Never promise refunds, discounts or outcomes.
       actions:
          handoff_to_human: @utils.escalate
             description: "Transfer the shopper to a human consultant"

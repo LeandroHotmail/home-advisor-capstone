@@ -12,6 +12,14 @@
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Home Advisor Console</label>
     <navType>Console</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Home_Advisor_Messaging_Session</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>MessagingSession</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Admin</profile>
+    </profileActionOverrides>
     <tabs>standard-MessagingSession</tabs>
     <tabs>standard-Case</tabs>
     <tabs>Demo_Order__c</tabs>
