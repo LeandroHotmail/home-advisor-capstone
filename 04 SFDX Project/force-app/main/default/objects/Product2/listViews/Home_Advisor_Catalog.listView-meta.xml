@@ -12,5 +12,10 @@
     <columns>Delivery_Days__c</columns>
     <columns>PRODUCT2.ACTIVE</columns>
     <filterScope>Everything</filterScope>
+    <filters>
+        <field>PRODUCT2.ACTIVE</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
     <label>Home Advisor: catalog</label>
 </ListView>
