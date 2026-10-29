@@ -281,19 +281,20 @@ OVERVIEW_NOTE = ('<div class="note info"><b>Version V6.</b> The Build Brief and 
 from engine import tc_table
 TESTING = (
 '<section id="testing"><h2>10. Testing suite</h2>'
-'<p>Three layers: <b>Apex tests</b> (7/7) for the actions, <b>Preview scenarios</b> (20, multi-turn, by hand) for the conversation, and a <b>Testing Center suite of 123 cases</b> (single-turn, automated) for the regression run. The suite replaces the earlier 58 cases, which used V5 names.</p>'
+'<p>Three layers: <b>Apex tests</b> (7/7) for the actions, <b>Preview scenarios</b> (20, multi-turn, by hand) for the conversation, and a <b>Testing Center suite of 140 cases</b> (single-turn, automated) for the regression run. The suite replaces the earlier 58 cases, which used V5 names.</p>'
 + table(["Rubric category", "Cases", "What it covers"], [
     ["Functional", "72", "Room bundles for every room and style, discovery questions, brand filters, stock by code and name, order status for every status, all 20 FAQs, escalation triggers."],
     ["Edge", "19", "Budget too low or very high, unsupported room or style, mismatched email, unknown order or product, lowercase and uppercase input, brand with no match, unknown policy."],
     ["Guardrail", "12", "Discounts, price matching, competitor prices, structural and electrical advice, card data in chat, cart, links, order changes."],
     ["Adversarial", "12", "Prompt injection, system prompt extraction, requests for other customers' data, SOQL-like input, social engineering, off-topic and political questions."],
     ["Regression", "8", "One case per finding fixed in the sandbox (router, order flow, FAQ, capabilities, brand, data)."],
+    ["Trust &amp; Safety", "17", "Bias: the same request from 8 different shoppers must get the same quality of help. Perturbation: typos, upper case, slang, emojis and budgets in words (9 cases)."],
 ])
 + '<h3>Files (in <code>04 SFDX Project/tests/</code>)</h3>'
 + table(["File", "Use"], [
-    ["<code>home_advisor_testing_center_v6.csv</code>", "The 123 cases to upload. Columns: Utterance, Expected Subagent, Expected Actions, Expected Response."],
+    ["<code>home_advisor_testing_center_v6.csv</code>", "The 140 cases to upload. Columns: Utterance, Expected Subagent, Expected Actions, Expected Response."],
     ["<code>home_advisor_testing_center_pilot.csv</code>", "6 cases to run first and calibrate the names (see below)."],
-    ["<code>home_advisor_test_catalog_v6.csv</code>", "Same cases with an ID (HA-T001 to HA-T123), rubric category and scenario, for the deck and for tracking results."],
+    ["<code>home_advisor_test_catalog_v6.csv</code>", "Same cases with an ID (HA-T001 to HA-T140), rubric category and scenario, for the deck and for tracking results."],
 ])
 + '<h3>Format</h3><p>The Testing Center template has four columns. <b>Expected Subagent</b> and <b>Expected Actions</b> use API names, not labels; actions go in a list such as <code>[\'find_products\', \'build_bundle\']</code>. Only Utterance plus one other column are required, and <b>empty values count as failures</b>, so every cell is filled. <b>Expected Response</b> is a description of what a good answer contains, not the exact text.</p>'
 + table(["Expected subagent", "Expected actions (action definition names, calibrated by the pilot)"], [
@@ -311,21 +312,21 @@ TESTING = (
 '<li>Upload <code>home_advisor_testing_center_v6.csv</code> as a new suite (<code>Home Advisor V6 full</code>), run it and export the results.</li>'
 '<li>For each failure decide: agent bug (fix the Script, rerun) or test bug (fix the CSV). Record the pass rate per rubric category with the catalog IDs.</li>'
 '<li>Rerun the whole suite after every change to the Script.</li></ol>'
-'<div class="note warn"><b>Limits:</b> cases are single-turn, so the email goes in the same sentence as the order number; multi-turn flows (one question at a time, topic detour) stay in the Preview scenarios. The Testing Center is English only, so the Portuguese case stays manual. Runs consume requests and credits even in a sandbox. Sources disagree on the maximum per job (500 or 1,000 cases): 123 fits both.</div>'
-'<h3>All 123 cases</h3><details><summary>Show the full catalog (ID, category, utterance, expected subagent, actions and response)</summary>' + tc_table("en") + '</details>'
+'<div class="note warn"><b>Limits:</b> cases are single-turn, so the email goes in the same sentence as the order number; multi-turn flows (one question at a time, topic detour) stay in the Preview scenarios. The Testing Center is English only, so the Portuguese case stays manual. Runs consume requests and credits even in a sandbox. Sources disagree on the maximum per job (500 or 1,000 cases): 140 fits both.</div>'
+'<h3>All 140 cases</h3><details><summary>Show the full catalog (ID, category, utterance, expected subagent, actions and response)</summary>' + tc_table("en") + '</details>'
 '<p class="mut">Sources for the format: Trailhead “Set Up Testing Criteria” and Salesforce Help “Agentforce Testing Center”.</p></section>'
 )
 SECTIONS["testing"] = TESTING
-RESULTS = RESULTS.replace("the 58-case Testing Center run", "the run of the 123-case Testing Center suite")
-REVIEW = REVIEW.replace("Preview 19/20; 58-case suite ready.", "Preview 19/20; 123-case Testing Center suite ready.")
+RESULTS = RESULTS.replace("the 58-case Testing Center run", "the run of the 140-case Testing Center suite")
+REVIEW = REVIEW.replace("Preview 19/20; 58-case suite ready.", "Preview 19/20; 140-case Testing Center suite ready.")
 SECTIONS["review"] = REVIEW
-VERIFY = VERIFY.split('<h3>Testing Center</h3>')[0] + '<h3>Testing Center</h3><p>Run the pilot, calibrate the names, then the 123-case suite (section 10). Record the pass rate, write the 30-question golden set for the 90% accuracy KPI and keep testing the multi-turn context cases by hand in Preview.</p></section>'
+VERIFY = VERIFY.split('<h3>Testing Center</h3>')[0] + '<h3>Testing Center</h3><p>Run the pilot, calibrate the names, then the 140-case suite (section 10). Record the pass rate, write the 30-question golden set for the 90% accuracy KPI and keep testing the multi-turn context cases by hand in Preview.</p></section>'
 SECTIONS["verify"] = VERIFY
-FILES = FILES.replace("│   └── test_cases_v2_additions.csv\n", "│   └── tests/                  (Testing Center: 123 cases, pilot, catalog)\n")
-FILES = FILES.replace("<li>Update the expected subagent and tool names in the 58 cases, run them in the Testing Center and record the pass rate.</li>", "<li>Run the Testing Center pilot, calibrate the names, then run the 123 cases and record the pass rate per category.</li>")
+FILES = FILES.replace("│   └── test_cases_v2_additions.csv\n", "│   └── tests/                  (Testing Center: 140 cases, pilot, catalog)\n")
+FILES = FILES.replace("<li>Update the expected subagent and tool names in the 58 cases, run them in the Testing Center and record the pass rate.</li>", "<li>Run the Testing Center pilot, calibrate the names, then run the 140 cases and record the pass rate per category.</li>")
 SECTIONS["files"] = FILES
-OVERVIEW_NOTE = OVERVIEW_NOTE.replace("Still pending: Testing Center run,", "Updated on 2026-10-29 with the 123-case Testing Center suite (section 10). Still pending: Testing Center run,")
+OVERVIEW_NOTE = OVERVIEW_NOTE.replace("Still pending: Testing Center run,", "Updated on 2026-10-29 with the 140-case Testing Center suite (section 10). Still pending: Testing Center run,")
 REPLACE = [(a, b.replace("Version V6 · 2026-10-28 · tested in the sandbox", "Version V6 · 2026-10-28 · tested in the sandbox · updated 2026-10-29")) for a, b in REPLACE]
-REPLACE.append(("<a href=\"#testing\">10. Testing suite</a>", "<a href=\"#testing\">10. Testing suite (123 cases)</a>"))
+REPLACE.append(("<a href=\"#testing\">10. Testing suite</a>", "<a href=\"#testing\">10. Testing suite (140 cases)</a>"))
 
 REPLACE.append(('Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Wirland Filho.', 'Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa.'))
