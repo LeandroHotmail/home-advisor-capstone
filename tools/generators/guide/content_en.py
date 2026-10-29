@@ -327,3 +327,5 @@ SECTIONS["files"] = FILES
 OVERVIEW_NOTE = OVERVIEW_NOTE.replace("Still pending: Testing Center run,", "Updated on 2026-10-29 with the 123-case Testing Center suite (section 10). Still pending: Testing Center run,")
 REPLACE = [(a, b.replace("Version V6 · 2026-10-28 · tested in the sandbox", "Version V6 · 2026-10-28 · tested in the sandbox · updated 2026-10-29")) for a, b in REPLACE]
 REPLACE.append(("<a href=\"#testing\">10. Testing suite</a>", "<a href=\"#testing\">10. Testing suite (123 cases)</a>"))
+
+REPLACE.append(('Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Wirland Filho.', 'Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa.'))

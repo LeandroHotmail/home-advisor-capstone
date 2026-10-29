@@ -11,6 +11,7 @@ def S(name):
 
 # 1 Title
 s = S('slide1.xml')
+s.text(863, ["Leandro de Carvalho · Danusio Guimarães Filho", "Gabriel dos Santos · Cael Tarifa"])
 s.text(865, ["Capstone Technical Walkthrough V6"])
 log.append(s.notes("Intro: team, use case and what we built. V6 = deployed and tested in a sandbox on 2026-10-28. Say who presents which section."))
 s.save()

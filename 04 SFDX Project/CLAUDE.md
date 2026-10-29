@@ -8,7 +8,7 @@ An Agentforce "Home Advisor" agent for a fictional multi-brand home furnishing r
 - `force-app/agent/aiAuthoringBundles/HomeAdvisor/HomeAdvisor.agent`: Agent Script (6 subagents).
 - `data/`: seed data and `data-plan.json` (fictional data only, emails use example.com).
 - `DEPLOY_GUIDE.md`: steps and the list of unverified assumptions. Read it first.
-- `test_cases_v2_additions.csv`: test cases for the Testing Center.
+- `tests/`: Testing Center CSV suites (pilot, full v6, catalog); pilot run results in `tests/results/`.
 
 ## Working rules
 - Target org is the sandbox alias `ha-sandbox`. Never deploy to or query any other org.
