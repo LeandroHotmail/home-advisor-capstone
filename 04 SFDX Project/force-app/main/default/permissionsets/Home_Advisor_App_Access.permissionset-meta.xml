@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Home_Advisor</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Shows the Home Advisor app and the Demo Order and Policy FAQ tabs to demo users. Data access stays in Home_Advisor_Data_Access.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Home Advisor App Access</label>
+    <tabSettings>
+        <tab>Demo_Order__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Policy_FAQ__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
