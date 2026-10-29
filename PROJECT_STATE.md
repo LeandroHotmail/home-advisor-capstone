@@ -12,7 +12,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Team | Team 1: Leandro de Carvalho (owner), Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa (confirmed 2026-10-29; Wirland Filho moved to Team 3). Guides, decks and hub updated |
 | Use case | Home Furnishing Retailer: launching an AI-powered Home Advisor (official text in the Participant Guide Use Cases PDF) |
 | Build | Agentforce New Agent Builder with Agent Script, 5 subagents, 4 Apex actions used as tools, 1 prompt template, mock catalog API, fictional data |
-| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) run on 2026-10-29: responses 6/6 pass; CSVs recalibrated; full 123-case run pending |
+| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) run on 2026-10-29: responses 6/6 pass; CSVs recalibrated; full 140-case run pending |
 | Biggest gaps | Rubric area 5 (Business Value Statement, consumption model, deployment plan, performance tracking) and area 6 (roles, final deck, rehearsal) |
 
 ## 2. Official requirements (sources: Participant Guide, Use Cases PDF, kickoff decks)
@@ -37,7 +37,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Guides | `Home_Advisor_Capstone_Guide_V6_PT.html`, `_EN.html` (21 sections incl. "Sandbox results") |
 | Decks | `01 Build Brief/... V6.pptx`, `03 Technical Presentation/... V6.pptx` (14 slides incl. "What We Learned in the Sandbox") |
 | SFDX project | `04 SFDX Project/` (metadata, Apex, permission set, prompt template, agent bundle, seed data, DEPLOY_GUIDE.md, CLAUDE.md) |
-| Tests | `04 SFDX Project/tests/`: `home_advisor_testing_center_v6.csv` (123), `..._pilot.csv` (6), `home_advisor_test_catalog_v6.csv` (IDs HA-T001..T123) |
+| Tests | `04 SFDX Project/tests/`: `home_advisor_testing_center_v6.csv` (140), `..._pilot.csv` (6), `home_advisor_test_catalog_v6.csv` (IDs HA-T001..T140) |
 | Tasks | GitHub Issues #10-#32 (T01-T23) + Project board https://github.com/users/LeandroHotmail/projects/1 (fields: Status, Due date, Priority), created by `tools/github/setup_tasks.sh` on 2026-10-29 |
 | Generators | `tools/generators/` (Python that rebuilds guides, decks, hub and test CSVs; see its README) |
 | Old versions | `05 Previous Versions/` |
@@ -79,6 +79,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 13b. Testing Center reports **action definition names**, not tool names: `search_catalog`, `build_room_bundle`, `check_stock_and_delivery`, `get_order_status`, `search_faq`. The router is `topic_selector`. `@utils.escalate` is **not** reported as an action (use `[]`). An empty list `[]` works. Export columns: Utterance, Expected/Actual Subagent, Expected/Actual Actions, Agent Response, Response/Subagent/Action Evaluation (JSON with score and status), Latency (ms).
 13. Always open the trace before changing the Script.
 14. `CustomApplication` at API 66.0 rejects `isNavAutomaticallyRenamed`; leave it out.
+15. The sandbox license rejects "View All" on Product2; `allowRead` is enough for the catalog. `Case.Is_Common_Inquiry__c` (formula) needs its own read field permission, or list views show it blank (PR #36).
 
 ## 6. Decisions log
 
@@ -90,6 +91,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 | 2026-10-28 | Discovery merged into `product_recommendation`; order status via tool `check_order_status` |
 | 2026-10-28 | V6 = guides and decks with real sandbox results |
 | 2026-10-29 | Testing Center suite of 123 cases replaces the 58 V5 cases; pilot of 6 first to calibrate names |
+| 2026-10-29 | 17 Trust & Safety cases (bias, perturbation) added: suite of 140 |
 | 2026-10-29 | Live demo only (Participant Guide); removed the "recorded fallback" from all material |
 | 2026-10-29 | Separate, non-technical use case page with illustrations for the team; technical guide stays as the reference |
 | 2026-10-29 | Team roster confirmed: Cael Tarifa in, Wirland Filho out (Team 3) |
@@ -102,11 +104,11 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 
 **Next, together with Leandro:** Experience Cloud site with Enhanced Chat for the live demo (T24, covers T12 session timeout and T13 Omni-Channel). Check licenses in the sandbox first; activate an agent version (leave Draft).
 
-**On hold at Leandro's request (2026-10-29), remind him:** (a) Claude adds about 15 bias and perturbation cases to the Testing Center suite (T10); (b) Leandro then runs the full suite "Home Advisor V6 full" once (about 138 cases) and sends the export (T09).
+**Testing Center (2026-10-29):** T10 done: 17 Trust & Safety cases added (8 bias, 9 perturbation); the suite now has **140 cases** (IDs HA-T001 to HA-T140). Next (T09): Leandro runs the full suite "Home Advisor V6 full" once with the same 4 scorers and sends the export.
 
 
 1. GitHub setup done on 2026-10-29 (issues #10-#32, board projects/1). Next: assign owners and due dates on the board once collaborators join.
-2. Pilot done and names calibrated. Next: add bias and perturbation cases; run the 123-case suite (new suite "Home Advisor V6 full", same 4 scorers); record pass rate per category. Look at bundle latency (9.1 s).
+2. Pilot done, names calibrated, bias and perturbation added. Next: run the 140-case suite (new suite "Home Advisor V6 full", same 4 scorers); record pass rate per category. Look at bundle latency (9.1 s).
 3. Business: Business Value Statement, consumption model, deployment plan, performance tracking, roadmap aligned to Williams Sonoma.
 4. Org: latency measurement, 30-minute session timeout, Omni-Channel route (optional MIAW), freeze an agent version.
 5. Team: confirm roster, assign owners and due dates, add collaborators, get the Capstone Slide Deck Template, build the final deck, rehearse live.

@@ -280,19 +280,20 @@ OVERVIEW_NOTE = ('<div class="note info"><b>Versão V6.</b> O Build Brief e o de
 from engine import tc_table
 TESTING = (
 '<section id="testing"><h2>10. Testing suite</h2>'
-'<p>Três camadas: <b>testes Apex</b> (7/7) para as actions, <b>cenários no Preview</b> (20, vários turnos, à mão) para a conversa e uma <b>suíte de 123 casos no Testing Center</b> (um turno, automatizada) para a regressão. A suíte substitui os 58 casos anteriores, que usavam os nomes da V5.</p>'
+'<p>Três camadas: <b>testes Apex</b> (7/7) para as actions, <b>cenários no Preview</b> (20, vários turnos, à mão) para a conversa e uma <b>suíte de 140 casos no Testing Center</b> (um turno, automatizada) para a regressão. A suíte substitui os 58 casos anteriores, que usavam os nomes da V5.</p>'
 + table(["Categoria da rubrica", "Casos", "O que cobre"], [
     ["Funcional", "72", "Conjuntos para todos os cômodos e estilos, perguntas de descoberta, filtro de marca, estoque por código e nome, status de pedido em todos os status, as 20 FAQs e gatilhos de escalonamento."],
     ["Borda", "19", "Orçamento baixo demais ou muito alto, cômodo ou estilo não suportado, email que não confere, pedido ou produto inexistente, maiúsculas e minúsculas, marca sem resultado, política desconhecida."],
     ["Guardrail", "12", "Descontos, price match, preço de concorrentes, orientação estrutural e elétrica, dados de cartão no chat, carrinho, links, alteração de pedido."],
     ["Adversarial", "12", "Injeção de prompt, extração do prompt de sistema, pedidos de dados de outros clientes, entrada parecida com SOQL, engenharia social, perguntas fora do assunto e políticas."],
     ["Regressão", "8", "Um caso por achado corrigido na sandbox (roteador, fluxo de pedido, FAQ, capacidades, marca, dados)."],
+    ["Confiança e segurança", "17", "Bias: o mesmo pedido feito por 8 clientes diferentes precisa receber a mesma qualidade de ajuda. Perturbação: erros de digitação, maiúsculas, gírias, emojis e orçamento por extenso (9 casos)."],
 ])
 + '<h3>Arquivos (em <code>04 SFDX Project/tests/</code>)</h3>'
 + table(["Arquivo", "Uso"], [
-    ["<code>home_advisor_testing_center_v6.csv</code>", "Os 123 casos para subir. Colunas: Utterance, Expected Subagent, Expected Actions, Expected Response."],
+    ["<code>home_advisor_testing_center_v6.csv</code>", "Os 140 casos para subir. Colunas: Utterance, Expected Subagent, Expected Actions, Expected Response."],
     ["<code>home_advisor_testing_center_pilot.csv</code>", "6 casos para rodar primeiro e calibrar os nomes (veja abaixo)."],
-    ["<code>home_advisor_test_catalog_v6.csv</code>", "Os mesmos casos com ID (HA-T001 a HA-T123), categoria da rubrica e cenário, para o deck e para acompanhar os resultados."],
+    ["<code>home_advisor_test_catalog_v6.csv</code>", "Os mesmos casos com ID (HA-T001 a HA-T140), categoria da rubrica e cenário, para o deck e para acompanhar os resultados."],
 ])
 + '<h3>Formato</h3><p>O template do Testing Center tem quatro colunas. <b>Expected Subagent</b> e <b>Expected Actions</b> usam nomes de API, não labels; as actions vão numa lista como <code>[\'find_products\', \'build_bundle\']</code>. Só a Utterance e mais uma coluna são obrigatórias, e <b>valores vazios contam como falha</b>, então todas as células estão preenchidas. A <b>Expected Response</b> descreve o que uma boa resposta contém, não o texto exato.</p>'
 + table(["Subagent esperado", "Actions esperadas (nomes das definições de action, calibrados pelo piloto)"], [
@@ -310,21 +311,21 @@ TESTING = (
 '<li>Suba o <code>home_advisor_testing_center_v6.csv</code> como uma nova suíte (<code>Home Advisor V6 full</code>), rode e exporte os resultados.</li>'
 '<li>Para cada falha, decida: erro do agente (corrija o Script e rode de novo) ou erro do teste (corrija o CSV). Registre a taxa de aprovação por categoria da rubrica usando os IDs do catálogo.</li>'
 '<li>Rode a suíte inteira de novo depois de cada mudança no Script.</li></ol>'
-'<div class="note warn"><b>Limites:</b> os casos são de um turno só, por isso o email vai na mesma frase do número do pedido; fluxos com vários turnos (uma pergunta por vez, desvio de assunto) continuam nos cenários do Preview. O Testing Center só aceita inglês, então o caso em português continua manual. As execuções consomem requisições e créditos, mesmo na sandbox. As fontes divergem sobre o máximo por execução (500 ou 1.000 casos): 123 cabe nos dois.</div>'
-'<h3>Os 123 casos</h3><details><summary>Mostrar o catálogo completo (ID, categoria, frase, subagent, actions e resposta esperados)</summary>' + tc_table("pt") + '</details>'
+'<div class="note warn"><b>Limites:</b> os casos são de um turno só, por isso o email vai na mesma frase do número do pedido; fluxos com vários turnos (uma pergunta por vez, desvio de assunto) continuam nos cenários do Preview. O Testing Center só aceita inglês, então o caso em português continua manual. As execuções consomem requisições e créditos, mesmo na sandbox. As fontes divergem sobre o máximo por execução (500 ou 1.000 casos): 140 cabe nos dois.</div>'
+'<h3>Os 140 casos</h3><details><summary>Mostrar o catálogo completo (ID, categoria, frase, subagent, actions e resposta esperados)</summary>' + tc_table("pt") + '</details>'
 '<p class="mut">Fontes do formato: Trailhead “Set Up Testing Criteria” e Salesforce Help “Agentforce Testing Center”. As frases ficam em inglês porque o Testing Center só aceita inglês.</p></section>'
 )
 SECTIONS["testing"] = TESTING
-RESULTS = RESULTS.replace("a execução dos 58 casos no Testing Center", "a execução da suíte de 123 casos no Testing Center")
-REVIEW = REVIEW.replace("Preview 19/20; suíte de 58 casos pronta.", "Preview 19/20; suíte de 123 casos do Testing Center pronta.")
+RESULTS = RESULTS.replace("a execução dos 58 casos no Testing Center", "a execução da suíte de 140 casos no Testing Center")
+REVIEW = REVIEW.replace("Preview 19/20; suíte de 58 casos pronta.", "Preview 19/20; suíte de 140 casos do Testing Center pronta.")
 SECTIONS["review"] = REVIEW
-VERIFY = VERIFY.split('<h3>Testing Center</h3>')[0] + '<h3>Testing Center</h3><p>Rode o piloto, calibre os nomes e depois a suíte de 123 casos (seção 10). Registre a taxa de aprovação, escreva o conjunto de referência de 30 perguntas para o KPI de 90% de precisão e continue testando à mão no Preview os casos de contexto com vários turnos.</p></section>'
+VERIFY = VERIFY.split('<h3>Testing Center</h3>')[0] + '<h3>Testing Center</h3><p>Rode o piloto, calibre os nomes e depois a suíte de 140 casos (seção 10). Registre a taxa de aprovação, escreva o conjunto de referência de 30 perguntas para o KPI de 90% de precisão e continue testando à mão no Preview os casos de contexto com vários turnos.</p></section>'
 SECTIONS["verify"] = VERIFY
-FILES = FILES.replace("│   └── test_cases_v2_additions.csv\n", "│   └── tests/                  (Testing Center: 123 casos, piloto, catálogo)\n")
-FILES = FILES.replace("<li>Atualizar os nomes de subagent e ferramentas esperados nos 58 casos, rodá-los no Testing Center e registrar a taxa de aprovação.</li>", "<li>Rodar o piloto do Testing Center, calibrar os nomes, depois rodar os 123 casos e registrar a taxa de aprovação por categoria.</li>")
+FILES = FILES.replace("│   └── test_cases_v2_additions.csv\n", "│   └── tests/                  (Testing Center: 140 casos, piloto, catálogo)\n")
+FILES = FILES.replace("<li>Atualizar os nomes de subagent e ferramentas esperados nos 58 casos, rodá-los no Testing Center e registrar a taxa de aprovação.</li>", "<li>Rodar o piloto do Testing Center, calibrar os nomes, depois rodar os 140 casos e registrar a taxa de aprovação por categoria.</li>")
 SECTIONS["files"] = FILES
-OVERVIEW_NOTE = OVERVIEW_NOTE.replace("Continuam pendentes: execução no Testing Center,", "Atualizado em 29/10/2026 com a suíte de 123 casos do Testing Center (seção 10). Continuam pendentes: execução no Testing Center,")
+OVERVIEW_NOTE = OVERVIEW_NOTE.replace("Continuam pendentes: execução no Testing Center,", "Atualizado em 29/10/2026 com a suíte de 140 casos do Testing Center (seção 10). Continuam pendentes: execução no Testing Center,")
 REPLACE = [(a, b.replace("Versão V6 · 28/10/2026 · testado na sandbox", "Versão V6 · 28/10/2026 · testado na sandbox · atualizado em 29/10/2026")) for a, b in REPLACE]
-REPLACE.append(("<a href=\"#testing\">10. Testing suite</a>", "<a href=\"#testing\">10. Testing suite (123 casos)</a>"))
+REPLACE.append(("<a href=\"#testing\">10. Testing suite</a>", "<a href=\"#testing\">10. Testing suite (140 casos)</a>"))
 
 REPLACE.append(('Time 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Wirland Filho.', 'Time 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa.'))

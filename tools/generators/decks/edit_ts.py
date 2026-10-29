@@ -77,11 +77,11 @@ s.save()
 
 # 10 Testing suite
 s = S('slide13.xml')
-s.text(934, ["Apex 7/7 · Preview 19/20 · Testing Center: 123 cases"])
-s.text(937, ["Functional 72 · Edge 19 · Guardrail 12", "Adversarial 12 · Regression 8", "Regression: one case per sandbox finding."])
-s.text(940, ["Pilot of 6 cases to calibrate the names.", "Then 123 cases from CSV, by rubric category.", "Multi-turn flows stay in Preview."])
-s.text(943, ["Apex 7/7 after assigning the permission set. Preview: 19 of 20 scenarios pass (16 on the first run); 9 findings fixed and retested. Testing Center suite of 123 cases ready: add the pass rate per category after the run."])
-log.append(s.notes("Real results from 2026-10-28. The one open Preview scenario is Portuguese input (fix applied, retest pending; the Testing Center is English only). Files in 04 SFDX Project/tests: the 123-case CSV, a 6-case pilot and a catalog with IDs HA-T001 to HA-T123. Run the pilot first to confirm how the Testing Center names Agent Script tools, then the full suite. After the run, replace the last sentence of the Results box with the real pass rate."))
+s.text(934, ["Apex 7/7 · Preview 19/20 · Testing Center: 140 cases"])
+s.text(937, ["Functional 72 · Edge 19 · Guardrail 12", "Adversarial 12 · Regression 8", "Trust & Safety 17: bias and perturbation."])
+s.text(940, ["Pilot of 6 cases to calibrate the names.", "Then 140 cases from CSV, by rubric category.", "Multi-turn flows stay in Preview."])
+s.text(943, ["Apex 7/7 after assigning the permission set. Preview: 19 of 20 scenarios pass (16 on the first run); 9 findings fixed and retested. Testing Center suite of 140 cases ready: add the pass rate per category after the run."])
+log.append(s.notes("Real results from 2026-10-28. The one open Preview scenario is Portuguese input (fix applied, retest pending; the Testing Center is English only). Files in 04 SFDX Project/tests: the 140-case CSV, a 6-case pilot and a catalog with IDs HA-T001 to HA-T140. Run the pilot first to confirm how the Testing Center names Agent Script tools, then the full suite. After the run, replace the last sentence of the Results box with the real pass rate."))
 s.save()
 
 # 11 NEW: lessons (copy of slide8)

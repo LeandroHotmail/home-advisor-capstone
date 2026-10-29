@@ -42,7 +42,7 @@ def table(head, rows):
 def tc_table(lang):
     import csv
     rows = list(csv.reader(open(ROOT + "04 SFDX Project/tests/home_advisor_test_catalog_v6.csv", encoding="utf-8")))[1:]
-    pt = {"Functional": "Funcional", "Edge": "Borda", "Guardrail": "Guardrail", "Adversarial": "Adversarial", "Regression": "Regressão"}
+    pt = {"Functional": "Funcional", "Edge": "Borda", "Guardrail": "Guardrail", "Adversarial": "Adversarial", "Regression": "Regressão", "Trust & Safety": "Confiança e segurança"}
     head = ["ID", "Category", "Utterance", "Subagent", "Actions", "Expected response"] if lang == "en" else ["ID", "Categoria", "Frase", "Subagent", "Actions", "Resposta esperada"]
     body = []
     for i, cat, scen, u, s, a, r in rows:
