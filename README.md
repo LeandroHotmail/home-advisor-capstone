@@ -19,6 +19,7 @@ Rules of thumb: small PRs, one topic each; no passwords, tokens, auth URLs or re
 
 | Folder or file | Content |
 |---|---|
+| `index.html` | Project Hub: status, materials, rubric, tasks and presentation plan |
 | `Home_Advisor_Capstone_Guide_V6_PT.html` / `_EN.html` | Master reference: Capstone rules, official use case, design, data, deploy guide, tests, demo |
 | `01 Build Brief/` | Build Brief decks (V5 is current) |
 | `02 Agent Build/` | First-generation materials (V1): kept for reference |
