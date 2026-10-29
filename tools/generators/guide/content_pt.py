@@ -295,15 +295,15 @@ TESTING = (
     ["<code>home_advisor_test_catalog_v6.csv</code>", "Os mesmos casos com ID (HA-T001 a HA-T123), categoria da rubrica e cenário, para o deck e para acompanhar os resultados."],
 ])
 + '<h3>Formato</h3><p>O template do Testing Center tem quatro colunas. <b>Expected Subagent</b> e <b>Expected Actions</b> usam nomes de API, não labels; as actions vão numa lista como <code>[\'find_products\', \'build_bundle\']</code>. Só a Utterance e mais uma coluna são obrigatórias, e <b>valores vazios contam como falha</b>, então todas as células estão preenchidas. A <b>Expected Response</b> descreve o que uma boa resposta contém, não o texto exato.</p>'
-+ table(["Subagent esperado", "Actions esperadas (nomes das ferramentas no Script)"], [
-    ["product_recommendation", "find_products, build_bundle (ou só find_products quando nada cabe)"],
-    ["availability_delivery", "lookup_stock"],
-    ["order_status", "check_order_status"],
-    ["faq_policies", "lookup_faq"],
-    ["escalation", "handoff_to_human"],
-    ["agent_router", "[] (o roteador responde sozinho: saudações, fora do assunto, recusas)"],
++ table(["Subagent esperado", "Actions esperadas (nomes das definições de action, calibrados pelo piloto)"], [
+    ["product_recommendation", "search_catalog, build_room_bundle (ou só search_catalog quando nada cabe)"],
+    ["availability_delivery", "check_stock_and_delivery"],
+    ["order_status", "get_order_status"],
+    ["faq_policies", "search_faq"],
+    ["escalation", "[] (o @utils.escalate não aparece como action)"],
+    ["topic_selector", "[] (o roteador responde sozinho: saudações, fora do assunto, recusas)"],
 ])
-+ '<h3>Como rodar</h3><ol class=\'steps\'>'
++ '<div class="note info"><b>Piloto rodado em 29/10/2026 (6 casos):</b> respostas 6/6 aprovadas (notas 4 a 5 de 5), subagent 5/6, actions 1/6. Todas as falhas de action eram de nome no nosso CSV, não erro do agente: o Testing Center mostra os <b>nomes das definições de action</b> (<code>search_catalog</code>, <code>build_room_bundle</code>, <code>check_stock_and_delivery</code>, <code>get_order_status</code>, <code>search_faq</code>), não os nomes das ferramentas; o roteador aparece como <code>topic_selector</code>; o <code>@utils.escalate</code> não aparece como action. Os CSVs foram corrigidos. Latência: 2,1 s (saudação) a 9,1 s (conjunto: busca no catálogo mais prompt).</div>'+'<h3>Como rodar</h3><ol class=\'steps\'>'
 '<li>Setup > Testing Center > New Test Suite; dê um nome com versão (por exemplo <code>Home Advisor V6 pilot</code>) e selecione o agente Home Advisor.</li>'
 '<li>Suba o <code>home_advisor_testing_center_pilot.csv</code> e rode.</li>'
 '<li><b>Calibre:</b> compare os nomes reais de subagent e actions nos resultados com os esperados. Não conseguimos confirmar como o Testing Center nomeia as ferramentas do Agent Script (por exemplo <code>find_products</code> ou <code>search_catalog</code>, e se transições como <code>go_to_discovery</code> aparecem). Veja também como ele trata <code>[]</code>. Se os nomes forem outros, corrija o CSV com localizar e substituir.</li>'

@@ -12,7 +12,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Team | Team 1: Leandro de Carvalho (owner), Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa (**to confirm**: the latest kickoff deck moved Wirland Filho to Team 3 and added Cael; guides and decks still list Wirland, task T02) |
 | Use case | Home Furnishing Retailer: launching an AI-powered Home Advisor (official text in the Participant Guide Use Cases PDF) |
 | Build | Agentforce New Agent Builder with Agent Script, 5 subagents, 4 Apex actions used as tools, 1 prompt template, mock catalog API, fictional data |
-| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) uploaded on 2026-10-29; results not analysed yet |
+| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) run on 2026-10-29: responses 6/6 pass; CSVs recalibrated; full 123-case run pending |
 | Biggest gaps | Rubric area 5 (Business Value Statement, consumption model, deployment plan, performance tracking) and area 6 (roles, final deck, rehearsal) |
 
 ## 2. Official requirements (sources: Participant Guide, Use Cases PDF, kickoff decks)
@@ -75,6 +75,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 10. `sf project retrieve` brought an **older** bundle than the Builder draft: check content before committing.
 11. Fake-looking emails (wrong@example.com) are treated as "no email": use another customer's email for mismatch tests.
 12. Testing Center: English only, single-turn; context variables unchecked; scorers used: Response, Subagent, Action assertions + Latency.
+13b. Testing Center reports **action definition names**, not tool names: `search_catalog`, `build_room_bundle`, `check_stock_and_delivery`, `get_order_status`, `search_faq`. The router is `topic_selector`. `@utils.escalate` is **not** reported as an action (use `[]`). An empty list `[]` works. Export columns: Utterance, Expected/Actual Subagent, Expected/Actual Actions, Agent Response, Response/Subagent/Action Evaluation (JSON with score and status), Latency (ms).
 13. Always open the trace before changing the Script.
 
 ## 6. Decisions log
@@ -89,11 +90,12 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 | 2026-10-29 | Testing Center suite of 123 cases replaces the 58 V5 cases; pilot of 6 first to calibrate names |
 | 2026-10-29 | Live demo only (Participant Guide); removed the "recorded fallback" from all material |
 | 2026-10-29 | Project Hub `index.html` + GitHub Issues/Project for tasks (owner, due date, status) |
+| 2026-10-29 | Testing Center pilot: responses 6/6, subagent 5/6, actions 1/6, all failures were naming in our CSV; CSVs recalibrated to definition names. Latency 2.1 to 9.1 s (bundle is the slowest) |
 
 ## 7. What is next (detail in the hub and GitHub Issues T01-T23)
 
 1. Finish GitHub setup: `gh auth refresh -h github.com -s project` (normal VS Code terminal), then `bash tools/github/setup_tasks.sh`; add the board link to the hub.
-2. Export and analyse the Testing Center pilot; calibrate names; add bias and perturbation cases; run the 123-case suite; record pass rate per category.
+2. Pilot done and names calibrated. Next: add bias and perturbation cases; run the 123-case suite (new suite "Home Advisor V6 full", same 4 scorers); record pass rate per category. Look at bundle latency (9.1 s).
 3. Business: Business Value Statement, consumption model, deployment plan, performance tracking, roadmap aligned to Williams Sonoma.
 4. Org: latency measurement, 30-minute session timeout, Omni-Channel route (optional MIAW), freeze an agent version.
 5. Team: confirm roster, assign owners and due dates, add collaborators, get the Capstone Slide Deck Template, build the final deck, rehearse live.

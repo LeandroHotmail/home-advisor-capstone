@@ -296,15 +296,15 @@ TESTING = (
     ["<code>home_advisor_test_catalog_v6.csv</code>", "Same cases with an ID (HA-T001 to HA-T123), rubric category and scenario, for the deck and for tracking results."],
 ])
 + '<h3>Format</h3><p>The Testing Center template has four columns. <b>Expected Subagent</b> and <b>Expected Actions</b> use API names, not labels; actions go in a list such as <code>[\'find_products\', \'build_bundle\']</code>. Only Utterance plus one other column are required, and <b>empty values count as failures</b>, so every cell is filled. <b>Expected Response</b> is a description of what a good answer contains, not the exact text.</p>'
-+ table(["Expected subagent", "Expected actions (tool names in the Script)"], [
-    ["product_recommendation", "find_products, build_bundle (or only find_products when nothing fits)"],
-    ["availability_delivery", "lookup_stock"],
-    ["order_status", "check_order_status"],
-    ["faq_policies", "lookup_faq"],
-    ["escalation", "handoff_to_human"],
-    ["agent_router", "[] (the router answers by itself: greetings, off-topic, refusals)"],
++ table(["Expected subagent", "Expected actions (action definition names, calibrated by the pilot)"], [
+    ["product_recommendation", "search_catalog, build_room_bundle (or only search_catalog when nothing fits)"],
+    ["availability_delivery", "check_stock_and_delivery"],
+    ["order_status", "get_order_status"],
+    ["faq_policies", "search_faq"],
+    ["escalation", "[] (@utils.escalate is not reported as an action)"],
+    ["topic_selector", "[] (the router answers by itself: greetings, off-topic, refusals)"],
 ])
-+ '<h3>How to run it</h3><ol class=\'steps\'>'
++ '<div class="note info"><b>Pilot run on 2026-10-29 (6 cases):</b> responses 6/6 pass (scores 4 to 5 of 5), subagent 5/6, actions 1/6. Every action failure was a naming issue in our CSV, not an agent error: the Testing Center reports the <b>action definition names</b> (<code>search_catalog</code>, <code>build_room_bundle</code>, <code>check_stock_and_delivery</code>, <code>get_order_status</code>, <code>search_faq</code>), not the tool names; the router is reported as <code>topic_selector</code>; <code>@utils.escalate</code> is not reported as an action. The CSVs were corrected. Latency: 2.1 s (greeting) to 9.1 s (room bundle: catalog search plus prompt).</div>'+'<h3>How to run it</h3><ol class=\'steps\'>'
 '<li>Setup > Testing Center > New Test Suite; name it with a version (for example <code>Home Advisor V6 pilot</code>); select the Home Advisor agent.</li>'
 '<li>Upload <code>home_advisor_testing_center_pilot.csv</code> and run it.</li>'
 '<li><b>Calibrate:</b> compare the actual subagent and action names in the results with the expected ones. We could not confirm how the Testing Center names Agent Script tools (for example <code>find_products</code> or <code>search_catalog</code>, and whether transitions such as <code>go_to_discovery</code> appear). Also check how <code>[]</code> is treated. If names differ, fix the CSV with find and replace.</li>'
