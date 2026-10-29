@@ -108,6 +108,7 @@ def page():
 
     # Materials
     mats = [
+     ("Capstone", "Capstone", "Home_Advisor_Capstone_Use_Case.html", "Capstone use case (start here)", "Caso de uso do Capstone (comece aqui)", "The challenge, the rules, the official case and the solution in pictures", "O desafio, as regras, o caso oficial e a solução em desenhos"),
      ("State", "Estado", "PROJECT_STATE.md", "Project state (read first)", "Estado do projeto (leia primeiro)", "Decisions, lessons, where things live, next steps", "Decisões, lições, onde fica cada coisa, próximos passos"),
      ("Guide", "Guia", "Home_Advisor_Capstone_Guide_V6_PT.html", "Capstone guide V6 (PT)", "Guia do Capstone V6 (PT)", "Use case, design, deploy, tests, demo", "Caso de uso, desenho, deploy, testes, demo"),
      ("Guide", "Guia", "Home_Advisor_Capstone_Guide_V6_EN.html", "Capstone guide V6 (EN)", "Guia do Capstone V6 (EN)", "English version for Seattle", "Versão em inglês para Seattle"),
@@ -211,8 +212,8 @@ def page():
     out.append('</section>')
 
     # Team
-    out.append('<section id="team"><h2>%s</h2><div class="grid g2"><div class="card"><h4>%s</h4><p>Leandro de Carvalho · Danusio Guimarães Filho · Gabriel dos Santos · Cael Tarifa <span class="bd part">%s</span></p><p class="mut">%s</p></div>'
-               % (b("Team and workflow", "Time e fluxo de trabalho"), "Team 1", b("to confirm", "a confirmar"), b("The latest kickoff deck lists Cael Tarifa in Team 1 and Wirland Filho in Team 3 (task T02).", "O kickoff mais recente lista Cael Tarifa no Time 1 e Wirland Filho no Time 3 (tarefa T02).")))
+    out.append('<section id="team"><h2>%s</h2><div class="grid g2"><div class="card"><h4>%s</h4><p>Leandro de Carvalho · Danusio Guimarães Filho · Gabriel dos Santos · Cael Tarifa</p><p class="mut">%s</p></div>'
+               % (b("Team and workflow", "Time e fluxo de trabalho"), "Team 1", b("Confirmed on 2026-10-29 (Cael Tarifa joined; Wirland Filho moved to Team 3).", "Confirmado em 29/10/2026 (Cael Tarifa entrou; Wirland Filho foi para o Time 3).")))
     out.append('<div class="card"><h4>%s</h4><ol class="steps"><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ol></div></div></section>' % (
         b("How we work", "Como trabalhamos"),
         b("Pick an issue, assign yourself, set the due date and move it to In progress on the board.", "Escolha uma issue, atribua a você, defina o prazo e mova para In progress no quadro."),

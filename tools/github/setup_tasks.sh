@@ -33,7 +33,7 @@ issue(){ # id title labels assignee state
 }
 
 issue "T01" "Remove the pre-recorded demo fallback from all material" "area:6,priority:high" "@me" "Done"
-issue "T02" "Confirm the Team 1 roster (Cael Tarifa joins, Wirland Filho moves to Team 3) and update guides and decks" "area:6,priority:high" "@me" "To do"
+issue "T02" "Confirm the Team 1 roster (Cael Tarifa joins, Wirland Filho moves to Team 3) and update guides and decks" "area:6,priority:high" "@me" "Done"
 issue "T03" "Write the Business Value Statement with ROI (volume, cost per contact, 20% deflection, AOV uplift)" "area:5,priority:high" "" "To do"
 issue "T04" "Choose the consumption model (Flex Credits, outcome-based or AELA) with rationale and a per-conversation estimate" "area:5,priority:high" "" "To do"
 issue "T05" "Write the deployment plan: sandbox, UAT, production, catalog API via Named Credential, rollout by brand, change management" "area:5,priority:high" "" "To do"
@@ -54,6 +54,8 @@ issue "T19" "Write and run the 30-question golden set (90% accuracy KPI)" "area:
 issue "T20" "Agree the definitions of common inquiry, deflection and accuracy" "area:1,priority:high" "" "To do"
 issue "T21" "Add the Team 1 collaborators to the GitHub repository" "area:ops,priority:high" "@me" "To do"
 issue "T22" "Clean unused variables from the Script; retest the Portuguese input" "area:2,priority:low" "" "To do"
+issue "T24" "Publish the agent on an Experience Cloud site with Enhanced Chat (activate a version, Omni-Channel queue, Messaging channel with 30+ min timeout, Embedded Service deployment)" "area:2,priority:high" "@me" "To do"
+issue "T25" "Deploy the Home Advisor Lightning app (tabs, list views, App Access permission set) to show the data the agent reads" "area:2,priority:medium" "@me" "Done"
 issue "T23" "After approval: hibernate Data Cloud in the demo org" "area:ops,priority:low" "" "To do"
 
 # GitHub Project board (Projects v2)

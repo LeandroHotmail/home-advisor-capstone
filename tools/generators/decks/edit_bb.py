@@ -5,6 +5,7 @@ from common import diagram, T, F
 
 R = 'bb'
 s = Slide(R, 'slide1.xml')
+s.text(863, ["Leandro de Carvalho · Danusio Guimarães Filho", "Gabriel dos Santos · Cael Tarifa"])
 s.text(865, ["Build Brief V6"])
 s.notes("Build Brief V6. Design updated after the first deploy and tests in the sandbox (2026-10-28). Some values (latency target, deflection and accuracy definitions) are still to be agreed by the team.")
 s.save()

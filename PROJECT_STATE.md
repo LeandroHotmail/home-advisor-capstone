@@ -9,7 +9,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Item | Value |
 |---|---|
 | Program | Salesforce Professional Builder Onboarding, Seattle cohort (Oct 5), Capstone |
-| Team | Team 1: Leandro de Carvalho (owner), Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa (**to confirm**: the latest kickoff deck moved Wirland Filho to Team 3 and added Cael; guides and decks still list Wirland, task T02) |
+| Team | Team 1: Leandro de Carvalho (owner), Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa (confirmed 2026-10-29; Wirland Filho moved to Team 3). Guides, decks and hub updated |
 | Use case | Home Furnishing Retailer: launching an AI-powered Home Advisor (official text in the Participant Guide Use Cases PDF) |
 | Build | Agentforce New Agent Builder with Agent Script, 5 subagents, 4 Apex actions used as tools, 1 prompt template, mock catalog API, fictional data |
 | Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) run on 2026-10-29: responses 6/6 pass; CSVs recalibrated; full 123-case run pending |
@@ -33,6 +33,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Source of truth | Private GitHub repo `LeandroHotmail/home-advisor-capstone`, local clone `~/Dev/home-advisor-capstone` |
 | Reference copy | iCloud `Documents/Dev/Claude/Seattle Capstone` (used by Claude chat to write files; copied into the repo by Claude Code through PRs). If they differ, **the repo wins** |
 | Entry point | `index.html` (Project Hub, PT/EN toggle): status, materials, rules, rubric, 23 tasks, presentation plan, timeline |
+| Use case page | `Home_Advisor_Capstone_Use_Case.html` (PT/EN toggle): the Capstone challenge, rules, official case, 8 illustrated scenes, how we meet the case. For explaining the project to the team without the technical detail |
 | Guides | `Home_Advisor_Capstone_Guide_V6_PT.html`, `_EN.html` (21 sections incl. "Sandbox results") |
 | Decks | `01 Build Brief/... V6.pptx`, `03 Technical Presentation/... V6.pptx` (14 slides incl. "What We Learned in the Sandbox") |
 | SFDX project | `04 SFDX Project/` (metadata, Apex, permission set, prompt template, agent bundle, seed data, DEPLOY_GUIDE.md, CLAUDE.md) |
@@ -77,6 +78,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 12. Testing Center: English only, single-turn; context variables unchecked; scorers used: Response, Subagent, Action assertions + Latency.
 13b. Testing Center reports **action definition names**, not tool names: `search_catalog`, `build_room_bundle`, `check_stock_and_delivery`, `get_order_status`, `search_faq`. The router is `topic_selector`. `@utils.escalate` is **not** reported as an action (use `[]`). An empty list `[]` works. Export columns: Utterance, Expected/Actual Subagent, Expected/Actual Actions, Agent Response, Response/Subagent/Action Evaluation (JSON with score and status), Latency (ms).
 13. Always open the trace before changing the Script.
+14. `CustomApplication` at API 66.0 rejects `isNavAutomaticallyRenamed`; leave it out.
 
 ## 6. Decisions log
 
@@ -89,10 +91,16 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 | 2026-10-28 | V6 = guides and decks with real sandbox results |
 | 2026-10-29 | Testing Center suite of 123 cases replaces the 58 V5 cases; pilot of 6 first to calibrate names |
 | 2026-10-29 | Live demo only (Participant Guide); removed the "recorded fallback" from all material |
+| 2026-10-29 | Separate, non-technical use case page with illustrations for the team; technical guide stays as the reference |
+| 2026-10-29 | Team roster confirmed: Cael Tarifa in, Wirland Filho out (Team 3) |
 | 2026-10-29 | Project Hub `index.html` + GitHub Issues/Project for tasks (owner, due date, status) |
 | 2026-10-29 | Testing Center pilot: responses 6/6, subagent 5/6, actions 1/6, all failures were naming in our CSV; CSVs recalibrated to definition names. Latency 2.1 to 9.1 s (bundle is the slowest) |
 
 ## 7. What is next (detail in the hub and GitHub Issues T01-T23)
+
+**Done (2026-10-29, PR #34):** Home Advisor Lightning app in the App Launcher (T25): app, tabs for Demo_Order__c and Policy_FAQ__c, 4 "Home Advisor:" list views, permission set `Home_Advisor_App_Access`. Files in `force-app/main/default/{applications,tabs,permissionsets,objects/*/listViews}`. Demo use: open the record behind each answer (Products for search_catalog/stock, Demo Orders for get_order_status, Policy FAQs for search_faq, Cases for the 75% deflection baseline).
+
+**Next, together with Leandro:** Experience Cloud site with Enhanced Chat for the live demo (T24, covers T12 session timeout and T13 Omni-Channel). Check licenses in the sandbox first; activate an agent version (leave Draft).
 
 **On hold at Leandro's request (2026-10-29), remind him:** (a) Claude adds about 15 bias and perturbation cases to the Testing Center suite (T10); (b) Leandro then runs the full suite "Home Advisor V6 full" once (about 138 cases) and sends the export (T09).
 

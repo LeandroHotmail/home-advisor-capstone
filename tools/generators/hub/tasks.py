@@ -4,7 +4,7 @@ H, M, L = "High", "Medium", "Low"
 TASKS = [
  ("T01", "6", H, "Leandro", "Done", "Remove the pre-recorded demo fallback from all material", "Tirar a demo gravada de reserva de todo o material",
   "Guides V6 and deck notes say the demo is live, with a recovery plan using the trace.", "Guias V6 e notas do deck dizem que a demo é ao vivo, com plano de recuperação usando o trace."),
- ("T02", "6", H, "Leandro", "To do", "Confirm the Team 1 roster (Cael Tarifa joins, Wirland Filho moves to Team 3) and update guides and decks", "Confirmar o Time 1 (Cael Tarifa entra, Wirland Filho vai para o Time 3) e atualizar guias e decks",
+ ("T02", "6", H, "Leandro", "Done", "Confirm the Team 1 roster (Cael Tarifa joins, Wirland Filho moves to Team 3) and update guides and decks", "Confirmar o Time 1 (Cael Tarifa entra, Wirland Filho vai para o Time 3) e atualizar guias e decks",
   "Roster confirmed on Slack; names updated in the hub, guides, Build Brief and technical deck.", "Time confirmado no Slack; nomes atualizados no hub, guias, Build Brief e deck técnico."),
  ("T03", "5", H, "TBD", "To do", "Write the Business Value Statement with ROI (volume, cost per contact, 20% deflection, AOV uplift)", "Escrever o Business Value Statement com ROI (volume, custo por contato, 20% de deflexão, aumento de AOV)",
   "One-page brief with explicit assumptions and a 3-month and 12-month view.", "Brief de uma página com premissas explícitas e visão de 3 e 12 meses."),
@@ -46,6 +46,10 @@ TASKS = [
   "Invitations accepted; everyone can open PRs.", "Convites aceitos; todos conseguem abrir PRs."),
  ("T22", "2", L, "TBD", "To do", "Clean unused variables from the Script; retest the Portuguese input", "Limpar variáveis sem uso do Script; retestar a mensagem em português",
   "Problems panel has no unused-variable warnings; scenario 18 retested.", "Painel Problems sem avisos de variável sem uso; cenário 18 retestado."),
+ ("T24", "2", H, "Leandro", "To do", "Publish the agent on an Experience Cloud site with Enhanced Chat (activate a version, Omni-Channel queue, Messaging channel with 30+ min timeout, Embedded Service deployment)", "Publicar o agente num site do Experience Cloud com Enhanced Chat (ativar uma versão, fila do Omni-Channel, canal de Messaging com timeout de 30+ min, Embedded Service deployment)",
+  "Shopper chats with the agent on the site; handoff reaches the queue; covers T12 and T13.", "Cliente conversa com o agente no site; handoff chega na fila; cobre T12 e T13."),
+ ("T25", "2", M, "Leandro", "Done", "Deploy the Home Advisor Lightning app (tabs, list views, App Access permission set) to show the data the agent reads", "Implantar o app Lightning Home Advisor (abas, list views, permission set de acesso) para mostrar os dados que o agente lê",
+  "App visible in the App Launcher; list views show catalog, orders, FAQs and the deflection baseline.", "App visível no App Launcher; list views mostram catálogo, pedidos, FAQs e a base da deflexão."),
  ("T23", "ops", L, "TBD", "To do", "After approval: hibernate Data Cloud in the demo org", "Depois da aprovação: hibernar o Data Cloud da demo org",
   "Data Cloud Hibernate QBrix deployed.", "QBrix Data Cloud Hibernate implantado."),
 ]

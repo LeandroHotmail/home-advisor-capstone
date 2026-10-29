@@ -26,3 +26,7 @@ node_modules/
 *.log
 *.pdf
 .~lock.*
+
+# Python caches (generators)
+__pycache__/
+*.pyc
