@@ -304,10 +304,8 @@ subagent escalation:
          handoff_to_human: @utils.escalate
             description: "Transfer the shopper to a human consultant"
 
-# Optional: enable once an Omni-Channel flow and Enhanced Chat deployment exist in the sandbox.
-# Easier path: add the escalation route from the Builder UI instead of editing this block by hand.
-# connection messaging:
-#    escalation_message: "Connecting you with a team member now."
-#    outbound_route_type: "OmniChannelFlow"
-#    outbound_route_name: "<YOUR_OMNI_CHANNEL_FLOW_API_NAME>"
-#    adaptive_response_allowed: True
+connection messaging:
+   escalation_message: "One moment while I connect you to a Home Advisor team member."
+   outbound_route_type: "OmniChannelFlow"
+   outbound_route_name: "flow://Route_to_Home_Advisor_Queue"
+   adaptive_response_allowed: True

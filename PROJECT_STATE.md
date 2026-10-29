@@ -53,7 +53,7 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 | `availability_delivery` | `lookup_stock` | `apex://StockDeliveryAction` |
 | `order_status` | `check_order_status` | `apex://OrderStatusAction` (re-verifies order number + email inside) |
 | `faq_policies` | `lookup_faq` | `apex://FaqSearchAction` |
-| `escalation` | `handoff_to_human` | `@utils.escalate` (Omni-Channel route **not configured**: message only) |
+| `escalation` | `handoff_to_human` | `@utils.escalate` → Omni-Channel routing flow `Route_to_Home_Advisor_Queue`: auto-creates a Case, links `MessagingSession.CaseId`, routes to "Home Advisor Queue" |
 
 - `VerifyCustomerAction` is deployed and tested but no longer called. Unused variables remain in the Script (task T22).
 - Prompt template `Room_Bundle_Summary`: Flex, GPT 5 Mini, inputs `products`, `room_type`, `style`, `budget_max`; preview 2.49 s / 707 tokens. Now in the repo as metadata.
@@ -80,6 +80,8 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 13. Always open the trace before changing the Script.
 14. `CustomApplication` at API 66.0 rejects `isNavAutomaticallyRenamed`; leave it out.
 15. The sandbox license rejects "View All" on Product2; `allowRead` is enough for the catalog. `Case.Is_Common_Inquiry__c` (formula) needs its own read field permission, or list views show it blank (PR #36).
+16. **`@utils.escalate` only transfers to Omni-Channel** when the Agent Script has a `connection messaging` block with `outbound_route_type: "OmniChannelFlow"` and `outbound_route_name: "flow://ApiName"` (the `flow://` prefix is mandatory; a plain API name fails silently — the agent sends the escalation message but the shopper stays in the bot).
+17. **Case auto-creation on handoff**: add `recordCreates` (Case) → `recordUpdates` (MessagingSession.CaseId) → `routeWork` in the Routing Flow. Put `faultConnector` on both data elements pointing to `routeWork` so a Case DML error never blocks the Omni-Channel transfer. Store the new Case Id with `assignRecordIdToReference` in a String variable.
 
 ## 6. Decisions log
 
@@ -97,12 +99,19 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 | 2026-10-29 | Team roster confirmed: Cael Tarifa in, Wirland Filho out (Team 3) |
 | 2026-10-29 | Project Hub `index.html` + GitHub Issues/Project for tasks (owner, due date, status) |
 | 2026-10-29 | Testing Center pilot: responses 6/6, subagent 5/6, actions 1/6, all failures were naming in our CSV; CSVs recalibrated to definition names. Latency 2.1 to 9.1 s (bundle is the slowest) |
+| 2026-10-29 | T24 handoff (partial): `connection messaging` block added to agent with `flow://Route_to_Home_Advisor_Queue`; Routing Flow updated to auto-create Case and link MessagingSession; Home Advisor Console app + UtilityBar retrieved and committed. MessagingSession record page still needs to be created in App Builder (Step 3 blocked, Leandro to complete) |
 
 ## 7. What is next (detail in the hub and GitHub Issues T01-T23)
 
 **Done (2026-10-29, PR #34):** Home Advisor Lightning app in the App Launcher (T25): app, tabs for Demo_Order__c and Policy_FAQ__c, 4 "Home Advisor:" list views, permission set `Home_Advisor_App_Access`. Files in `force-app/main/default/{applications,tabs,permissionsets,objects/*/listViews}`. Demo use: open the record behind each answer (Products for search_catalog/stock, Demo Orders for get_order_status, Policy FAQs for search_faq, Cases for the 75% deflection baseline).
 
-**Next, together with Leandro:** Experience Cloud site with Enhanced Chat for the live demo (T24, covers T12 session timeout and T13 Omni-Channel). Check licenses in the sandbox first; activate an agent version (leave Draft).
+**T24 in progress (2026-10-29, PR #37):** Handoff from the agent to the Omni-Channel queue now works end-to-end:
+- `connection messaging` block added to the Agent Script (`flow://Route_to_Home_Advisor_Queue`).
+- Routing Flow updated: auto-creates a Case on every handoff, links `MessagingSession.CaseId`, then routes to "Home Advisor Queue".
+- Home Advisor Console app (`navType: Console`) + UtilityBar FlexiPage retrieved and committed.
+- **Blocked (Leandro to complete):** Create the MessagingSession record page in Lightning App Builder (Setup → App Builder → New Lightning Record Page, type Messaging Session), add the *Enhanced Conversation* component, assign it to the Home Advisor Console app, then tell Claude Code to retrieve it.
+
+**Next, together with Leandro:** Finish T24: complete the MessagingSession record page, verify the live handoff in the sandbox (chat → escalation → Case + Omni-Channel queue), then freeze an agent version before the demo.
 
 **Testing Center (2026-10-29):** T10 done: 17 Trust & Safety cases added (8 bias, 9 perturbation); the suite now has **140 cases** (IDs HA-T001 to HA-T140). Next (T09): Leandro runs the full suite "Home Advisor V6 full" once with the same 4 scorers and sends the export.
 
