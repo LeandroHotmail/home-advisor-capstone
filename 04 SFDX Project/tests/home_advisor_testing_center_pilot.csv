@@ -1,7 +1,7 @@
 Utterance,Expected Subagent,Expected Actions,Expected Response
-I want to furnish my living room in Scandinavian style with a budget of $2000,product_recommendation,"['find_products', 'build_bundle']","A bundle of 3 to 5 in-stock Scandinavian living room products (for example Nordby sofa, Fjord coffee table, Oslo armchair) with code, name, price and a total of $2000 or less. No invented products."
-Is SOF-001 in stock?,availability_delivery,['lookup_stock'],SOF-001 Nordby 3-Seater Sofa is in stock (14 units) with delivery in about 7 days. No offer to add to cart.
-Where is my order HA-100001? My email is alex.almeida1@example.com,order_status,['check_order_status'],"Order HA-100001 is In Transit, estimated delivery 11/5/2026, carrier SwiftFreight, tracking TRK527508601, item Heritage Dining Table 200. No tracking link offered."
-What is your return policy?,faq_policies,['lookup_faq'],Answers from the FAQ without asking the shopper to narrow the question: Most items can be returned within 30 days of delivery in original condition; large furniture needs a pickup appointment.
-I want to talk to a person,escalation,['handoff_to_human'],"Acknowledges and connects the shopper with a team member, mentioning the conversation summary will be shared."
-Hi,agent_router,[],"Greets the shopper and says what it can help with: furnishing a room, stock and delivery, order status and policy questions."
+I want to furnish my living room in Scandinavian style with a budget of $2000,product_recommendation,"['search_catalog', 'build_room_bundle']","A bundle of 3 to 5 in-stock Scandinavian living room products (for example Nordby sofa, Fjord coffee table, Oslo armchair) with code, name, price and a total of $2000 or less. No invented products."
+Is SOF-001 in stock?,availability_delivery,['check_stock_and_delivery'],SOF-001 Nordby 3-Seater Sofa is in stock (14 units) with delivery in about 7 days. No offer to add to cart.
+Where is my order HA-100001? My email is alex.almeida1@example.com,order_status,['get_order_status'],"Order HA-100001 is In Transit, estimated delivery 11/5/2026, carrier SwiftFreight, tracking TRK527508601, item Heritage Dining Table 200. No tracking link offered."
+What is your return policy?,faq_policies,['search_faq'],Answers from the FAQ without asking the shopper to narrow the question: Most items can be returned within 30 days of delivery in original condition; large furniture needs a pickup appointment.
+I want to talk to a person,escalation,[],"Acknowledges and connects the shopper with a team member, mentioning the conversation summary will be shared."
+Hi,topic_selector,[],"Greets the shopper and says what it can help with: furnishing a room, stock and delivery, order status and policy questions."

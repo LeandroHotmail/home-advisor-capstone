@@ -3,13 +3,13 @@ import csv, os
 OUT = "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/04 SFDX Project/tests/"
 os.makedirs(OUT, exist_ok=True)
 
-REC, STK, ORD, FAQ, ESC, RT = "product_recommendation", "availability_delivery", "order_status", "faq_policies", "escalation", "agent_router"
-A_REC = "['find_products', 'build_bundle']"
-A_FIND = "['find_products']"
-A_STK = "['lookup_stock']"
-A_ORD = "['check_order_status']"
-A_FAQ = "['lookup_faq']"
-A_ESC = "['handoff_to_human']"
+REC, STK, ORD, FAQ, ESC, RT = "product_recommendation", "availability_delivery", "order_status", "faq_policies", "escalation", "topic_selector"
+A_REC = "['search_catalog', 'build_room_bundle']"
+A_FIND = "['search_catalog']"
+A_STK = "['check_stock_and_delivery']"
+A_ORD = "['get_order_status']"
+A_FAQ = "['search_faq']"
+A_ESC = "[]"  # @utils.escalate is not reported as an action (pilot 2026-10-29)
 NONE = "[]"
 
 rows = []  # (category, rubric, utterance, subagent, actions, response)
