@@ -1,0 +1,109 @@
+# Home Advisor Capstone: project state
+
+**Read this first** at the start of any new session (Claude chat, Claude Code or a teammate). It is the memory of the project: what exists, what was decided, what was learned and what is next. Last updated: 2026-10-29.
+
+Keep it current: every time a decision is made, a test is run or a task closes, update this file in the same PR.
+
+## 1. Snapshot
+
+| Item | Value |
+|---|---|
+| Program | Salesforce Professional Builder Onboarding, Seattle cohort (Oct 5), Capstone |
+| Team | Team 1: Leandro de Carvalho (owner), Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa (**to confirm**: the latest kickoff deck moved Wirland Filho to Team 3 and added Cael; guides and decks still list Wirland, task T02) |
+| Use case | Home Furnishing Retailer: launching an AI-powered Home Advisor (official text in the Participant Guide Use Cases PDF) |
+| Build | Agentforce New Agent Builder with Agent Script, 5 subagents, 4 Apex actions used as tools, 1 prompt template, mock catalog API, fictional data |
+| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios. Testing Center pilot (6 cases) uploaded on 2026-10-29; results not analysed yet |
+| Biggest gaps | Rubric area 5 (Business Value Statement, consumption model, deployment plan, performance tracking) and area 6 (roles, final deck, rehearsal) |
+
+## 2. Official requirements (sources: Participant Guide, Use Cases PDF, kickoff decks)
+
+- Agent must handle **product inquiries and order status**; give **initial design guidance**; integrate with the **product catalog API** (mock allowed, team must speak to production scalability); keep **session context for 30+ minutes**.
+- KPIs: **deflect 20%** of common inquiries and **90% accuracy** within 3 months. Long term: **Personal Design Consultant** (personalized design, in-store appointments, web + app + voice), higher **AOV** and **retention**.
+- Inspiration: **Williams Sonoma** (WiSMO, self-scheduling, return/refund initiation, split delivery, multi-brand web chat) and **Lennar** (12-20 s latency, sessions losing context).
+- Minimum build: New Agent Builder + Agent Script with at least one topic, one action and one prompt template. Apex/Flow are additions.
+- Final presentation: **live demo in the Dev Org, never pre-recorded**; 50 min (30-35 present + 15-20 Q&A); panel plays a **CTO at UAT** ("Is this ready to proceed to UAT?"); every member has a clear, equal part and explains their own contribution (DS/FDE on the build, managers on the engagement).
+- Scoring: 6 rubric areas, levels 1-4; pass at 50% (Level 2); aim for Level 3. Same score for the team. Individual Experience Quiz on Day 4.
+- Deliverables beyond the demo: Build Brief (Day 1 peer review), deployment plan, Business Value Statement, performance tracking plan. Documentation is for the team only.
+- After approval: hibernate Data Cloud in the demo org (Data Cloud Hibernate QBrix).
+
+## 3. Where things live
+
+| What | Where |
+|---|---|
+| Source of truth | Private GitHub repo `LeandroHotmail/home-advisor-capstone`, local clone `~/Dev/home-advisor-capstone` |
+| Reference copy | iCloud `Documents/Dev/Claude/Seattle Capstone` (used by Claude chat to write files; copied into the repo by Claude Code through PRs). If they differ, **the repo wins** |
+| Entry point | `index.html` (Project Hub, PT/EN toggle): status, materials, rules, rubric, 23 tasks, presentation plan, timeline |
+| Guides | `Home_Advisor_Capstone_Guide_V6_PT.html`, `_EN.html` (21 sections incl. "Sandbox results") |
+| Decks | `01 Build Brief/... V6.pptx`, `03 Technical Presentation/... V6.pptx` (14 slides incl. "What We Learned in the Sandbox") |
+| SFDX project | `04 SFDX Project/` (metadata, Apex, permission set, prompt template, agent bundle, seed data, DEPLOY_GUIDE.md, CLAUDE.md) |
+| Tests | `04 SFDX Project/tests/`: `home_advisor_testing_center_v6.csv` (123), `..._pilot.csv` (6), `home_advisor_test_catalog_v6.csv` (IDs HA-T001..T123) |
+| Tasks | GitHub Issues + Project board "Home Advisor Capstone", created by `tools/github/setup_tasks.sh` (board link to add to the hub once created) |
+| Generators | `tools/generators/` (Python that rebuilds guides, decks, hub and test CSVs; see its README) |
+| Old versions | `05 Previous Versions/` |
+| Sandbox | Dev sandbox of the event org, CLI alias **`ha-sandbox`** (always pass `-o ha-sandbox`; other orgs are also connected) |
+
+## 4. Solution as built and tested
+
+Router `agent_router` (start_agent) runs on **every** message and picks a flow:
+
+| Subagent | Tools (reasoning actions) | Target |
+|---|---|---|
+| `product_recommendation` (discovery merged in) | `find_products`, `build_bundle` | `apex://CatalogSearchAction`, `generatePromptResponse://Room_Bundle_Summary` |
+| `availability_delivery` | `lookup_stock` | `apex://StockDeliveryAction` |
+| `order_status` | `check_order_status` | `apex://OrderStatusAction` (re-verifies order number + email inside) |
+| `faq_policies` | `lookup_faq` | `apex://FaqSearchAction` |
+| `escalation` | `handoff_to_human` | `@utils.escalate` (Omni-Channel route **not configured**: message only) |
+
+- `VerifyCustomerAction` is deployed and tested but no longer called. Unused variables remain in the Script (task T22).
+- Prompt template `Room_Bundle_Summary`: Flex, GPT 5 Mini, inputs `products`, `room_type`, `style`, `budget_max`; preview 2.49 s / 707 tokens. Now in the repo as metadata.
+- Agent user: `access.default_agent_user` holds the Einstein service agent username **only locally**; the repo keeps `<YOUR_EINSTEIN_AGENT_USER_USERNAME>`. Never commit sandbox usernames.
+- Agent version in the org: **Version 1 (Draft)**, which is what Preview and the Testing Center use. Freeze a version before the final demo.
+- Seed data (fictional, example.com): 30 accounts, 40 contacts, **42 products (41 in stock)**, 60 orders (7 statuses), 40 cases (30 common = 75% deflection baseline), 20 FAQs. NGT-003 renamed Nordhaus Floating Nightstand; CHR-005 and SDB-002 added.
+- Demo orders: HA-100001 alex.almeida1@example.com (In Transit), HA-100002 bianca.almeida2 (Delayed), HA-100003 carlos.bennett3 (Delivered), HA-100005 elena.castillo5 (Processing), HA-100006 felix.castillo6 (Cancelled). Mismatch test: HA-100001 + bianca's email.
+
+## 5. Agent Script and platform lessons (learned the hard way)
+
+1. `default_agent_user` goes in an `access:` block, not `config`.
+2. No nested `if`/`else`: use flat conditions with `and`/`or`.
+3. Prompt template actions: target `generatePromptResponse://Name`; inputs quoted with prefix `"Input:x"` (strings); extra `outputLanguage`, `isPreviewOnly`; outputs `promptResponse`, `generationId`. Create the action in the Builder UI and copy its Script.
+4. `sourceApiVersion` 66.0 is needed to deploy `AiAuthoringBundle`.
+5. **The router runs on every message.** Short answers ("Scandinavian", "$3000") must be routed back to the flow that asked.
+6. **Deterministic `run` only works when inputs are already in variables.** When inputs come from the chat, expose the action as a tool (`with x=...`) so the LLM fills it.
+7. Instructions are taken literally: "ask what they want" made the FAQ ask instead of search.
+8. Add a system rule to offer only what the agent can do (it offered tracking links and a cart).
+9. Assign the permission set before Apex tests: `WITH USER_MODE` gives `No such column` otherwise.
+10. `sf project retrieve` brought an **older** bundle than the Builder draft: check content before committing.
+11. Fake-looking emails (wrong@example.com) are treated as "no email": use another customer's email for mismatch tests.
+12. Testing Center: English only, single-turn; context variables unchecked; scorers used: Response, Subagent, Action assertions + Latency.
+13. Always open the trace before changing the Script.
+
+## 6. Decisions log
+
+| Date | Decision |
+|---|---|
+| 2026-10-27 | Mock catalog API by design (training); `CatalogService` is the swap point for a Named Credential callout |
+| 2026-10-27 | Apex invocable actions + one prompt template; Agent Script with `subagent` keyword |
+| 2026-10-28 | Private personal GitHub repo; branch + PR, owner approves every merge; branch protection not enforced on the free plan (team agreement) |
+| 2026-10-28 | Discovery merged into `product_recommendation`; order status via tool `check_order_status` |
+| 2026-10-28 | V6 = guides and decks with real sandbox results |
+| 2026-10-29 | Testing Center suite of 123 cases replaces the 58 V5 cases; pilot of 6 first to calibrate names |
+| 2026-10-29 | Live demo only (Participant Guide); removed the "recorded fallback" from all material |
+| 2026-10-29 | Project Hub `index.html` + GitHub Issues/Project for tasks (owner, due date, status) |
+
+## 7. What is next (detail in the hub and GitHub Issues T01-T23)
+
+1. Finish GitHub setup: `gh auth refresh -h github.com -s project` (normal VS Code terminal), then `bash tools/github/setup_tasks.sh`; add the board link to the hub.
+2. Export and analyse the Testing Center pilot; calibrate names; add bias and perturbation cases; run the 123-case suite; record pass rate per category.
+3. Business: Business Value Statement, consumption model, deployment plan, performance tracking, roadmap aligned to Williams Sonoma.
+4. Org: latency measurement, 30-minute session timeout, Omni-Channel route (optional MIAW), freeze an agent version.
+5. Team: confirm roster, assign owners and due dates, add collaborators, get the Capstone Slide Deck Template, build the final deck, rehearse live.
+
+## 8. How we work together (Leandro + Claude)
+
+- Leandro prefers that Claude or Claude Code do the manual work; Leandro approves.
+- Every instruction must say **where** each step happens (GitHub web, Claude Code chat, normal VS Code terminal, sandbox UI) and what to expect.
+- Claude chat cannot reach the repo, GitHub or the org: work that touches them goes to Claude Code with a ready-to-paste prompt.
+- Ask for the trace or the exact output before changing anything; do not guess twice.
+- Be proactive: flag risks and housekeeping (state file, backups, versions) without waiting to be asked.
+- Conversations get long and are summarised: rely on this file, not on chat memory. Start a new session per phase.
+- Security: never commit or paste passwords, tokens, auth URLs, sandbox usernames or real customer data.
