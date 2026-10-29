@@ -37,7 +37,7 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Decks | `01 Build Brief/... V6.pptx`, `03 Technical Presentation/... V6.pptx` (14 slides incl. "What We Learned in the Sandbox") |
 | SFDX project | `04 SFDX Project/` (metadata, Apex, permission set, prompt template, agent bundle, seed data, DEPLOY_GUIDE.md, CLAUDE.md) |
 | Tests | `04 SFDX Project/tests/`: `home_advisor_testing_center_v6.csv` (123), `..._pilot.csv` (6), `home_advisor_test_catalog_v6.csv` (IDs HA-T001..T123) |
-| Tasks | GitHub Issues + Project board "Home Advisor Capstone", created by `tools/github/setup_tasks.sh` (board link to add to the hub once created) |
+| Tasks | GitHub Issues #10-#32 (T01-T23) + Project board https://github.com/users/LeandroHotmail/projects/1 (fields: Status, Due date, Priority), created by `tools/github/setup_tasks.sh` on 2026-10-29 |
 | Generators | `tools/generators/` (Python that rebuilds guides, decks, hub and test CSVs; see its README) |
 | Old versions | `05 Previous Versions/` |
 | Sandbox | Dev sandbox of the event org, CLI alias **`ha-sandbox`** (always pass `-o ha-sandbox`; other orgs are also connected) |
@@ -94,7 +94,10 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 
 ## 7. What is next (detail in the hub and GitHub Issues T01-T23)
 
-1. Finish GitHub setup: `gh auth refresh -h github.com -s project` (normal VS Code terminal), then `bash tools/github/setup_tasks.sh`; add the board link to the hub.
+**On hold at Leandro's request (2026-10-29), remind him:** (a) Claude adds about 15 bias and perturbation cases to the Testing Center suite (T10); (b) Leandro then runs the full suite "Home Advisor V6 full" once (about 138 cases) and sends the export (T09).
+
+
+1. GitHub setup done on 2026-10-29 (issues #10-#32, board projects/1). Next: assign owners and due dates on the board once collaborators join.
 2. Pilot done and names calibrated. Next: add bias and perturbation cases; run the 123-case suite (new suite "Home Advisor V6 full", same 4 scorers); record pass rate per category. Look at bundle latency (9.1 s).
 3. Business: Business Value Statement, consumption model, deployment plan, performance tracking, roadmap aligned to Williams Sonoma.
 4. Org: latency measurement, 30-minute session timeout, Omni-Channel route (optional MIAW), freeze an agent version.

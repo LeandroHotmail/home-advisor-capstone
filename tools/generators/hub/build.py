@@ -12,6 +12,25 @@ def b(en, pt):  # bilingual inline
 def href(p):
     return p.replace(" ", "%20")
 
+# Google Drive links for the decks: paste the "Copy link" URL of each file here, then rebuild.
+DRIVE = {
+    "01 Build Brief/Build Brief - Team 1 Home Advisor V6.pptx": "",
+    "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V6.pptx": "",
+}
+
+def link(p):
+    """Where each material opens (always in a new tab).
+    HTML guides: local file (GitHub does not render HTML). Decks: Google Drive.
+    Markdown, CSV, Script and folders: GitHub, which renders them."""
+    if p.endswith(".html"):
+        return href(p), ""
+    if p in DRIVE:
+        if DRIVE[p]:
+            return DRIVE[p], "Google Drive"
+        return REPO + "/blob/main/" + href(p), "pending"
+    kind = "tree" if p.endswith("/") else "blob"
+    return REPO + "/%s/main/" % kind + href(p.rstrip("/")), "GitHub"
+
 def table(head, rows, cls=""):
     th = "".join("<th>%s</th>" % h for h in head)
     tr = "".join("<tr>" + "".join("<td>%s</td>" % c for c in r) + "</tr>" for r in rows)
@@ -104,14 +123,17 @@ def page():
      ("Repo", "Repo", "05 Previous Versions/", "Previous versions", "Versões anteriores", "Guides and decks V1 to V5", "Guias e decks V1 a V5"),
     ]
     out.append('<section id="materials"><h2>%s</h2><p class="mut">%s</p><div class="grid g3">' % (b("Project materials", "Materiais do projeto"), b(
-        "Links are relative: open this page from your local clone of the repository (or the iCloud copy). PowerPoint files download or open in PowerPoint.",
-        "Os links são relativos: abra esta página pelo seu clone local do repositório (ou pela cópia no iCloud). Os PowerPoint baixam ou abrem no PowerPoint.")))
+        "Every link opens in a new tab. Guides open from your local copy (open this page from the repository folder); decks open in Google Drive; documents, tests and code open on GitHub (sign in with an account that has access).",
+        "Todo link abre numa nova aba. Os guias abrem da sua cópia local (abra esta página pela pasta do repositório); os decks abrem no Google Drive; documentos, testes e código abrem no GitHub (entre com uma conta que tenha acesso).")))
     for ke, kp, p, te, tp, de, dp in mats:
-        out.append('<a class="card" href="%s"><div class="kind">%s</div><h4>%s</h4><p>%s</p><p class="mut"><code>%s</code></p></a>' % (href(p), b(ke, kp), b(te, tp), b(de, dp), H.escape(p)))
-    out.append('</div><h3>GitHub</h3><div class="grid g3">')
-    for u, te, tp in [(REPO, "Repository", "Repositório"), (REPO + "/issues", "Issues (tasks)", "Issues (tarefas)"), (REPO + "/pulls", "Pull requests", "Pull requests")]:
+        u, where = link(p)
+        tag = {"": b("local file", "arquivo local"), "GitHub": "GitHub", "Google Drive": "Google Drive",
+               "pending": b("GitHub download · Drive link pending", "download no GitHub · link do Drive pendente")}[where]
+        out.append('<a class="card" href="%s" target="_blank" rel="noopener"><div class="kind">%s · %s</div><h4>%s</h4><p>%s</p><p class="mut"><code>%s</code></p></a>' % (u, b(ke, kp), tag, b(te, tp), b(de, dp), H.escape(p)))
+    out.append('</div><h3>GitHub</h3><div class="grid g4">')
+    for u, te, tp in [(REPO, "Repository", "Repositório"), (REPO + "/issues", "Issues (tasks)", "Issues (tarefas)"), (REPO + "/pulls", "Pull requests", "Pull requests"), ("https://github.com/users/LeandroHotmail/projects/1", "Project board (tasks, owners, due dates)", "Quadro do Project (tarefas, responsáveis, prazos)")]:
         out.append('<a class="card" href="%s" target="_blank" rel="noopener"><div class="kind">GitHub</div><h4>%s</h4><p class="mut">%s</p></a>' % (u, b(te, tp), u))
-    out.append('</div><p class="mut">%s</p></section>' % b("The GitHub Project board link is added here after it is created (task T21 and the setup script).", "O link do quadro do GitHub Project entra aqui depois de criado (tarefa T21 e o script de configuração)."))
+    out.append('</div></section>')
 
     # Rules
     rules = [
