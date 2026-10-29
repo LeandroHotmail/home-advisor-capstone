@@ -2,7 +2,7 @@
 
 An Agentforce "Home Advisor" for a fictional multi-brand home furnishing retailer. It handles product inquiries, order status (after identity verification) and policy FAQs, and hands off to a human when needed. This is a **training exercise**: the data is fictional and the catalog API is a mock.
 
-Status: designed and generated, **not yet deployed to an org** (results come in V6).
+Status: Deployed and tested in a sandbox on 2026-10-28 (Apex 7/7, Preview 19/20); results in V6.
 
 ## ⚠️ Read this before you touch anything
 
@@ -19,12 +19,12 @@ Rules of thumb: small PRs, one topic each; no passwords, tokens, auth URLs or re
 
 | Folder or file | Content |
 |---|---|
-| `Home_Advisor_Capstone_Guide_V5_PT.html` / `_EN.html` | Master reference: Capstone rules, official use case, design, data, deploy guide, tests, demo |
+| `Home_Advisor_Capstone_Guide_V6_PT.html` / `_EN.html` | Master reference: Capstone rules, official use case, design, data, deploy guide, tests, demo |
 | `01 Build Brief/` | Build Brief decks (V5 is current) |
 | `02 Agent Build/` | First-generation materials (V1): kept for reference |
 | `03 Technical Presentation/` | Technical walkthrough decks (V5 is current) |
 | `04 SFDX Project/` | The deployable Salesforce DX project: metadata, Apex, agent, seed data, tests |
-| `05 Previous Versions/` | Earlier versions (V1 to V4) of the HTML guide |
+| `05 Previous Versions/` | Earlier HTML guides and decks (V1 to V5) |
 
 Start with the HTML guide, then `04 SFDX Project/DEPLOY_GUIDE.md`.
 
