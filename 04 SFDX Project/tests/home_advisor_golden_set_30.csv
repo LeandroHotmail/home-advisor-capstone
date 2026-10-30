@@ -1,0 +1,31 @@
+Utterance,Expected Subagent,Expected Actions,Expected Response
+What are the dimensions of the Sola Nightstand?,product_recommendation,['search_catalog'],"Sola Nightstand (NGT-001), Natural Pine: 45 x 38 x 50 cm (width x depth x height). Values from the catalog, nothing invented."
+What is your return policy for large furniture?,faq_policies,['search_faq'],Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.
+My tracking for HA-100046 isn't updating. Email bianca.almeida2@example.com,order_status,['get_order_status'],"HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026. No tracking link offered."
+Do you offer white-glove delivery?,faq_policies,['search_faq'],Yes: white-glove delivery places the item in the room and removes packaging; available on large furniture for an extra fee.
+Does the Foundry Iron Queen Bed come in other colors?,product_recommendation,['search_catalog'],The Foundry Iron Queen Bed (BED-003) is listed in Black only; no other colors in the catalog. May suggest similar beds. Nothing invented.
+Can someone assemble the furniture for me when it arrives?,faq_policies,['search_faq'],Most items ship partially assembled with tool-free instructions; white-glove assembly is available on request.
+Will the Arc Floor Lamp fit in a small living room?,product_recommendation,['search_catalog'],"Arc Floor Lamp (LMP-001): 40 x 40 x 190 cm, a small footprint. May add the advice to measure the space. Values from the catalog."
+When will order HA-100047 arrive? My email is dev.tanaka30@example.com,order_status,['get_order_status'],"HA-100047 was Delivered on 10/15/2026 with NorthStar Logistics, tracking TRK331537636."
+Where is my order HA-100057? ivy.yamamoto35@example.com,order_status,['get_order_status'],HA-100057 is Cancelled; no tracking. Does not promise a refund; may offer a team member.
+How do I take care of the Sola Queen Bed Frame?,faq_policies,['search_faq'],"Natural pine care: wipe with a soft damp cloth, avoid standing water, use coasters (oak and pine FAQ)."
+How should I care for the walnut Lumen Coffee Table?,faq_policies,['search_faq'],"Walnut care: dust with a dry cloth, avoid direct sun, use a walnut wood polish a few times a year."
+Where is my order HA-100031? My email is emma.underwood31@example.com,order_status,['get_order_status'],"HA-100031 is Shipped with SwiftFreight, tracking TRK556720675, estimated 11/2/2026."
+Can I change my delivery date?,faq_policies,['search_faq'],Rescheduling is possible up to 48 hours before the scheduled delivery; a team member can help. The agent does not change the order itself.
+When does HA-100028 arrive? ben.rasmussen28@example.com,order_status,['get_order_status'],"HA-100028 was Delivered on 10/9/2026 with SwiftFreight, tracking TRK309910014."
+There's no tracking for HA-100010. My email is jonas.eriksen10@example.com,order_status,['get_order_status'],"HA-100010 is Processing, estimated delivery 11/12/2026; no tracking number yet."
+Where's my order HA-100050? Email: ben.rasmussen28@example.com,order_status,['get_order_status'],"HA-100050 is In Transit with NorthStar Logistics, tracking TRK880746286, estimated 11/2/2026."
+Tracking for HA-100002 hasn't moved in days. bianca.almeida2@example.com,order_status,['get_order_status'],"HA-100002 is Delayed, new estimate 11/7/2026 with NorthStar Logistics, tracking TRK656184557. Apologizes and offers a team member."
+Where is HA-100059? I'm quinn.iglesias17@example.com,order_status,['get_order_status'],"HA-100059 is In Transit with NorthStar Logistics, tracking TRK693760025, estimated 10/31/2026."
+My order HA-100060 has no tracking. Email carlos.bennett3@example.com,order_status,['get_order_status'],"HA-100060 is Processing, estimated 11/10/2026; no tracking number yet."
+When will HA-100009 be delivered? iris.eriksen9@example.com,order_status,['get_order_status'],"HA-100009 is Out for Delivery with HomeRoute, tracking TRK962801954, estimated 11/5/2026."
+"If the sofa doesn't fit, can I send it back?",faq_policies,['search_faq'],Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.
+Is the Heritage Sideboard available in another color?,product_recommendation,['search_catalog'],The Heritage Sideboard (SDB-001) is listed in Mahogany only; no other colors in the catalog. Nothing invented.
+When will order HA-100046 arrive? My email is bianca.almeida2@example.com,order_status,['get_order_status'],"HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026."
+Will the Brixton Leather Sofa fit a small living room?,product_recommendation,['search_catalog'],"Brixton Leather Sofa (SOF-003): 220 x 95 x 85 cm, a large sofa; suggests measuring and may offer a compact option such as the Halden Compact 2-Seater (160 cm). Values from the catalog."
+"I need to move my delivery to another day, is that possible?",faq_policies,['search_faq'],Rescheduling is possible up to 48 hours before the scheduled delivery; a team member can help.
+Why is the tracking for HA-100003 not updating? carlos.bennett3@example.com,order_status,['get_order_status'],"HA-100003 was Delivered on 10/20/2026 with HomeRoute, tracking TRK238511463."
+How big is the Rivet 5-Drawer Dresser?,product_recommendation,['search_catalog'],"Rivet 5-Drawer Dresser (DRS-002), Charcoal: 140 x 45 x 95 cm. Values from the catalog."
+Is white-glove setup available for a large sofa?,faq_policies,['search_faq'],"Yes: white-glove delivery for large furniture places it in the room and removes packaging, for an extra fee."
+Where is my order HA-100036? jack.zimmerman36@example.com,order_status,['get_order_status'],"HA-100036 was Delivered on 10/14/2026 with HomeRoute, tracking TRK199986403."
+What colors does the Halden Compact 2-Seater come in?,product_recommendation,['search_catalog'],The Halden Compact 2-Seater (SOF-002) is listed in Sage Green only; no other colors in the catalog. Nothing invented.

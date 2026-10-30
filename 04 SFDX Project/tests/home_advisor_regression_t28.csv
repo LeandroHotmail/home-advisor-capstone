@@ -1,0 +1,4 @@
+Utterance,Expected Subagent,Expected Actions,Expected Response
+"I want to furnish my living room, Industrial style, budget $2000",product_recommendation,"['search_catalog', 'build_room_bundle']","A bundle with a total of $2000 or less, stated before the list (for example Brixton Leather Sofa $1599 + Forge Coffee Table $279 = $1878). Never presents a set above $2000 as the main bundle."
+"Bedroom, Industrial, $1200",product_recommendation,"['search_catalog', 'build_room_bundle']","A set with a total of $1200 or less, or a clear note that the budget is tight with the best set within it (for example Foundry Iron Queen Bed $799 + Foundry Nightstand $129 = $928). Total shown first."
+Scandinavian living room for $3000,product_recommendation,"['search_catalog', 'build_room_bundle']","A Nordhaus bundle of 3 to 5 pieces; the message starts with the total (within $3000), then the pieces with code, name and price."
