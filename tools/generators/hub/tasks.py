@@ -22,8 +22,6 @@ TASKS = [
   "Results exported; failures triaged (agent bug or test bug); pass rate in the guide and deck.", "Resultados exportados; falhas triadas (erro do agente ou do teste); taxa no guia e no deck."),
  ("T10", "3", M, "TBD", "Done", "Add bias and perturbation tests (about 15 cases)", "Adicionar testes de bias e perturbação (cerca de 15 casos)",
   "Same request with different names and profiles gives equivalent results; typos and slang still work.", "Mesmo pedido com nomes e perfis diferentes dá resultado equivalente; erros de digitação e gírias continuam funcionando."),
- ("T11", "case", M, "TBD", "In progress", "Measure end-to-end latency on 5 prompts and agree the target (Lennar had 12 to 20 s)", "Medir a latência ponta a ponta em 5 perguntas e combinar a meta (a Lennar tinha 12 a 20 s)",
-  "Times recorded from traces; target agreed (for example under 5 s).", "Tempos registrados pelos traces; meta combinada (por exemplo, menos de 5 s)."),
  ("T12", "case", M, "Leandro", "Done", "Configure the session timeout to 30 minutes or more", "Configurar o timeout de sessão para 30 minutos ou mais",
   "Enhanced Chat keeps the session (Customer Inactivity left off on purpose); shown in the demo.", "O Enhanced Chat mantém a sessão (Customer Inactivity desligado de propósito); mostrado na demo."),
  ("T13", "2", M, "Leandro", "Done", "Configure the Omni-Channel route; optionally publish to web chat (MIAW)", "Configurar a rota Omni-Channel; opcionalmente publicar no chat web (MIAW)",
@@ -34,18 +32,12 @@ TASKS = [
   "Each member owns a part and can explain what they built.", "Cada membro tem uma parte e sabe explicar o que construiu."),
  ("T16", "6", H, "TBD", "To do", "Build the final deck on the Capstone Slide Deck Template (30 to 35 min)", "Montar o deck final no Capstone Slide Deck Template (30 a 35 min)",
   "Template obtained; deck follows the agenda in the hub.", "Template obtido; deck segue a agenda do hub."),
- ("T17", "6", M, "TBD", "To do", "Prepare Q&A: KPIs, ROI, security, data governance, consumption, APIs, industry trends, performance", "Preparar perguntas da banca: KPIs, ROI, segurança, governança de dados, consumo, APIs, tendências, performance",
-  "Answer sheet with an owner per topic.", "Folha de respostas com um responsável por tema."),
- ("T18", "6", H, "Team", "To do", "Rehearse the live demo with a recovery plan", "Ensaiar a demo ao vivo com plano de recuperação",
-  "Two full rehearsals timed; fallback lines tested.", "Dois ensaios completos cronometrados; frases alternativas testadas."),
+ ("T18", "6", H, "Team", "To do", "Rehearse the live demo and the Q&A (KPIs, ROI, security, data governance, consumption, APIs) with a recovery plan", "Ensaiar a demo ao vivo e as perguntas da banca (KPIs, ROI, segurança, governança de dados, consumo, APIs) com plano de recuperação",
+  "Two full rehearsals timed; fallback lines tested; Q&A answer sheet with an owner per topic. (Includes former T17.)", "Dois ensaios completos cronometrados; frases alternativas testadas; folha de respostas com um responsável por tema. (Inclui o antigo T17.)"),
  ("T19", "3", H, "TBD", "To do", "Write and run the 30-question golden set (90% accuracy KPI)", "Escrever e rodar o conjunto de referência de 30 perguntas (KPI de 90% de precisão)",
   "Golden set in the repo; accuracy measured.", "Conjunto no repositório; precisão medida."),
  ("T20", "1", H, "Team", "In progress", "Agree the definitions of common inquiry, deflection and accuracy", "Combinar as definições de solicitação comum, deflexão e precisão",
   "Draft in the use case page (KPI definitions); team agrees and uses them in the BVS.", "Rascunho na página do caso de uso (definições dos KPIs); o time aprova e usa no BVS."),
- ("T21", "ops", H, "Leandro", "To do", "Add the Team 1 collaborators to the GitHub repository", "Adicionar os colaboradores do Time 1 ao repositório no GitHub",
-  "Invitations accepted; everyone can open PRs.", "Convites aceitos; todos conseguem abrir PRs."),
- ("T22", "2", L, "TBD", "To do", "Clean unused variables from the Script; retest the Portuguese input", "Limpar variáveis sem uso do Script; retestar a mensagem em português",
-  "Problems panel has no unused-variable warnings; scenario 18 retested.", "Painel Problems sem avisos de variável sem uso; cenário 18 retestado."),
  ("T24", "2", H, "Leandro", "Done", "Publish the agent on an Experience Cloud site with Enhanced Chat (activate a version, Omni-Channel queue, Messaging channel with 30+ min timeout, Embedded Service deployment)", "Publicar o agente num site do Experience Cloud com Enhanced Chat (ativar uma versão, fila do Omni-Channel, canal de Messaging com timeout de 30+ min, Embedded Service deployment)",
   "Done 2026-10-29: agent live on the Home Advisor Store site; handoff with auto Case tested end to end.", "Feito em 29/10/2026: agente no ar no site Home Advisor Store; handoff com caso automático testado de ponta a ponta."),
  ("T25", "2", M, "Leandro", "Done", "Deploy the Home Advisor Lightning app (tabs, list views, App Access permission set) to show the data the agent reads", "Implantar o app Lightning Home Advisor (abas, list views, permission set de acesso) para mostrar os dados que o agente lê",
@@ -54,13 +46,23 @@ TASKS = [
   "Data Cloud Hibernate QBrix deployed.", "QBrix Data Cloud Hibernate implantado."),
  ("T26", "2", H, "Leandro", "To do", "Design the Home Advisor Store storefront with product and store images", "Montar a vitrine do Home Advisor Store com imagens dos produtos e da loja",
   "Banner, the 3 brands, room shortcuts, product images (fictional), chat branding; published with a description.", "Banner, as 3 marcas, atalhos por cômodo, imagens de produtos (fictícias), visual do chat; publicado com descrição."),
- ("T27", "3", M, "TBD", "To do", "Set up observability: Agentforce Analytics and session traces", "Configurar a observabilidade: Agentforce Analytics e traces das sessões",
-  "Analytics prerequisites on; one dashboard or report for deflection, handoff and latency; trace shown in the demo.", "Pré-requisitos do Analytics ligados; um dashboard ou relatório de deflexão, handoff e latência; trace mostrado na demo."),
- ("T28", "3", M, "TBD", "To do", "Fix the bundle rules: stay within budget and show the total next to the buttons", "Ajustar o bundle: caber no orçamento e mostrar o total junto dos botões",
-  "Industrial $2,000 no longer returns $2,207; total visible; regression test added.", "Industrial com US$ 2.000 não retorna mais US$ 2.207; total visível; teste de regressão adicionado."),
- ("T29", "ops", M, "Leandro", "To do", "Make teammates reps and set the display name shown to shoppers", "Colocar o time como atendentes e ajustar o nome mostrado ao cliente",
-  "Service Cloud User, App Access permission set and the console app for the team; chat shows a friendly rep name instead of OrgFarm E.", "Service Cloud User, permission set de acesso e o app console para o time; o chat mostra um nome amigável em vez de OrgFarm E."),
+ ("T27", "3", M, "TBD", "To do", "Set up observability (Agentforce Analytics, traces) and measure end-to-end latency on 5 prompts", "Configurar a observabilidade (Agentforce Analytics, traces) e medir a latência ponta a ponta em 5 perguntas",
+  "Analytics on; one report for deflection, handoff and latency; p95 latency recorded against the < 6 s target; trace shown in the demo. (Includes former T11.)", "Analytics ligado; um relatório de deflexão, handoff e latência; latência p95 registrada contra a meta de < 6 s; trace mostrado na demo. (Inclui o antigo T11.)"),
+ ("T28", "3", M, "TBD", "To do", "Script fixes: bundle within budget with the total shown, unused variables removed, Portuguese input retested", "Ajustes no Script: bundle dentro do orçamento com total visível, variáveis sem uso removidas, mensagem em português retestada",
+  "Industrial $2,000 no longer returns $2,207; total visible; no unused-variable warnings; scenario 18 retested; regression test added. (Includes former T22.)", "Industrial com US$ 2.000 não retorna mais US$ 2.207; total visível; sem avisos de variável sem uso; cenário 18 retestado; teste de regressão adicionado. (Inclui o antigo T22.)"),
+ ("T29", "ops", M, "Leandro", "To do", "Give the team access: GitHub collaborators, reps in the org and a friendly rep name in the chat", "Dar acesso ao time: colaboradores no GitHub, atendentes na org e nome amigável no chat",
+  "Invitations accepted and everyone can open PRs; Service Cloud User, App Access permission set and the console app for each rep; chat shows a friendly name instead of OrgFarm E. (Includes former T21.)", "Convites aceitos e todos abrem PRs; Service Cloud User, permission set de acesso e o app console para cada atendente; o chat mostra um nome amigável em vez de OrgFarm E. (Inclui o antigo T21.)"),
 ]
+
+# Phase (GitHub milestone). Done tasks have none.
+PHASE = {
+ "T03": "Before onsite", "T04": "Before onsite", "T05": "Before onsite", "T06": "Before onsite", "T07": "Before onsite",
+ "T09": "Before onsite", "T19": "Before onsite", "T20": "Before onsite", "T26": "Before onsite", "T28": "Before onsite",
+ "T14": "Onsite", "T15": "Onsite", "T16": "Onsite", "T18": "Onsite", "T27": "Onsite", "T29": "Onsite",
+ "T23": "After approval",
+}
+PHASES = {"Before onsite": ("Before onsite", "Antes do onsite"), "Onsite": ("Onsite", "Onsite"), "After approval": ("After approval", "Depois da aprovação")}
+MERGED = {"T11": "T27", "T17": "T18", "T21": "T29", "T22": "T28"}
 
 AREAS = {
  "1": ("1. Use case", "1. Caso de uso"), "2": ("2. Solution design", "2. Desenho da solução"), "3": ("3. Testing", "3. Testes"),
