@@ -110,4 +110,22 @@ private class HomeAdvisorTests {
         r.question = 'How can I pay?';
         System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('secure checkout'));
     }
+
+    @IsTest
+    static void stockMessageIncludesProductDetails() {
+        String m = CatalogService.stockMessage('Test Sofa');
+        System.assert(m.contains('200 x 90 x 80 cm'), m);
+        System.assert(m.contains('$800'), m);
+        System.assert(m.contains('in stock'), m);
+    }
+
+    @IsTest
+    static void deliveredOrderShowsDateAndTracking() {
+        Demo_Order__c o = [SELECT Order_Number__c, Status__c, Carrier__c, Tracking_Number__c, Estimated_Delivery__c, Items_Summary__c
+                           FROM Demo_Order__c WHERE Order_Number__c = 'HA-900001' LIMIT 1];
+        o.Status__c = 'Delivered';
+        String m = OrderStatusAction.describe(o);
+        System.assert(m.contains('Delivered on'), m);
+        System.assert(m.contains('TRK1'), m);
+    }
 }

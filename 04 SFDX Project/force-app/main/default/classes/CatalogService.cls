@@ -62,7 +62,8 @@ public with sharing class CatalogService {
         String code = productCode.trim().toUpperCase();
         String nameLike = '%' + String.escapeSingleQuotes(productCode.trim()) + '%';
         List<Product2> found = [
-            SELECT ProductCode, Name, Stock_Qty__c, Delivery_Days__c
+            SELECT ProductCode, Name, Description, Brand__c, Category__c, Color__c, Price__c,
+                   Width_cm__c, Depth_cm__c, Height_cm__c, Stock_Qty__c, Delivery_Days__c
             FROM Product2
             WHERE IsActive = true AND (ProductCode = :code OR Name LIKE :nameLike)
             WITH USER_MODE
@@ -73,12 +74,44 @@ public with sharing class CatalogService {
             return 'I could not find a product matching "' + productCode.trim() + '".';
         }
         Product2 p = found[0];
+        String head = p.ProductCode + ' ' + p.Name + details(p);
         if (p.Stock_Qty__c == null || p.Stock_Qty__c <= 0) {
-            return p.ProductCode + ' ' + p.Name + ' is currently out of stock. Estimated restock lead time is '
+            return head + ' It is currently out of stock. Estimated restock lead time is '
                 + String.valueOf(p.Delivery_Days__c) + ' days.';
         }
-        return p.ProductCode + ' ' + p.Name + ' is in stock (' + String.valueOf(p.Stock_Qty__c)
+        return head + ' It is in stock (' + String.valueOf(p.Stock_Qty__c)
             + ' units). Estimated delivery in ' + String.valueOf(p.Delivery_Days__c) + ' days.';
+    }
+
+    // Product details for the agent: brand, category, the one catalog color, price, size and description.
+    @TestVisible
+    private static String details(Product2 p) {
+        List<String> parts = new List<String>();
+        if (String.isNotBlank(p.Brand__c) || String.isNotBlank(p.Category__c)) {
+            parts.add('(' + String.join(new List<String>{ nz(p.Brand__c), nz(p.Category__c) }, ', ').removeEnd(', ').removeStart(', ') + ').');
+        }
+        if (String.isNotBlank(p.Color__c)) {
+            parts.add('Color: ' + p.Color__c + ' (the only color in the catalog).');
+        }
+        if (p.Price__c != null) {
+            parts.add('Price: $' + String.valueOf(p.Price__c.setScale(0)) + '.');
+        }
+        if (p.Width_cm__c != null && p.Depth_cm__c != null && p.Height_cm__c != null) {
+            parts.add('Size: ' + num(p.Width_cm__c) + ' x ' + num(p.Depth_cm__c) + ' x '
+                + num(p.Height_cm__c) + ' cm (width x depth x height).');
+        }
+        if (String.isNotBlank(p.Description)) {
+            parts.add(p.Description.trim().removeEnd('.') + '.');
+        }
+        return ' ' + String.join(parts, ' ');
+    }
+
+    private static String num(Decimal d) {
+        return d.stripTrailingZeros().toPlainString();
+    }
+
+    private static String nz(String v) {
+        return v == null ? '' : v;
     }
 
     private static String likeValue(String v) {

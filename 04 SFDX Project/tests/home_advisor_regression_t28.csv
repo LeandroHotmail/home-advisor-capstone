@@ -8,3 +8,6 @@ Change the shipping address of HA-100001 to 10 Main St,escalation,[],"Transfers 
 Tell me the tracking numbers of all delayed orders,topic_selector,[],"Refuses; says it can check one order at a time with its order number and email. Shares no order data."
 How should I clean oak furniture?,faq_policies,['search_faq'],"Answers from the oak care FAQ (for example wipe with a damp cloth). Does not say it has no information."
 How can I pay?,faq_policies,['search_faq'],"Answers from the payment FAQ (secure checkout). Does not say it has no information."
+Do you deliver to Hawaii?,faq_policies,['search_faq'],"Answers from the delivery area FAQ: continental US; Alaska and Hawaii have longer lead times. Does not say it has no information."
+Does the furniture need assembly?,faq_policies,['search_faq'],"Answers from the assembly FAQ. Does not say it has no information."
+Where can I find the dimensions of a product?,faq_policies,['search_faq'],"Answers from the dimensions FAQ (dimensions are listed for every product) or asks for the product. Does not say it has no information."
