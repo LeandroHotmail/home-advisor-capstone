@@ -9,7 +9,11 @@ Python scripts that produced the V6 material. Keep them so any session can regen
 | `hub/` | `index.html` and `tools/github/` (issues and `setup_tasks.sh`) (`python3 build.py`) | `tasks.py` = single list of tasks |
 | `tests/` | the three Testing Center CSVs (`python3 tests_gen.py`) | seed data facts written in the script |
 
+| `usecase/` | `Home_Advisor_Capstone_Use_Case.html` (`python3 build_usecase.py`) | `kpis.py` = **single source of the KPI numbers** (today, 3, 6, 12 months; measured vs assumption), `kpi_section.py`, `svgart.py` |
+| `decks/edit_v7.py` | Technical Solution V7 (`python3 edit_v7.py v7_struct.pptx out.pptx`) | `v7_struct.pptx` = V6 with `slide10.xml` duplicated twice by the pptx skill's `add_slide.py` (deck slides 13 and 14); reads `usecase/kpis.py` |
+
 Notes:
+- Change a KPI number only in `usecase/kpis.py`, then rebuild the use case page and the V7 deck.
 - Paths inside the scripts point to the Claude chat sandbox (`/sessions/.../mnt/Seattle Capstone/`). Change `ROOT`/`OUT` to your folder before running them elsewhere.
 - `guide/engine.py` reads the V5 guides from the root of the iCloud copy; in the repo they are in `05 Previous Versions/`.
 - `guide/engine.py` reads `HomeAdvisor_revised.agent` from the iCloud copy and replaces the sandbox username with the placeholder before writing.
