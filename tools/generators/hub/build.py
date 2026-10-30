@@ -22,6 +22,7 @@ def href(p):
 DRIVE = {
     "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx": "",
     "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx": "",
+    "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.pptx": "",
 }
 
 def link(p):
@@ -133,6 +134,7 @@ def page():
      ("Start", "Comece", "Home_Advisor_Capstone_Use_Case.html", "Use case, rules and KPIs", "Caso de uso, regras e KPIs", "The challenge, the official case, the scenes and the 3, 6, 12-month KPIs", "O desafio, o caso oficial, as cenas e os KPIs de 3, 6 e 12 meses"),
      ("State", "Estado", "PROJECT_STATE.md", "Project state (read first)", "Estado do projeto (leia primeiro)", "Decisions, lessons, where things live, next steps", "Decisões, lições, onde fica cada coisa, próximos passos"),
      ("Demo", "Demo", "Home_Advisor_Demo_Runbook.html", "Live demo runbook", "Roteiro da demo ao vivo", "Roles, checklist, 9 steps with phrases, recovery plan, demo data", "Papéis, checklist, 9 passos com frases, plano de recuperação, dados da demo"),
+     ("Deck", "Deck", "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.pptx", "Final Capstone deck V7", "Deck final do Capstone V7", "Official template, 19 slides, for the panel on Day 5", "Template oficial, 19 slides, para a banca no Day 5"),
      ("Deck", "Deck", "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx", "Technical Solution V7", "Solução Técnica V7", "Architecture, tests, KPI journey, demo flow", "Arquitetura, testes, jornada de KPIs, roteiro da demo"),
      ("Deck", "Deck", "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx", "Build Brief V7", "Build Brief V7", "Day 1 peer review (official template)", "Revisão com pares no Day 1 (template oficial)"),
      ("Tests", "Testes", "04 SFDX Project/tests/home_advisor_testing_center_v6.csv", "Testing Center suite", "Suíte do Testing Center", "140 cases to run (T09)", "140 casos para rodar (T09)"),
@@ -161,7 +163,7 @@ def page():
      ("3", b("Testing", "Testes"), '<span class="bd part">2-3</span>', b("Apex 7/7; 20 multi-turn Preview scenarios; 140-case suite covering functional, edge, guardrail, adversarial, regression, bias and perturbation.", "Apex 7/7; 20 cenários multi-turno no Preview; suíte de 140 casos com funcional, borda, guardrail, adversarial, regressão, bias e perturbação."), b("Run the suite; golden set.", "Rodar a suíte; conjunto de referência."), "T08, T09, T10, T19"),
      ("4", b("Security", "Segurança"), '<span class="bd ok">3</span>', b("Permission set, user-mode SOQL, identity re-checked in Apex, Trust Layer, injection and data-extraction tests.", "Permission set, SOQL em modo de usuário, identidade conferida no Apex, Trust Layer, testes de injeção e extração de dados."), b("Explain Trust Layer input/output filtering live; API security assessment for Level 4.", "Explicar ao vivo o filtro de entrada e saída do Trust Layer; avaliação de segurança da API para o Nível 4."), "T05, T18"),
      ("5", b("Business impact", "Impacto de negócio"), '<span class="bd part">2</span>', b("KPI journey at 3, 6, 12 months with savings estimate; roadmap draft.", "Jornada de KPIs em 3, 6 e 12 meses com estimativa de economia; rascunho de roadmap."), b("Business Value Statement, consumption model, deployment plan, performance tracking.", "Business Value Statement, modelo de consumo, plano de deploy, acompanhamento de performance."), "T03, T04, T05, T06, T14"),
-     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V7 (official template, Salesforce logo) and technical deck V7 ready; guide V7.", "Build Brief V7 (template oficial, logo da Salesforce) e deck técnico V7 prontos; guia V7."), b("Roles, final deck on the template, Q&A prep, live rehearsal.", "Papéis, deck final no template, preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T18"),
+     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V7 (official template, Salesforce logo) and technical deck V7 ready; guide V7.", "Build Brief V7 (template oficial, logo da Salesforce) e deck técnico V7 prontos; guia V7."), b("Roles, polish of the final deck V7 (official template), Q&A prep, live rehearsal.", "Papéis, ajuste fino do deck final V7 (template oficial), preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T18"),
     ]
     out.append('<section id="rubric"><h2>%s</h2><p class="mut">%s</p>' % (b("Rubric checklist", "Checklist da rubrica"), b("Level is our own estimate, not the panel's. Target: Level 3 in every area.", "O nível é a nossa estimativa, não a da banca. Meta: Nível 3 em todas as áreas.")))
     out.append(table(["#", b("Area", "Área"), b("Now", "Hoje"), b("Evidence", "Evidência"), b("Missing for Level 3+", "Falta para o Nível 3+"), b("Tasks", "Tarefas")], rub))

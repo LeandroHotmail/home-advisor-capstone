@@ -125,6 +125,37 @@ def savings(p):
 IMPACT = [(p, deflected(p), savings(p), round(AOV_BASE * AOV_UPLIFT[p])) for p in ("m3", "m6", "m12")]
 # m3: 6,000 contacts, $39,000/month, +$58 per assisted order; m6: 9,000, $58,500, +$92; m12: 12,000, $78,000, +$138
 
+# ------------------------------------------------------------------ consumption (T04) and FTE
+# Sources checked 2026-10-30: Salesforce Agentforce pricing page = 20 Flex Credits per agent action
+# (30 for voice); list price $500 per 100,000 credits ($0.005/credit) per several pricing guides; confirm with the order form.
+CREDITS_PER_ACTION = 20
+USD_PER_CREDIT = 0.005
+ACTIONS_PER_CHAT = 3            # assumption: traces show 1 to 3 actions per conversation (bundle = 2, order = 1, FAQ = 1)
+HANDOFF = {"m3": 0.25, "m6": 0.20, "m12": 0.15}
+AHT_MIN = 8                     # assumption: blended handle time of a phone/email common inquiry
+FTE_HOURS_MONTH = 160
+
+
+def chats(p):
+    """Chats handled by the agent: deflected ones plus the ones handed off."""
+    return round(deflected(p) / (1 - HANDOFF[p]))
+
+
+def credit_cost(p):
+    return chats(p) * ACTIONS_PER_CHAT * CREDITS_PER_ACTION * USD_PER_CREDIT
+
+
+def net_month(p):
+    return savings(p) - credit_cost(p)
+
+
+def fte(p):
+    return deflected(p) * AHT_MIN / 60 / FTE_HOURS_MONTH
+
+
+CONSUMPTION = {p: {"chats": chats(p), "credits": chats(p) * ACTIONS_PER_CHAT * CREDITS_PER_ACTION, "cost": credit_cost(p),
+                   "net_month": net_month(p), "net_year": net_month(p) * 12, "fte": fte(p)} for p in ("m3", "m6", "m12")}
+
 # ------------------------------------------------------------------ definitions (T20 draft)
 DEFINITIONS = [
     (("Common inquiry", "Solicitação comum"),

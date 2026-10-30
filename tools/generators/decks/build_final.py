@@ -1,0 +1,260 @@
+"""Final Capstone deck (T16) on the official Professional Builder Capstone Presentation Template.
+
+Input: assets/capstone_template_team1.pptx (Team 1 copy of the template, 19 slides).
+Numbers: usecase/kpis.py. Architecture image: assets/architecture_v7.png (from the technical deck V7).
+Usage: python3 build_final.py out.pptx
+"""
+import copy, os, sys
+from pptx import Presentation
+from pptx.util import Inches, Pt
+from pptx.dml.color import RGBColor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "usecase"))
+import kpis as K  # noqa: E402
+
+TPL = os.path.join(HERE, "assets", "capstone_template_team1.pptx")
+ARCH = os.path.join(HERE, "assets", "architecture_v7.png")
+FONT = "Salesforce Sans"
+INK, WHITE, LIGHT, NAVY, MUT = "181E2B", "FFFFFF", "90D0FE", "032D60", "5C6B7A"
+TEAM = ["Leandro de Carvalho", "Danusio Guimarães Filho", "Gabriel dos Santos", "Cael Tarifa"]
+ROLE = {"Leandro de Carvalho": "Deployment Strategist (DS)", "Danusio Guimarães Filho": "FDE", "Gabriel dos Santos": "FDE", "Cael Tarifa": "FDE"}
+C3, C12 = K.CONSUMPTION["m3"], K.CONSUMPTION["m12"]
+I3, I12 = K.IMPACT[0], K.IMPACT[2]
+
+
+def k(x):
+    return "$%dK" % round(x / 1000)
+
+
+def sh(slide, sid):
+    for s in slide.shapes:
+        if s.shape_id == sid:
+            return s
+    raise KeyError(sid)
+
+
+def fill(slide, sid, paras, color=INK, size=None, bold=False, space=4):
+    """paras: list of paragraphs; a paragraph is a str or a list of (text, bold) runs."""
+    s = sh(slide, sid)
+    tf = s.text_frame
+    first = tf.paragraphs[0]
+    size = size or (first.runs[0].font.size.pt if first.runs and first.runs[0].font.size else 12)
+    ppr = copy.deepcopy(first._p.pPr) if first._p.pPr is not None else None
+    for p in list(tf.paragraphs)[1:]:
+        p._p.getparent().remove(p._p)
+    for r in list(first.runs):
+        r._r.getparent().remove(r._r)
+    for i, para in enumerate(paras):
+        p = first if i == 0 else tf.add_paragraph()
+        if i and ppr is not None:
+            p._p.insert(0, copy.deepcopy(ppr))
+        if i:
+            p.space_before = Pt(space)
+        runs = [(para, bold)] if isinstance(para, str) else para
+        for text, b in runs:
+            r = p.add_run()
+            r.text = text
+            f = r.font
+            f.name, f.size, f.bold, f.italic = FONT, Pt(size), b, False
+            f.color.rgb = RGBColor.from_string(color)
+    tf.word_wrap = True
+    return s
+
+
+def resize(slide, sid, x=None, y=None, w=None, h=None):
+    s = sh(slide, sid)
+    if x is not None: s.left = Inches(x)
+    if y is not None: s.top = Inches(y)
+    if w is not None: s.width = Inches(w)
+    if h is not None: s.height = Inches(h)
+
+
+def drop(slide, sid):
+    s = sh(slide, sid)
+    s._element.getparent().remove(s._element)
+
+
+def textbox(slide, x, y, w, h, text, color, size=10.5):
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.02)
+    r = tf.paragraphs[0].add_run()
+    r.text = text
+    r.font.name, r.font.size, r.font.color.rgb = FONT, Pt(size), RGBColor.from_string(color)
+    return tb
+
+
+def notes(slide, text):
+    slide.notes_slide.notes_text_frame.text = text
+
+
+def build(prs):
+    S = prs.slides
+    # 1 title
+    s = S[0]
+    fill(s, 2471, ["Home Furnishing Retailer"], WHITE, 34, True)
+    fill(s, 2472, ["Team 1 · AI-Powered Home Advisor"], WHITE, 16)
+    fill(s, 2473, [TEAM[0] + ", DS · " + TEAM[1] + ", FDE", TEAM[2] + ", FDE · " + TEAM[3] + ", FDE"], WHITE, 11)
+    resize(s, 2473, w=5.6)
+    drop(s, 2474)
+    fill(s, 2475, ["Capstone Presentation"], WHITE, 18)
+    notes(s, "Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Say who presents each block.")
+
+    # 3 challenge
+    s = S[2]
+    fill(s, 2490, ["Give shoppers instant, accurate and personal help with products, orders and design, so service costs drop and sales grow."], "3FB4FF", 16, True)
+    fill(s, 2489, [
+        [("Volume: ", True), ("40,000 service contacts a month across 3 brands; 75% are common questions about orders, products and policies.", False)],
+        [("Slow: ", True), ("phone queues of about 8 minutes and email replies in 24 hours frustrate shoppers.", False)],
+        [("Generic: ", True), ("no personal design help online, so shoppers leave without buying.", False)],
+    ], INK, 13, space=8)
+    resize(s, 2489, w=8.4, h=1.5)
+    notes(s, "Baseline numbers are fictional assumptions except the 75%, which we measured in our case data (30 of 40 cases). The case asks for 20% deflection and 90% accuracy in 3 months.")
+
+    # 4 industry
+    s = S[3]
+    fill(s, 2499, ["A multi-brand furniture and décor retailer (Nordhaus, Foundry & Oak, Casa Lume), online and in stores.",
+                   "Peers: Williams Sonoma serves order status and returns by web chat across brands; Lennar lost shoppers to 12 to 20 s answers."], INK, 10)
+    fill(s, 2502, ["Every shopper gets a personal design consultant: from “where is my order?” to a room that fits their style and budget, on any channel, 24/7."], INK, 12)
+    fill(s, 2505, [TEAM[0] + " — " + ROLE[TEAM[0]] + " · " + TEAM[1] + " — FDE", TEAM[2] + " — FDE · " + TEAM[3] + " — FDE"], INK, 11)
+    resize(s, 2505, w=8.6, h=1.0)
+    notes(s, "Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents an equal part and explains what they built.")
+
+    # 5 discovery
+    s = S[4]
+    fill(s, 2529, ["From the official case, the Williams Sonoma and Lennar lessons and our own case data."], MUT, 11)
+    fill(s, 2514, ["An agent for product questions and order status, with initial design guidance, on the catalog API."], WHITE, 10)
+    fill(s, 2517, ["20% deflection and 90% accuracy in 3 months; session context for 30+ minutes."], INK, 10)
+    fill(s, 2520, ["Mock catalog API and fictional data; one web channel; no discounts or refunds by the agent."], INK, 10)
+    fill(s, 2523, ["CTO: scale and security. Service: deflection and queues. eCommerce: conversion and AOV."], INK, 10)
+    fill(s, 2526, ["Peak season volume; competitors already chat on their sites."], INK, 10)
+    fill(s, 2528, [[("Key Discovery Insight: ", True), ("75% of past cases are common questions, so 20% deflection is realistic. But order data needs an identity check and design advice must use only real catalog items, which led to verify-then-act and grounded bundles.", False)]], WHITE, 11)
+    notes(s, "The insight is the bridge to the design: high volume of simple questions plus two risks (privacy and invented products).")
+
+    # 6 solution divider
+    s = S[5]
+    fill(s, 2535, ["One Agentforce agent on the store site that answers, designs, verifies and hands off"], WHITE, 14)
+
+    # 7 north star
+    s = S[6]
+    fill(s, 2544, ["We built the Home Advisor, an Agentforce Service Agent on the store website.",
+                   "It answers product and policy questions, checks stock, tracks verified orders, builds room bundles from the real catalog and hands off to a person, with a Case, when needed."], INK, 12, space=8)
+    fill(s, 2547, ["The pain is a high volume of simple questions and no personal help.",
+                   "A router with 5 focused subagents keeps answers fast and accurate; Apex guards identity and data; the LLM handles conversation and design.",
+                   "Safer and cheaper than one big prompt, and it grows into the Design Consultant."], INK, 11.5, space=6)
+
+    # 8 business impact
+    s = S[7]
+    fill(s, 2556, [k(C3["net_year"])], WHITE, 34, True)
+    fill(s, 2559, ["20%"], NAVY, 34, True)
+    fill(s, 2562, ["%d FTE" % round(C3["fte"])], NAVY, 34, True)
+    textbox(s, 0.65, 2.5, 2.5, 0.8, "a year, net of Flex Credits, at the pilot rate; %s at 12 months" % k(C12["net_year"]), WHITE)
+    textbox(s, 3.75, 2.5, 2.5, 0.8, "of common inquiries deflected at 3 months (%s a month); 40%% at 12 months" % format(I3[1], ","), INK)
+    textbox(s, 6.85, 2.5, 2.5, 0.8, "of service time freed for complex cases at 3 months; %d at 12 months" % round(C12["fte"]), INK)
+    fill(s, 2564, [
+        [("Show your math: ", True), ("30,000 common inquiries × 20%% = %s deflected × $6.50 = %s a month saved. Cost: %s chats × 3 actions × 20 credits = %sK credits ≈ $%s a month. " % (
+            format(I3[1], ","), k(I3[2]), format(C3["chats"], ","), C3["credits"] // 1000, format(int(C3["cost"]), ",")), False)],
+        [("Consumption model: ", True), ("Flex Credits (pay per action) for a pilot with variable volume; move to an AELA when usage is predictable.", False)],
+    ], WHITE, 10.5)
+    notes(s, "Assumptions: 40,000 contacts a month, 75% common (measured), $6.50 per contact, 8-minute handle time, 160 h per FTE, 3 actions per chat. Pricing: 20 Flex Credits per action on the Agentforce pricing page; $500 per 100,000 credits list price per pricing guides; confirm on the order form. FTE are redeployed to complex cases, not cut.")
+
+    # 9 roadmap
+    s = S[8]
+    fill(s, 2573, ["Web chat on the store: products, stock, verified orders, FAQs, room bundles, handoff with a Case.",
+                   "KPIs: 20% deflection, 90% accuracy, p95 under 6 s.", "Excluded: refunds, order changes, payments."], LIGHT, 10, space=5)
+    fill(s, 2577, ["Real catalog and order APIs (Named Credential or MuleSoft), returns and delivery rescheduling, mobile app, knowledge articles.",
+                   "Trigger: KPIs met for 4 weeks. Targets 30% and 93%."], INK, 10, space=5)
+    fill(s, 2581, ["Personal Design Consultant: Data 360 profile and LTV for personal recommendations, store appointments, voice.",
+                   "Targets 40% deflection, 95% accuracy, +12% AOV."], INK, 10, space=5)
+    fill(s, 2583, [[("Why this sequence: ", True), ("prove value on the highest-volume questions with read-only actions first; add actions that change data after accuracy is proven; add Data 360 when personalization needs it.", False)]], INK, 10.5)
+
+    # 10 architecture
+    s = S[9]
+    drop(s, 2591)
+    pic = s.shapes.add_picture(ARCH, Inches(0.6), Inches(1.43), Inches(5.3), Inches(2.98))
+    pic._element.nvPicPr.cNvPr.set("descr", "Architecture: shopper on web chat, agent router on every message, five subagents (discover and recommend, availability and delivery, order status, store FAQ, escalation), data and services layer")
+    fill(s, 2594, ["Router on every message picks one of 5 subagents.",
+                   "Apex tools behind a service layer: the mock API swaps for the real one.",
+                   "Verify-then-act: identity checked inside the action.",
+                   "Patterns: tool use, grounded retrieval, human-in-the-loop.",
+                   "Tradeoff: one channel, read-only actions."], INK, 9.5, space=4)
+    notes(s, "Agent Script in the New Agent Builder: 5 subagents, 4 Apex actions, 1 prompt template (Room_Bundle_Summary), escalation through a connection messaging block to an Omni-Channel flow. Context engineering: variables for room, style, budget and brand keep the context across topics.")
+
+    # 11 deployment
+    s = S[10]
+    fill(s, 2611, ["Live: Enhanced Chat on the store site, Omni-Channel handoff."], WHITE, 10)
+    fill(s, 2612, ["Phase 2: same agent in the app, order notifications."], INK, 10)
+    fill(s, 2613, ["Later, internal: reps and store staff ask the same agent."], INK, 10)
+    fill(s, 2614, ["Phase 3: Agentforce Voice for order-status calls."], INK, 10)
+    fill(s, 2610, [[("Why this deployment approach: ", True), ("shoppers already browse and ask on the web, where most common questions start. One agent serves every surface, so new channels are added without rebuilding it.", False)]], WHITE, 11)
+
+    # 12 responsible AI
+    s = S[11]
+    fill(s, 2624, ["Instant answers 24/7; reps focus on complex and emotional cases."], WHITE, 10)
+    fill(s, 2627, ["Less human contact for simple questions; some shoppers prefer a person."], INK, 10)
+    fill(s, 2630, ["Every handoff becomes a Case: clear data on why shoppers need people."], INK, 10)
+    fill(s, 2633, ["A bundle over budget, or advice that sounds like safety guidance."], WHITE, 10)
+    fill(s, 2636, ["A person is one message away.", "No invented products, prices, discounts or safety advice.",
+                   "Identity checked before order data.", "Answers grounded on catalog and FAQ data.",
+                   "17 bias and perturbation tests."], WHITE, 9.5, space=4)
+
+    # 13 data & integration
+    s = S[12]
+    fill(s, 2645, ["Product catalog: 42 items, 3 brands, stock and delivery days.", "Orders: 60, with status, carrier and tracking.",
+                   "Policy FAQs: 20 answers.", "Contacts and Cases: the deflection baseline.", "All fictional; emails use example.com."], INK, 11, space=5)
+    fill(s, 2648, ["Catalog API: mock REST behind CatalogService; in production a Named Credential (or MuleSoft) to the catalog and order system.",
+                   "Omni-Channel flow: creates a Case and routes to the team queue.", "Experience Cloud site with Enhanced Chat.",
+                   "Roadmap: Data 360 unified profile."], INK, 11, space=5)
+
+    # 14 security
+    s = S[13]
+    fill(s, 2657, ["Dedicated agent user, read-only permission set, SOQL WITH USER_MODE and field-level security; guests only see the store page."], WHITE, 10)
+    fill(s, 2660, ["5 scoped subagents with router rules; tools only read data; no discounts, refunds or safety advice; escalate on request."], WHITE, 10)
+    fill(s, 2662, ["Secure data retrieval with the agent user's permissions · Dynamic grounding on catalog and FAQ data",
+                   "Data masking of personal data in prompts · Toxicity detection · Zero data retention with the LLM provider",
+                   "Tested: prompt injection, data extraction, another customer's email, card data in chat."], INK, 11, space=5)
+    resize(s, 2662, w=9.0, h=1.2)
+
+    # 15 testing
+    s = S[14]
+    fill(s, 2671, ["72 cases: products, stock, orders, FAQs, bundles."], INK, 9.5)
+    fill(s, 2674, ["12 cases: discounts, safety, card data, scope."], INK, 9.5)
+    fill(s, 2677, ["Preview: context kept across a detour; budget change."], INK, 9.5)
+    fill(s, 2680, ["17 bias and perturbation cases; 12 adversarial."], INK, 9.5)
+    fill(s, 2683, ["19 edge and 8 regression cases."], INK, 9.5)
+    fill(s, 2686, ["Apex 7/7 · Preview 19/20 · Testing Center pilot 6/6 · 140-case run: [result of T09].",
+                   "Example: the agent said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.",
+                   "AI-assisted code review: Claude Code wrote and reviewed Apex and tests; every change went through a PR."], WHITE, 9.5, space=3)
+    notes(s, "Replace [result of T09] with the pass rate per category after the 140-case run. Total 140 cases: Functional 72, Edge 19, Guardrail 12, Adversarial 12, Regression 8, Trust and Safety 17.")
+
+    # 16 live demo
+    notes(S[15], "About 9 minutes, live on the store site. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
+
+    # 17 measuring success
+    s = S[16]
+    fill(s, 2700, [[("Adoption: ", True), ("chats, returning shoppers, handoff rate.", False)],
+                   [("Ability: ", True), ("golden-set accuracy, deflection (chats without a Case), p95 latency, CSAT.", False)],
+                   [("Consumption: ", True), ("Flex Credits per chat against the $6.50 saved per contact.", False)]], INK, 10.5, space=5)
+    fill(s, 2703, ["Agentforce Analytics dashboards and Session Tracing.", "Testing Center rerun on every Script change.",
+                   "Omni-Channel queue and Case reports.", "Monthly review with Service and eCommerce."], INK, 10.5, space=5)
+    fill(s, 2705, ["Build → Test (140 cases + golden set) → Monitor (weekly) → Optimize (Script, data, prompts)"], INK, 11)
+    resize(s, 2705, w=9.0)
+
+    # 18 recommendations
+    s = S[17]
+    fill(s, 2712, ["1. Approve the pilot to proceed to UAT on the store site with the 3 brands.",
+                   "2. Connect the real catalog and order APIs through a Named Credential during UAT.",
+                   "3. Fund Flex Credits for 3 months (about $%s a month at pilot volume) and review against the %s monthly savings." % (format(int(C3["cost"]), ","), k(I3[2])),
+                   "",
+                   "Next steps: UAT plan and success criteria this week, golden-set sign-off with Service, go/no-go at week 4."], "152F62", 13, space=6)
+    resize(s, 2712, w=8.4, h=2.6)
+    drop(s, 2713)
+
+
+if __name__ == "__main__":
+    prs = Presentation(TPL)
+    build(prs)
+    prs.save(sys.argv[1])
+    print("wrote", sys.argv[1])
