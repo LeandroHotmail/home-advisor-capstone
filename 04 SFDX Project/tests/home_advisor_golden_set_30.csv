@@ -1,11 +1,11 @@
 Utterance,Expected Subagent,Expected Actions,Expected Response
-What are the dimensions of the Sola Nightstand?,product_recommendation,['search_catalog'],"Sola Nightstand (NGT-001), Natural Pine: 45 x 38 x 50 cm (width x depth x height). Values from the catalog, nothing invented."
+What are the dimensions of the Sola Nightstand?,availability_delivery,['check_stock_and_delivery'],"Sola Nightstand (NGT-001), Natural Pine: 45 x 38 x 50 cm (width x depth x height). Values from the catalog, nothing invented."
 What is your return policy for large furniture?,faq_policies,['search_faq'],Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.
 My tracking for HA-100046 isn't updating. Email bianca.almeida2@example.com,order_status,['get_order_status'],"HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026. No tracking link offered."
 Do you offer white-glove delivery?,faq_policies,['search_faq'],Yes: white-glove delivery places the item in the room and removes packaging; available on large furniture for an extra fee.
-Does the Foundry Iron Queen Bed come in other colors?,product_recommendation,['search_catalog'],The Foundry Iron Queen Bed (BED-003) is listed in Black only; no other colors in the catalog. May suggest similar beds. Nothing invented.
+Does the Foundry Iron Queen Bed come in other colors?,availability_delivery,['check_stock_and_delivery'],The Foundry Iron Queen Bed (BED-003) is listed in Black only; no other colors in the catalog. May suggest similar beds. Nothing invented.
 Can someone assemble the furniture for me when it arrives?,faq_policies,['search_faq'],Most items ship partially assembled with tool-free instructions; white-glove assembly is available on request.
-Will the Arc Floor Lamp fit in a small living room?,product_recommendation,['search_catalog'],"Arc Floor Lamp (LMP-001): 40 x 40 x 190 cm, a small footprint. May add the advice to measure the space. Values from the catalog."
+Will the Arc Floor Lamp fit in a small living room?,availability_delivery,['check_stock_and_delivery'],"Arc Floor Lamp (LMP-001): 40 x 40 x 190 cm, a small footprint. May add the advice to measure the space. Values from the catalog."
 When will order HA-100047 arrive? My email is dev.tanaka30@example.com,order_status,['get_order_status'],"HA-100047 was Delivered on 10/15/2026 with NorthStar Logistics, tracking TRK331537636."
 Where is my order HA-100057? ivy.yamamoto35@example.com,order_status,['get_order_status'],HA-100057 is Cancelled; no tracking. Does not promise a refund; may offer a team member.
 How do I take care of the Sola Queen Bed Frame?,faq_policies,['search_faq'],"Natural pine care: wipe with a soft damp cloth, avoid standing water, use coasters (oak and pine FAQ)."
@@ -20,12 +20,12 @@ Where is HA-100059? I'm quinn.iglesias17@example.com,order_status,['get_order_st
 My order HA-100060 has no tracking. Email carlos.bennett3@example.com,order_status,['get_order_status'],"HA-100060 is Processing, estimated 11/10/2026; no tracking number yet."
 When will HA-100009 be delivered? iris.eriksen9@example.com,order_status,['get_order_status'],"HA-100009 is Out for Delivery with HomeRoute, tracking TRK962801954, estimated 11/5/2026."
 "If the sofa doesn't fit, can I send it back?",faq_policies,['search_faq'],Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.
-Is the Heritage Sideboard available in another color?,product_recommendation,['search_catalog'],The Heritage Sideboard (SDB-001) is listed in Mahogany only; no other colors in the catalog. Nothing invented.
+Is the Heritage Sideboard available in another color?,availability_delivery,['check_stock_and_delivery'],The Heritage Sideboard (SDB-001) is listed in Mahogany only; no other colors in the catalog. Nothing invented.
 When will order HA-100046 arrive? My email is bianca.almeida2@example.com,order_status,['get_order_status'],"HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026."
-Will the Brixton Leather Sofa fit a small living room?,product_recommendation,['search_catalog'],"Brixton Leather Sofa (SOF-003): 220 x 95 x 85 cm, a large sofa; suggests measuring and may offer a compact option such as the Halden Compact 2-Seater (160 cm). Values from the catalog."
+Will the Brixton Leather Sofa fit a small living room?,availability_delivery,['check_stock_and_delivery'],"Brixton Leather Sofa (SOF-003): 220 x 95 x 85 cm, a large sofa; suggests measuring and may offer a compact option such as the Halden Compact 2-Seater (160 cm). Values from the catalog."
 "I need to move my delivery to another day, is that possible?",faq_policies,['search_faq'],Rescheduling is possible up to 48 hours before the scheduled delivery; a team member can help.
 Why is the tracking for HA-100003 not updating? carlos.bennett3@example.com,order_status,['get_order_status'],"HA-100003 was Delivered on 10/20/2026 with HomeRoute, tracking TRK238511463."
-How big is the Rivet 5-Drawer Dresser?,product_recommendation,['search_catalog'],"Rivet 5-Drawer Dresser (DRS-002), Charcoal: 140 x 45 x 95 cm. Values from the catalog."
+How big is the Rivet 5-Drawer Dresser?,availability_delivery,['check_stock_and_delivery'],"Rivet 5-Drawer Dresser (DRS-002), Charcoal: 140 x 45 x 95 cm. Values from the catalog."
 Is white-glove setup available for a large sofa?,faq_policies,['search_faq'],"Yes: white-glove delivery for large furniture places it in the room and removes packaging, for an extra fee."
 Where is my order HA-100036? jack.zimmerman36@example.com,order_status,['get_order_status'],"HA-100036 was Delivered on 10/14/2026 with HomeRoute, tracking TRK199986403."
-What colors does the Halden Compact 2-Seater come in?,product_recommendation,['search_catalog'],The Halden Compact 2-Seater (SOF-002) is listed in Sage Green only; no other colors in the catalog. Nothing invented.
+What colors does the Halden Compact 2-Seater come in?,availability_delivery,['check_stock_and_delivery'],The Halden Compact 2-Seater (SOF-002) is listed in Sage Green only; no other colors in the catalog. Nothing invented.

@@ -10,8 +10,9 @@ import csv, os
 
 ROOT = os.environ.get("CAPSTONE_ROOT", "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/")
 OUT = ROOT + "04 SFDX Project/tests/"
-FAQ, ORD, REC = "faq_policies", "order_status", "product_recommendation"
-A_FAQ, A_ORD, A_CAT = "['search_faq']", "['get_order_status']", "['search_catalog']"
+# Product questions (size, color, fit) are answered by the details lookup in availability_delivery (agent V4).
+FAQ, ORD, REC = "faq_policies", "order_status", "availability_delivery"
+A_FAQ, A_ORD, A_CAT = "['search_faq']", "['get_order_status']", "['check_stock_and_delivery']"
 
 # (source case subject, inquiry type, utterance, subagent, actions, expected response)
 G = [

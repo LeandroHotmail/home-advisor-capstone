@@ -33,7 +33,8 @@ public with sharing class OrderStatusAction {
         String items = String.isBlank(o.Items_Summary__c) ? '' : ' Items: ' + o.Items_Summary__c + '.';
         String s = 'Order ' + o.Order_Number__c + ' is ' + o.Status__c + '.';
         if (o.Status__c == 'Delivered') {
-            return s + items;
+            String delivered = o.Estimated_Delivery__c == null ? '' : ' Delivered on ' + eta + '.';
+            return s + delivered + track + items;
         }
         if (o.Status__c == 'Cancelled') {
             return s + items + ' For refund questions I can connect you with a team member.';
