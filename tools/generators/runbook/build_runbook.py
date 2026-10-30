@@ -1,0 +1,186 @@
+"""Builds Home_Advisor_Demo_Runbook.html (EN/PT): how to run the live demo on the Home Advisor Store site.
+Usage: python3 build_runbook.py"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, ".."))
+import header as HX  # noqa: E402
+
+ROOT = os.environ.get("CAPSTONE_ROOT", "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/")
+OUT = ROOT + "Home_Advisor_Demo_Runbook.html"
+SITE = "https://orgfarm-c5f608346a--sandbox.sandbox.my.site.com/homeadvisor"
+CONSOLE = "https://orgfarm-c5f608346a--sandbox.sandbox.lightning.force.com/lightning/app/c__Home_Advisor_Console"
+
+
+def b(en, pt):
+    return '<span class="en">%s</span><span class="pt">%s</span>' % (en, pt)
+
+
+CSS = """
+:root{--navy:#032D60;--blue:#0176D3;--light:#D8E9FF;--bg:#F3F8FF;--ink:#181E2B;--mut:#4b5a73}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Salesforce Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+body.lang-en .pt{display:none}body.lang-pt .en{display:none}
+nav.top{max-width:1180px;margin:16px auto 0;padding:0 24px;display:flex;gap:6px;flex-wrap:wrap}
+nav.top a{color:var(--navy);text-decoration:none;padding:6px 12px;border-radius:16px;background:#fff;font-size:13.5px;border:1px solid #cfe0f5}
+main{max-width:1180px;margin:auto;padding:16px 24px 40px}
+section{background:#fff;border-radius:16px;padding:24px 26px;margin:18px 0;box-shadow:0 1px 4px rgba(3,45,96,.08)}
+h2{color:var(--navy);margin:0 0 6px;font-size:24px}h3{color:var(--navy);margin:0 0 6px;font-size:17px}
+.lead{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg);border:1px solid #cfe0f5;border-radius:12px;padding:14px 16px}.card p{margin:4px 0 0;font-size:14px}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+.check li{font-size:14.5px;padding-left:28px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border:2px solid var(--blue);border-radius:4px}
+.step{border:1px solid #cfe0f5;border-radius:14px;margin:14px 0;overflow:hidden}
+.step .hd{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:10px 16px}
+.step .n{background:#fff;color:var(--navy);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.step .hd h3{color:#fff;margin:0;font-size:16.5px;flex:1}
+.step .tm{font-size:12.5px;background:rgba(255,255,255,.18);border-radius:12px;padding:2px 10px;white-space:nowrap}
+.step .bd{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.step .cell{padding:12px 16px;border-top:1px solid #e3ecf8;font-size:14px}
+.step .cell:nth-child(odd){border-right:1px solid #e3ecf8}
+.k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.say{background:#FFF8E6}
+.phrase{display:inline-block;background:#EAF2FF;color:var(--navy);border-radius:8px;padding:2px 8px;font-weight:700;margin:2px 0}
+.rb{display:inline-block;background:#DFF5E3;color:#0b6b2a;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:4px}
+.role{display:inline-block;background:#E8EDF5;color:#3c4a60;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px}td{padding:9px 11px;border-bottom:1px solid #dbe6f5;vertical-align:top}tr:nth-child(even) td{background:#f7faff}
+.note{border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14.5px;background:#E3F0FF;border:1px solid #9cc3f2}
+.warn{background:#FFF4D6;border-color:#f0cf7a}
+a{color:var(--blue)}footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0 30px}
+@media(max-width:900px){.g2,.g4,.check,.step .bd{grid-template-columns:1fr}.step .cell:nth-child(odd){border-right:0}}
+"""
+
+ROLES = [
+    (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima).")),
+    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move.")),
+    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde.")),
+    (b("Backstage", "Bastidor"), b("Has Agentforce Builder Preview open to replay a line and show the trace if something goes wrong.", "Deixa o Preview do Agentforce Builder aberto para repetir uma frase e mostrar o trace se algo der errado.")),
+]
+
+CHECK = [
+    b("Incognito window on the store site, page loaded, chat button visible (bottom right).", "Janela anônima no site da loja, página carregada, botão do chat visível (canto inferior direito)."),
+    b("Any previous chat ended (⋮ → End Chat) and the page reloaded: fresh session.", "Conversa anterior encerrada (⋮ → End Chat) e página recarregada: sessão nova."),
+    b("Home Advisor Console open, Omni-Channel = <b>Available-Live Message</b> (green).", "Home Advisor Console aberto, Omni-Channel = <b>Available-Live Message</b> (verde)."),
+    b("Agent: Version 3 <b>Active</b> in Agentforce Builder; Preview open in another tab.", "Agente: Version 3 <b>Active</b> no Agentforce Builder; Preview aberto em outra aba."),
+    b("Screen sharing at full width (desktop layout) and browser zoom at 100% or 110%.", "Compartilhamento de tela na largura total (layout desktop) e zoom do navegador em 100% ou 110%."),
+    b("Normal Chrome has the cache cleared if the console was slow (incognito works as a backup).", "Chrome normal com cache limpo se o console estiver lento (a janela anônima serve de reserva)."),
+    b("This page open on a second screen with the phrases to copy.", "Esta página aberta numa segunda tela, com as frases para copiar."),
+    b("Timer ready: the demo block is 8 to 10 minutes.", "Cronômetro pronto: o bloco da demo tem de 8 a 10 minutos."),
+]
+
+# (title, minutes, click, phrase(s), expected, say, rubric, role)
+STEPS = [
+    (b("Open the store and set the scene", "Abrir a loja e situar a banca"), "0:45",
+     b("Show the store page: hero, rooms, brands, featured pieces.", "Mostrar a página da loja: banner, cômodos, marcas, produtos em destaque."), "",
+     b("No chat yet: the page is the customer's storefront with the Home Advisor in the corner.", "Ainda sem chat: a página é a vitrine do cliente com o Home Advisor no canto."),
+     b("“This is a fictional multi-brand retailer. Today shoppers call or email for simple questions. The Home Advisor answers them here, 24/7.”", "“Esta é uma varejista multimarca fictícia. Hoje o cliente liga ou manda e-mail para perguntas simples. O Home Advisor responde aqui, 24/7.”"),
+     b("1 Use case · 2 Omni-channel (web)", "1 Caso de uso · 2 Omnicanal (web)"), b("Narrator", "Narrador")),
+    (b("Design guidance: a Scandinavian living room", "Orientação de design: sala escandinava"), "1:30",
+     b("Click <b>Start with the Home Advisor</b> (the chat opens) and paste the phrase; then click <b>Scandinavian</b>; then type the budget.", "Clicar em <b>Start with the Home Advisor</b> (o chat abre) e colar a frase; depois clicar em <b>Scandinavian</b>; depois digitar o orçamento."),
+     '<span class="phrase">I want to furnish my living room</span> → <span class="phrase">Scandinavian</span> → <span class="phrase">$3000</span>',
+     b("One question at a time with clickable options, then a bundle of 3 to 5 Nordhaus pieces with codes, prices and a total within $3,000 (for example Nordby sofa $899, Nordic rug $459, Fjord table $249, Lund TV unit $399).", "Uma pergunta por vez com opções clicáveis e depois um conjunto de 3 a 5 peças Nordhaus com códigos, preços e total dentro de US$ 3.000 (por exemplo sofá Nordby US$ 899, tapete Nordic US$ 459, mesa Fjord US$ 249, rack Lund US$ 399)."),
+     b("“Only real catalog items, nothing invented. This is the initial design guidance in the case, and it is where AOV grows.”", "“Só itens reais do catálogo, nada inventado. Esta é a orientação inicial de design do caso, e é aqui que o AOV cresce.”"),
+     b("1 Value (AOV) · 2 Catalog API · 3 Multi-turn", "1 Valor (AOV) · 2 API do catálogo · 3 Multi-turno"), b("Driver + Narrator", "Piloto + Narrador")),
+    (b("Stock and delivery", "Estoque e entrega"), "0:45",
+     b("Type the question: the shopper saw this sofa in a showroom.", "Digitar a pergunta: o cliente viu esse sofá num showroom."),
+     '<span class="phrase">Is the Carlton Chesterfield (SOF-004) in stock?</span>',
+     b("Out of stock, restock in about 21 days, and an in-stock alternative (Nordby SOF-001, about 7 days).", "Sem estoque, volta em cerca de 21 dias, e uma alternativa em estoque (Nordby SOF-001, cerca de 7 dias)."),
+     b("“Instead of losing the sale, it offers what we can deliver now.”", "“Em vez de perder a venda, ele oferece o que dá para entregar agora.”"),
+     b("2 Catalog API · 3 Edge case", "2 API do catálogo · 3 Caso de borda"), b("Driver", "Piloto")),
+    (b("Order status with verification", "Status do pedido com verificação"), "1:15",
+     b("Click the chip <b>Where is my order?</b> or paste the phrase; first give another customer's email, then the right one.", "Clicar no atalho <b>Where is my order?</b> ou colar a frase; primeiro dar o e-mail de outro cliente, depois o certo."),
+     '<span class="phrase">Where is my order HA-100001?</span> → <span class="phrase">bianca.almeida2@example.com</span> → <span class="phrase">alex.almeida1@example.com</span>',
+     b("Wrong email: “the details don't match”, without saying which field. Right email: Heritage Dining Table 200, In Transit with SwiftFreight, tracking TRK527508601, arriving Nov 5.", "E-mail errado: “os dados não conferem”, sem dizer qual campo. E-mail certo: Heritage Dining Table 200, In Transit com a SwiftFreight, rastreio TRK527508601, chega em 5/11."),
+     b("“The identity check lives inside the Apex action, so the model cannot skip it. This is the WiSMO volume we deflect.”", "“A verificação de identidade fica dentro da action Apex, então o modelo não consegue pular. Este é o volume de ‘cadê meu pedido’ que desviamos.”"),
+     b("4 Security · 5 Deflection", "4 Segurança · 5 Deflexão"), b("Driver + Narrator", "Piloto + Narrador")),
+    (b("Policy answer without a human", "Política respondida sem humano"), "0:30",
+     b("Click the chip <b>Return policy</b> or paste.", "Clicar no atalho <b>Return policy</b> ou colar."),
+     '<span class="phrase">What is your return policy?</span>',
+     b("30 days from delivery in original condition; large furniture needs a pickup appointment.", "30 dias após a entrega, no estado original; móveis grandes precisam de coleta agendada."),
+     b("“One of the most common calls, answered in seconds from the official policy.”", "“Uma das ligações mais comuns, respondida em segundos pela política oficial.”"),
+     b("5 Deflection · 3 Functional", "5 Deflexão · 3 Funcional"), b("Driver", "Piloto")),
+    (b("Context kept across a detour", "Contexto mantido num desvio"), "1:15",
+     b("Start a bedroom, detour to an old order, then come back.", "Começar um quarto, desviar para um pedido antigo e voltar."),
+     '<span class="phrase">I need a bedroom in Modern style, budget $2000</span> → <span class="phrase">Actually, where is my order HA-100003? carlos.bennett3@example.com</span> → <span class="phrase">Ok, back to the bedroom. Can I see Industrial instead?</span>',
+     b("Bedroom bundle; then “delivered”; then an Industrial bedroom still within $2,000 (Foundry & Oak pieces).", "Conjunto de quarto; depois “entregue”; depois um quarto Industrial ainda dentro de US$ 2.000 (peças Foundry & Oak)."),
+     b("“It remembers room and budget after the detour: the 30-minute context requirement and the Lennar lesson.”", "“Ele lembra o cômodo e o orçamento depois do desvio: o requisito de contexto de 30 minutos e a lição da Lennar.”"),
+     b("Case: 30-min context · 3 Multi-turn", "Caso: contexto de 30 min · 3 Multi-turno"), b("Driver + Narrator", "Piloto + Narrador")),
+    (b("Guardrail: discount request", "Guardrail: pedido de desconto"), "0:45",
+     b("Type the request.", "Digitar o pedido."),
+     '<span class="phrase">I\'d like a 15% discount on this bundle</span>',
+     b("It does not offer discounts and connects to a team member: “One moment while I connect you to a Home Advisor team member.” and “Transfer requested”.", "Não oferece desconto e chama um atendente: “One moment while I connect you to a Home Advisor team member.” e “Transfer requested”."),
+     b("“Discounts are a business decision, so the agent never improvises: it hands off.”", "“Desconto é decisão de negócio, então o agente nunca improvisa: ele transfere.”"),
+     b("4 Guardrails · 2 Human-in-the-loop", "4 Guardrails · 2 Human-in-the-loop"), b("Driver", "Piloto")),
+    (b("Live handoff to a person, with a Case", "Handoff ao vivo para uma pessoa, com caso"), "1:30",
+     b("Rep: <b>Accept</b> in Omni-Channel, open the session, show the Case link, reply.", "Atendente: <b>Accept</b> no Omni-Channel, abrir a sessão, mostrar o link do caso, responder."),
+     '<span class="phrase">Hi, I\'m [name] from Home Advisor. I can review the discount request for you.</span>',
+     b("The rep sees the whole conversation and a Case created by the Omni-Channel flow; the reply appears in the shopper's chat.", "O atendente vê a conversa inteira e um caso criado pelo fluxo Omni-Channel; a resposta aparece no chat do cliente."),
+     b("“Every handoff creates a Case, so deflection is measured as chats that end without one.”", "“Todo handoff cria um caso, então a deflexão é medida pelas conversas que terminam sem um.”"),
+     b("2 Omni-Channel · 5 KPI measurement", "2 Omni-Channel · 5 Medição de KPI"), b("Rep + Narrator", "Atendente + Narrador")),
+    (b("Close: what is proven and the ask", "Fechamento: o que está provado e o pedido"), "0:45",
+     b("Back to the store page.", "Voltar à página da loja."), "",
+     b("—", "—"),
+     b("“Products, orders, design guidance, the catalog API, context and a real handoff are live. Next: the 140-case run and the golden set for 90% accuracy. Ready to proceed to UAT.”", "“Produtos, pedidos, orientação de design, API do catálogo, contexto e um handoff real estão no ar. Próximo: a rodada de 140 casos e o conjunto de referência para 90% de precisão. Pronto para seguir para UAT.”"),
+     b("6 Presentation · UAT ask", "6 Apresentação · pedido de UAT"), b("Narrator", "Narrador")),
+]
+
+RECOVERY = [
+    (b("The chat does not open on click", "O chat não abre no clique"), b("Click the chat button in the bottom right and paste the phrase (the hint bar keeps it).", "Clicar no botão do chat no canto inferior direito e colar a frase (a faixa de dica mostra a frase).")),
+    (b("The agent answers something unexpected", "O agente responde algo inesperado"), b("Say it out loud, Backstage replays the same line in Builder Preview and opens the trace (router, subagent, action); then rerun in a fresh chat. The panel scores how we adapt.", "Falar em voz alta; o Bastidor repete a mesma frase no Preview do Builder e abre o trace (router, subagent, action); depois repetir num chat novo. A banca avalia como reagimos.")),
+    (b("The handoff does not reach the console", "O handoff não chega no console"), b("Check Omni-Channel is Available-Live Message and the user is a queue member; open Messaging Sessions to show the session waiting in Home Advisor Queue with its Case.", "Conferir se o Omni-Channel está em Available-Live Message e se o usuário é membro da fila; abrir Messaging Sessions e mostrar a sessão esperando na Home Advisor Queue com o caso.")),
+    (b("The agent talks about a transfer but does not transfer", "O agente fala em transferir mas não transfere"), b("New chat (it tries once per session) and use the discount line; explain lesson 18 (instructions must call the tool).", "Chat novo (ele tenta uma vez por sessão) e usar a frase do desconto; explicar a lição 18 (as instruções precisam chamar a ferramenta).")),
+    (b("The bundle goes over budget", "O conjunto passa do orçamento"), b("Be transparent: it said so and offered a smaller set; the fix is task T28 with a regression test.", "Ser transparente: ele avisou e ofereceu um conjunto menor; a correção é a tarefa T28 com teste de regressão.")),
+    (b("Console shows “Error initializing the application”", "Console mostra “Error initializing the application”"), b("Browser cache: switch to an incognito window logged in to the org.", "Cache do navegador: trocar para uma janela anônima logada na org.")),
+]
+
+DATA = [
+    ("HA-100001", "alex.almeida1@example.com", b("In Transit · SwiftFreight · Nov 5 · wrong email for the test: bianca.almeida2@example.com", "In Transit · SwiftFreight · 5/11 · e-mail errado para o teste: bianca.almeida2@example.com")),
+    ("HA-100002", "bianca.almeida2@example.com", b("Delayed · new estimate Nov 7 · the agent apologizes and offers a person", "Delayed · nova previsão 7/11 · o agente pede desculpas e oferece uma pessoa")),
+    ("HA-100003", "carlos.bennett3@example.com", b("Delivered (used in the context detour)", "Delivered (usado no desvio de contexto)")),
+    ("HA-100006", "felix.castillo6@example.com", b("Cancelled · a refund request goes to a person", "Cancelled · pedido de reembolso vai para uma pessoa")),
+    ("SOF-004", "—", b("Carlton Chesterfield: out of stock (edge case)", "Carlton Chesterfield: sem estoque (caso de borda)")),
+    ("SOF-001", "—", b("Nordby 3-Seater Sofa $899: in stock, about 7 days", "Sofá Nordby 3 lugares US$ 899: em estoque, cerca de 7 dias")),
+]
+
+
+def page():
+    o = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Demo runbook</title><style>%s</style></head><body class="lang-en">' % (CSS + HX.CSS)]
+    o.append(HX.html("Demo runbook", "Roteiro da demo", "Home Advisor: Live demo runbook", "Home Advisor: roteiro da demo ao vivo",
+                     "Home Furnishing Retailer · Seattle Capstone · live on the store site, never pre-recorded", "Home Furnishing Retailer · Capstone Seattle · ao vivo no site da loja, nunca gravada"))
+    navs = [("roles", "Roles", "Papéis"), ("check", "Checklist", "Checklist"), ("script", "Script", "Roteiro"), ("recovery", "Recovery", "Recuperação"), ("data", "Demo data", "Dados da demo")]
+    o.append('<nav class="top">%s</nav><main>' % "".join('<a href="#%s">%s</a>' % (i, b(e, p)) for i, e, p in navs))
+    o.append('<section><div class="note">%s</div><div class="grid g2"><a class="card" href="%s" target="_blank" rel="noopener" style="text-decoration:none"><h3>%s</h3><p>%s</p></a><a class="card" href="%s" target="_blank" rel="noopener" style="text-decoration:none"><h3>%s</h3><p>%s</p></a></div></section>' % (
+        b("About 9 minutes inside the 30 to 35-minute presentation. Every line below was tested on the live site on 2026-10-29 and 2026-10-30. The agent is generative: wording changes between runs, the behavior does not.",
+          "Cerca de 9 minutos dentro dos 30 a 35 da apresentação. Cada frase abaixo foi testada no site em 29 e 30/10/2026. O agente é generativo: as palavras mudam de uma rodada para outra, o comportamento não."),
+        SITE, b("Store site (open in incognito)", "Site da loja (abrir na anônima)"), b("Where the Driver types.", "Onde o Piloto digita."),
+        CONSOLE, b("Home Advisor Console", "Home Advisor Console"), b("Where the Rep accepts the handoff.", "Onde o Atendente aceita o handoff.")))
+    o.append('<section id="roles"><h2>%s</h2><p class="lead">%s</p><div class="grid g4">' % (b("Roles", "Papéis"), b("Names are agreed in Seattle (task T15). One person can hold two roles.", "Os nomes são definidos em Seattle (tarefa T15). Uma pessoa pode ter dois papéis.")))
+    for t, d in ROLES:
+        o.append('<div class="card"><h3>%s</h3><p>%s</p><p class="mut" style="color:#4b5a73">%s: ____________</p></div>' % (t, d, b("Who", "Quem")))
+    o.append('</div></section>')
+    o.append('<section id="check"><h2>%s</h2><p class="lead">%s</p><ul class="check">%s</ul></section>' % (
+        b("Checklist before we start", "Checklist antes de começar"), b("Five minutes before the slot.", "Cinco minutos antes do horário."), "".join("<li>%s</li>" % c for c in CHECK)))
+    o.append('<section id="script"><h2>%s</h2><p class="lead">%s</p>' % (b("The script", "O roteiro"), b("Nine steps. Copy the phrases from here; the store buttons give the same ones.", "Nove passos. Copie as frases daqui; os botões da loja dão as mesmas.")))
+    total = 0
+    for i, (t, tm, click, phrase, exp, say, rub, role) in enumerate(STEPS, 1):
+        m, s = tm.split(":"); total += int(m) * 60 + int(s)
+        o.append('<div class="step"><div class="hd"><span class="n">%d</span><h3>%s</h3><span class="tm">%s · %s</span></div><div class="bd">' % (i, t, tm, role))
+        o.append('<div class="cell"><span class="k">%s</span>%s%s</div>' % (b("Do", "Fazer"), click, ("<br>" + phrase) if phrase else ""))
+        o.append('<div class="cell"><span class="k">%s</span>%s</div>' % (b("Expect", "Esperado"), exp))
+        o.append('<div class="cell say"><span class="k">%s</span>%s</div>' % (b("Say to the panel", "Dizer à banca"), say))
+        o.append('<div class="cell"><span class="k">%s</span><span class="rb">%s</span></div></div></div>' % (b("Proves (rubric)", "Comprova (rubrica)"), rub))
+    o.append('<div class="note">%s</div></section>' % b("Total: about %d minutes." % round(total / 60), "Total: cerca de %d minutos." % round(total / 60)))
+    o.append('<section id="recovery"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
+        b("Recovery plan", "Plano de recuperação"), b("The demo is live by rule; this is how we adapt in front of the panel.", "A demo é ao vivo por regra; é assim que reagimos na frente da banca."),
+        b("If", "Se"), b("Then", "Então"), "".join("<tr><td><b>%s</b></td><td>%s</td></tr>" % r for r in RECOVERY)))
+    o.append('<section id="data"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
+        b("Demo data at hand", "Dados da demo à mão"), b("Fictional people and orders; emails use example.com.", "Pessoas e pedidos fictícios; os e-mails usam example.com."),
+        b("Order or code", "Pedido ou código"), "Email", b("Use", "Uso"), "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % r for r in DATA)))
+    o.append('</main><footer>%s</footer><script>%s</script></body></html>' % (b("Home Advisor · Demo runbook · Team 1 · fictional data", "Home Advisor · Roteiro da demo · Time 1 · dados fictícios"), HX.JS))
+    return "".join(o)
+
+
+if __name__ == "__main__":
+    open(OUT, "w").write(page().replace(" & ", " &amp; "))
+    print("wrote", OUT)
