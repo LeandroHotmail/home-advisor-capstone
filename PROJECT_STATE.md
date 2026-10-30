@@ -80,6 +80,9 @@ Router `agent_router` (start_agent) runs on **every** message and picks a flow:
 13. Always open the trace before changing the Script.
 14. `CustomApplication` at API 66.0 rejects `isNavAutomaticallyRenamed`; leave it out.
 15. The sandbox license rejects "View All" on Product2; `allowRead` is enough for the catalog. `Case.Is_Common_Inquiry__c` (formula) needs its own read field permission, or list views show it blank (PR #36).
+16. **`@utils.escalate` only transfers to Omni-Channel** when the Agent Script has a `connection messaging` block with `outbound_route_type: "OmniChannelFlow"` and `outbound_route_name: "flow://ApiName"` (the `flow://` prefix is mandatory; a plain API name fails silently — the agent sends the escalation message but the shopper stays in the bot).
+17. **Case auto-creation on handoff**: add `recordCreates` (Case) → `recordUpdates` (MessagingSession.CaseId) → `routeWork` in the Routing Flow. Put `faultConnector` on both data elements pointing to `routeWork` so a Case DML error never blocks the Omni-Channel transfer. Store the new Case Id with `assignRecordIdToReference` in a String variable.
+18. **The escalation subagent must tell the LLM to CALL the escalate tool.** Instructions that only say "tell them you are connecting them with a team member" make the LLM reply with text and skip the transfer entirely. The instruction must explicitly say `Call {!@actions.handoff_to_human} right away, in this same turn` — and suppress any surrounding message, since `connection messaging.escalation_message` already sends it automatically.
 
 ## 6. Decisions log
 
