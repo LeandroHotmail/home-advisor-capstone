@@ -1,0 +1,57 @@
+<template>
+    <div class="sf">
+        <div class="top"><div class="wrap"><div class="logo">HOME ADVISOR <span>STORE</span></div>
+            <nav class="menu"><a data-target="rooms" onclick={scrollTo}>Rooms</a><a data-target="brands" onclick={scrollTo}>Brands</a><a data-target="featured" onclick={scrollTo}>Featured</a><a data-target="showroom" onclick={scrollTo}>Showroom</a></nav>
+            <button class="btn small primary" data-prompt="Hi! I need help with my home" onclick={handleAsk}>Ask the Home Advisor</button></div></div>
+
+        <div class="hero"><div class="wrap">
+            <div>
+                <h1>Rooms that feel like you</h1>
+                <p>Three brands, one advisor. Tell us the room, your style and your budget, and the Home Advisor builds a set that fits, checks stock and tracks your order.</p>
+                <button class="btn primary" data-prompt="I want to furnish my living room" onclick={handleAsk}>Start with the Home Advisor</button>
+                <div class="chips">
+                    <template for:each={chips} for:item="c"><span key={c.label} class="chip" data-prompt={c.prompt} onclick={handleAsk}>{c.label}</span></template>
+                </div>
+            </div>
+            <img src={heroUrl} alt="Living room furnished with pieces from the three brands">
+        </div></div>
+
+        <section class="block" data-id="rooms"><div class="wrap">
+            <h2>Shop by room</h2><p class="lead">Pick a room and the advisor asks only what it needs: style and budget.</p>
+            <div class="grid g4">
+                <template for:each={rooms} for:item="r"><div key={r.key} class="card room" data-prompt={r.prompt} onclick={handleAsk}>
+                    <img src={r.url} alt={r.title}><div class="body"><h3>{r.title}</h3><p>{r.text}</p><p class="code">“{r.prompt}”</p></div></div></template>
+            </div>
+        </div></section>
+
+        <section class="block" data-id="brands" style="background:#FFFFFF"><div class="wrap">
+            <h2>Our brands</h2><p class="lead">Ask for one brand, or let the advisor mix them.</p>
+            <div class="grid g3">
+                <template for:each={brands} for:item="b"><div key={b.name} class="card">
+                    <img src={b.url} alt={b.name}><div class="body"><span class="brandtag">{b.style}</span><p>{b.text}</p>
+                    <div class="meta"><span></span><button class="btn small light" data-prompt={b.prompt} onclick={handleAsk}>Explore {b.name}</button></div></div></div></template>
+            </div>
+        </div></section>
+
+        <section class="block" data-id="featured"><div class="wrap">
+            <h2>Featured pieces</h2><p class="lead">Real items from our catalog. Ask the advisor about stock and delivery.</p>
+            <div class="grid g4">
+                <template for:each={products} for:item="p"><div key={p.code} class="card">
+                    <img src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
+                    <span class="code">{p.code}</span><span class={p.stockClass}>{p.stock}</span>
+                    <div class="meta"><span class="price">{p.price}</span><button class="btn small light" data-prompt={p.prompt} onclick={handleAsk}>Ask about it</button></div></div></div></template>
+            </div>
+        </div></section>
+
+        <section class="block show" data-id="showroom"><div class="wrap">
+            <img src={showroomUrl} alt="Home Advisor Store showroom">
+            <div><h2>Visit a showroom</h2><p class="lead">See the pieces in person. Store appointments with a design consultant are on our roadmap; today the Home Advisor answers 24/7 and hands you to a person when you need one.</p>
+            <button class="btn primary" data-prompt="I want to talk to a person" onclick={handleAsk}>Talk to our team</button></div>
+        </div></section>
+
+        <div class="foot"><div class="wrap"><span>Home Advisor Store · Nordhaus · Foundry &amp; Oak · Casa Lume</span><span>Fictional store and data for the Salesforce Capstone demo (Team 1).</span></div></div>
+
+        <template lwc:if={hint}><div class="hint"><span>The chat is opening. Type: <b>“{hint}”</b></span>
+            <button onclick={copyHint}>{copyLabel}</button><button class="x" onclick={closeHint} aria-label="Close">×</button></div></template>
+    </div>
+</template>
