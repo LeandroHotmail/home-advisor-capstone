@@ -1,6 +1,6 @@
 import os, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
-from tasks import TASKS as _T, AREAS
+from tasks import TASKS as _T, AREAS, PHASE, PHASES, MERGED
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import header as HX
 TASKS = sorted(_T, key=lambda t: int(t[0][1:]))
@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0 30px}
 
 JS = """function filt(k){document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});
 document.querySelectorAll('#tasks tbody tr').forEach(function(r){var s=r.dataset.s,p=r.dataset.p;
-r.style.display=(k==='all'||s===k||p===k)?'':'none'})}
+var f=r.dataset.f;r.style.display=(k==='all'||s===k||p===k||f===k)?'':'none'})}
 """
 
 def page():
@@ -110,7 +110,7 @@ def page():
         "This table is a snapshot of " + SNAP + ". The live list, with owner, due date and status, is in GitHub Issues and the GitHub Project board. Update there; this page is refreshed by PR.",
         "Esta tabela é um retrato de " + SNAP_PT + ". A lista viva, com responsável, prazo e status, fica nas Issues e no quadro do GitHub Project. Atualize lá; esta página é atualizada por PR.")))
     out.append('<div class="filters">')
-    for k, e, p in [("all", "All", "Todas"), ("To do", "To do", "A fazer"), ("Done", "Done", "Feitas"), ("High", "High priority", "Prioridade alta")]:
+    for k, e, p in [("all", "All", "Todas"), ("Before onsite", "Before onsite", "Antes do onsite"), ("Onsite", "Onsite", "Onsite"), ("To do", "To do", "A fazer"), ("Done", "Done", "Feitas"), ("High", "High priority", "Prioridade alta")]:
         out.append('<button data-k="%s" class="%s" onclick="filt(\'%s\')">%s</button>' % (k, "on" if k == "all" else "", k, b(e, p)))
     out.append('</div>')
     rows = []
@@ -118,10 +118,14 @@ def page():
         cls, se, sp = STATUS[st]
         ae, ap = AREAS[area]
         ppt, pcls = PRIO[pr]
-        rows.append(('<tr data-s="%s" data-p="%s"><td><b>%s</b></td><td>%s<br><span class="mut">%s</span></td><td>%s</td><td><span class="bd %s">%s</span></td><td>%s</td><td class="mut">%s</td><td><span class="bd %s">%s</span></td></tr>'
-                     % (st, pr, tid, b(te, tp), b(de, dp), b(ae, ap), pcls, b(pr, ppt), owner if owner not in ("TBD", "Team") else b(owner if owner == "Team" else "to assign", "Time" if owner == "Team" else "a definir"), b("not set", "a definir"), cls, b(se, sp))))
+        ph = PHASE.get(tid, "")
+        phl = b(*PHASES[ph]) if ph else "—"
+        rows.append(('<tr data-s="%s" data-p="%s" data-f="%s"><td><b>%s</b></td><td>%s<br><span class="mut">%s</span></td><td>%s</td><td>%s</td><td><span class="bd %s">%s</span></td><td>%s</td><td><span class="bd %s">%s</span></td></tr>'
+                     % (st, pr, ph, tid, b(te, tp), b(de, dp), phl, b(ae, ap), pcls, b(pr, ppt), owner if owner not in ("TBD", "Team") else b(owner if owner == "Team" else "to assign", "Time" if owner == "Team" else "a definir"), cls, b(se, sp))))
     out.append("<div class='tw'><table><thead><tr><th>ID</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th>Status</th></tr></thead><tbody>%s</tbody></table></div>"
-               % (b("Task and done when", "Tarefa e critério de pronto"), b("Area", "Área"), b("Priority", "Prioridade"), b("Owner", "Responsável"), b("Due", "Prazo"), "".join(rows)))
+               % (b("Task and done when", "Tarefa e critério de pronto"), b("Phase", "Fase"), b("Area", "Área"), b("Priority", "Prioridade"), b("Owner", "Responsável"), "".join(rows)))
+    out.append('<p class="mut">%s</p>' % b("Merged on 2026-10-30 to keep the list short: " + ", ".join("%s into %s" % (a, z) for a, z in MERGED.items()) + ". Owners are assigned in Seattle.",
+                                          "Unificadas em 30/10/2026 para enxugar a lista: " + ", ".join("%s no %s" % (a, z) for a, z in MERGED.items()) + ". Os responsáveis são definidos em Seattle."))
     out.append('</section>')
 
     # Materials (only what the team uses to run the project)
@@ -154,9 +158,9 @@ def page():
      ("1", b("Use case", "Caso de uso"), '<span class="bd part">2-3</span>', b("Job story, personas, official KPIs, Williams Sonoma and Lennar context.", "Job story, personas, KPIs oficiais, contexto Williams Sonoma e Lennar."), b("Quantified ROI; journey map; market context.", "ROI quantificado; jornada do cliente; contexto de mercado."), "T03, T14, T20"),
      ("2", b("Solution design", "Desenho da solução"), '<span class="bd ok">3</span>', b("Working Agent Script agent, architecture, agentic patterns; live on web chat with Omni-Channel handoff (a Level 4 item).", "Agente em Agent Script funcionando, arquitetura, padrões agênticos; no ar no chat do site com handoff Omni-Channel (item do Nível 4)."), b("Data 360 explained in the roadmap; production scalability of the mock API.", "Data 360 explicado no roadmap; escalabilidade da API mock em produção."), "T05, T07"),
      ("3", b("Testing", "Testes"), '<span class="bd part">2-3</span>', b("Apex 7/7; 20 multi-turn Preview scenarios; 140-case suite covering functional, edge, guardrail, adversarial, regression, bias and perturbation.", "Apex 7/7; 20 cenários multi-turno no Preview; suíte de 140 casos com funcional, borda, guardrail, adversarial, regressão, bias e perturbação."), b("Run the suite; golden set.", "Rodar a suíte; conjunto de referência."), "T08, T09, T10, T19"),
-     ("4", b("Security", "Segurança"), '<span class="bd ok">3</span>', b("Permission set, user-mode SOQL, identity re-checked in Apex, Trust Layer, injection and data-extraction tests.", "Permission set, SOQL em modo de usuário, identidade conferida no Apex, Trust Layer, testes de injeção e extração de dados."), b("Explain Trust Layer input/output filtering live; API security assessment for Level 4.", "Explicar ao vivo o filtro de entrada e saída do Trust Layer; avaliação de segurança da API para o Nível 4."), "T05, T17"),
+     ("4", b("Security", "Segurança"), '<span class="bd ok">3</span>', b("Permission set, user-mode SOQL, identity re-checked in Apex, Trust Layer, injection and data-extraction tests.", "Permission set, SOQL em modo de usuário, identidade conferida no Apex, Trust Layer, testes de injeção e extração de dados."), b("Explain Trust Layer input/output filtering live; API security assessment for Level 4.", "Explicar ao vivo o filtro de entrada e saída do Trust Layer; avaliação de segurança da API para o Nível 4."), "T05, T18"),
      ("5", b("Business impact", "Impacto de negócio"), '<span class="bd part">2</span>', b("KPI journey at 3, 6, 12 months with savings estimate; roadmap draft.", "Jornada de KPIs em 3, 6 e 12 meses com estimativa de economia; rascunho de roadmap."), b("Business Value Statement, consumption model, deployment plan, performance tracking.", "Business Value Statement, modelo de consumo, plano de deploy, acompanhamento de performance."), "T03, T04, T05, T06, T14"),
-     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V7 (official template, Salesforce logo) and technical deck V7 ready; guide V7.", "Build Brief V7 (template oficial, logo da Salesforce) e deck técnico V7 prontos; guia V7."), b("Roles, final deck on the template, Q&A prep, live rehearsal.", "Papéis, deck final no template, preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T17, T18"),
+     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V7 (official template, Salesforce logo) and technical deck V7 ready; guide V7.", "Build Brief V7 (template oficial, logo da Salesforce) e deck técnico V7 prontos; guia V7."), b("Roles, final deck on the template, Q&A prep, live rehearsal.", "Papéis, deck final no template, preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T18"),
     ]
     out.append('<section id="rubric"><h2>%s</h2><p class="mut">%s</p>' % (b("Rubric checklist", "Checklist da rubrica"), b("Level is our own estimate, not the panel's. Target: Level 3 in every area.", "O nível é a nossa estimativa, não a da banca. Meta: Nível 3 em todas as áreas.")))
     out.append(table(["#", b("Area", "Área"), b("Now", "Hoje"), b("Evidence", "Evidência"), b("Missing for Level 3+", "Falta para o Nível 3+"), b("Tasks", "Tarefas")], rub))
