@@ -2,6 +2,9 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svgart as A
+import kpi_section as KS
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import header as HX
 
 ROOT = os.environ.get("CAPSTONE_ROOT", "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/")
 OUT = ROOT + "Home_Advisor_Capstone_Use_Case.html"
@@ -177,15 +180,12 @@ def scene_html(fn, title, who, chat, behind, chips):
 
 def page():
     o = []
-    o.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Capstone Use Case</title><style>%s</style></head><body class="lang-pt">' % CSS)
-    o.append('<header><div class="in"><div><span class="badge">Capstone · Team 1</span><h1>%s</h1><p>%s</p></div>'
-             '<div class="lang"><button data-l="pt" onclick="setLang(\'pt\')">PT</button><button data-l="en" onclick="setLang(\'en\')">EN</button></div></div></header>' % (
-        b("Home Advisor: the Capstone challenge", "Home Advisor: o desafio do Capstone"),
-        b("Home Furnishing Retailer · Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa",
-          "Home Furnishing Retailer · Time 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa")))
+    o.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Capstone Use Case</title><style>%s</style></head><body class="lang-en">' % (CSS + KS.CSS + HX.CSS))
+    o.append(HX.html("Use case", "Caso de uso", "Home Advisor: the Capstone challenge", "Home Advisor: o desafio do Capstone",
+                     "Home Furnishing Retailer · Seattle Capstone · use case, scenes and KPIs", "Home Furnishing Retailer · Capstone Seattle · caso de uso, cenas e KPIs"))
     navs = [("challenge", "The challenge", "O desafio"), ("rules", "Rules", "Regras"), ("case", "Official use case", "Caso de uso oficial"),
             ("people", "Who it serves", "Quem atende"), ("scenes", "The case in pictures", "O caso em desenhos"), ("journey", "Today vs tomorrow", "Hoje × amanhã"),
-            ("how", "How it works", "Como funciona"), ("fit", "How we meet the case", "Como atendemos o caso"), ("open", "What is still open", "O que falta")]
+            ("how", "How it works", "Como funciona"), ("fit", "How we meet the case", "Como atendemos o caso"), ("kpis", "KPIs: 3, 6, 12 months", "KPIs: 3, 6, 12 meses"), ("open", "What is still open", "O que falta")]
     o.append("<nav>%s</nav><main>" % "".join('<a href="#%s">%s</a>' % (i, b(e, p)) for i, e, p in navs))
 
     # 1 challenge
@@ -283,28 +283,30 @@ def page():
         (b("Multi-brand", "Multimarca"), b("Three fictional brands; brand filter; scene 7.", "Três marcas fictícias; filtro por marca; cena 7."), OK),
         (b("Deflect 20% of common inquiries", "Desviar 20% das solicitações comuns"), b("75% of historical cases are common questions the agent answers; the real measure comes after go-live.", "75% dos cases históricos são perguntas comuns que o agente responde; a medida real vem depois do go-live."), PART),
         (b("90% accuracy", "90% de precisão"), b("19 of 20 conversations passed by hand; 6 of 6 answers in the first automated run; full run of 140 tests next.", "19 de 20 conversas aprovadas à mão; 6 de 6 respostas na primeira rodada automática; rodada completa de 140 testes a seguir."), PART),
-        (b("Session context 30+ minutes", "Contexto de sessão de 30+ minutos"), b("Context is kept across topics (scene 8); the 30-minute timeout is set when we publish the web chat.", "O contexto se mantém entre assuntos (cena 8); o timeout de 30 minutos é configurado ao publicar o chat do site."), PART),
+        (b("Session context 30+ minutes", "Contexto de sessão de 30+ minutos"), b("Context is kept across topics (scene 8); the web chat (Enhanced Chat on the store site) keeps the session open well beyond 30 minutes.", "O contexto se mantém entre assuntos (cena 8); o chat do site (Enhanced Chat) mantém a sessão aberta bem além de 30 minutos."), OK),
+        (b("Web chat and human handoff", "Chat no site e transferência para humano"), b("Live on the store site; a handoff creates a Case, goes to the team queue and the rep sees the whole conversation (tested 2026-10-29).", "No ar no site da loja; o handoff cria um caso, vai para a fila do time e o atendente vê a conversa inteira (testado em 29/10/2026)."), OK),
         (b("Fast answers (Lennar lesson)", "Respostas rápidas (lição da Lennar)"), b("2 to 4 seconds for most answers; about 9 seconds for a full room bundle (Lennar had 12 to 20).", "2 a 4 segundos na maioria das respostas; cerca de 9 segundos para um conjunto completo (a Lennar tinha 12 a 20)."), PART),
         (b("Long-term Personal Design Consultant", "Personal Design Consultant no longo prazo"), b("Roadmap: appointments, returns, split delivery, personal design, web + app + voice.", "Roadmap: agendamento, devoluções, entrega dividida, design personalizado, web + app + voz."), PART),
-        (b("Revenue and cost outcome", "Resultado de receita e custo"), b("Business Value Statement with ROI still to write.", "Business Value Statement com ROI ainda a escrever."), GAP),
+        (b("Revenue and cost outcome", "Resultado de receita e custo"), b("KPI targets at 3, 6 and 12 months and the savings estimate are below; the Business Value Statement with consumption cost is still to write.", "As metas de KPI em 3, 6 e 12 meses e a estimativa de economia estão abaixo; o Business Value Statement com o custo de consumo ainda falta escrever."), PART),
     ]
     o.append('<section id="fit"><h2>%s</h2><p class="lead">%s</p>%s</section>' % (b("How our solution meets the case", "Como a nossa solução atende o caso"),
              b("Requirement by requirement, from the official text.", "Requisito por requisito, a partir do texto oficial."),
              table([b("Requirement", "Requisito"), b("How the Home Advisor does it", "Como o Home Advisor faz"), "Status"], fit)))
+    o.append(KS.section(b))
 
     # 9 open
     o.append('<section id="open"><h2>%s</h2><div class="grid g3">' % b("What is still open", "O que ainda falta"))
-    for t, d in [(b("Business value", "Valor de negócio"), b("Business Value Statement with ROI, consumption model and deployment plan.", "Business Value Statement com ROI, modelo de consumo e plano de deploy.")),
+    for t, d in [(b("Business value", "Valor de negócio"), b("Business Value Statement built on the KPIs above, consumption model (Flex Credits) and deployment plan.", "Business Value Statement a partir dos KPIs acima, modelo de consumo (Flex Credits) e plano de deploy.")),
                  (b("Proof", "Comprovação"), b("Full automated test run, accuracy on a 30-question golden set, latency target.", "Rodada completa de testes automáticos, precisão num conjunto de 30 perguntas, meta de latência.")),
-                 (b("Real channel", "Canal real"), b("Publish the chat on a website (Experience Cloud) with handoff to a team queue and the 30-minute session.", "Publicar o chat num site (Experience Cloud) com transferência para uma fila e sessão de 30 minutos.")),
+                 (b("Store site", "Site da loja"), b("The chat and handoff work; next, a storefront with product and store images for the demo.", "O chat e o handoff funcionam; falta a vitrine com imagens dos produtos e da loja para a demo.")),
                  (b("Presentation", "Apresentação"), b("Equal parts for the four of us, final deck on the Capstone template, live rehearsals.", "Partes iguais para nós quatro, deck final no template do Capstone, ensaios ao vivo.")),
-                 (b("Technical detail", "Detalhe técnico"), b('Architecture, deploy, tests and source code: <a href="Home_Advisor_Capstone_Guide_V6_PT.html" target="_blank" rel="noopener">guide (PT)</a> · <a href="Home_Advisor_Capstone_Guide_V6_EN.html" target="_blank" rel="noopener">guide (EN)</a>.',
-                                                                 'Arquitetura, deploy, testes e código: <a href="Home_Advisor_Capstone_Guide_V6_PT.html" target="_blank" rel="noopener">guia (PT)</a> · <a href="Home_Advisor_Capstone_Guide_V6_EN.html" target="_blank" rel="noopener">guia (EN)</a>.')),
+                 (b("Technical detail", "Detalhe técnico"), b('Architecture, web chat and handoff, tests and source code: <a href="Home_Advisor_Capstone_Guide_V7.html#lang=en" target="_blank" rel="noopener">technical guide V7</a>.',
+                                                                 'Arquitetura, chat e handoff, testes e código: <a href="Home_Advisor_Capstone_Guide_V7.html" target="_blank" rel="noopener">guia técnico V7</a>.')),
                  (b("Tasks and status", "Tarefas e status"), b('Owners, due dates and progress: <a href="index.html" target="_blank" rel="noopener">Project Hub</a> · <a href="https://github.com/users/LeandroHotmail/projects/1" target="_blank" rel="noopener">GitHub board</a>.',
                                                               'Responsáveis, prazos e andamento: <a href="index.html" target="_blank" rel="noopener">Project Hub</a> · <a href="https://github.com/users/LeandroHotmail/projects/1" target="_blank" rel="noopener">quadro no GitHub</a>.'))]:
         o.append('<div class="card"><h4>%s</h4><p>%s</p></div>' % (t, d))
     o.append('</div></section>')
-    o.append('</main><footer>%s</footer><script>%s</script></body></html>' % (b("Home Advisor · Capstone use case · Team 1 · updated 2026-10-29 · fictional data", "Home Advisor · Caso de uso do Capstone · Time 1 · atualizado em 29/10/2026 · dados fictícios"), JS))
+    o.append('</main><footer>%s</footer><script>%s</script></body></html>' % (b("Home Advisor · Capstone use case · Team 1 · updated 2026-10-30 · fictional data", "Home Advisor · Caso de uso do Capstone · Time 1 · atualizado em 30/10/2026 · dados fictícios"), HX.JS))
     return "".join(o)
 
 
