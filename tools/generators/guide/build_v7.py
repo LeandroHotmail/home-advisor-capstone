@@ -167,7 +167,10 @@ def rep(h, a, b, what):
 
 def one(lang):
     t = T[lang]
-    h = open(ROOT + "Home_Advisor_Capstone_Guide_V6_%s.html" % lang.upper()).read()
+    src = ROOT + "Home_Advisor_Capstone_Guide_V6_%s.html" % lang.upper()
+    if not os.path.exists(src):  # archived after V7
+        src = ROOT + "05 Previous Versions/Home_Advisor_Capstone_Guide_V6_%s.html" % lang.upper()
+    h = open(src).read()
     head = h[:h.index("<body")]
     body = h[h.index("<body>") + 6:h.rindex("</body>")]
     body = re.sub(r'<div class="note info"><b>(Version|Versão) V6\.</b>.*?</div>', lambda m: t["overview"], body, count=1, flags=re.S)
@@ -189,6 +192,11 @@ def one(lang):
     body = body[:s] + CONFIG_SESSION[lang] + CONFIG_ESC[lang] + body[e:]
     body = body.replace("16. Configuration in the org: prompt template, session, escalation", "16. Configuration in the org: prompt template, web chat, handoff")
     body = body.replace("16. Configuração na org: prompt template, sessão, escalonamento", "16. Configuração na org: prompt template, chat no site, handoff")
+    # demo section points to the runbook (single source for the live script)
+    note = ('<div class="note info"><b>V7:</b> the live script on the store site is in the <a href="Home_Advisor_Demo_Runbook.html#lang=en" target="_blank" rel="noopener">demo runbook</a> (roles, checklist, phrases, recovery). The Preview script below stays as a reference.</div>'
+            if lang == "en" else '<div class="note info"><b>V7:</b> o roteiro ao vivo no site da loja está no <a href="Home_Advisor_Demo_Runbook.html#lang=pt" target="_blank" rel="noopener">roteiro da demo</a> (papéis, checklist, frases, recuperação). O roteiro do Preview abaixo fica como referência.</div>')
+    i = body.index('<section id="demo"'); j = body.index("</h2>", i) + 5
+    body = body[:j] + note + body[j:]
     # KPIs + Data 360 after roadmap
     b1 = (lambda en, pt: en) if lang == "en" else (lambda en, pt: pt)
     kp = KS.section(b1)

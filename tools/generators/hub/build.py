@@ -132,6 +132,7 @@ def page():
     mats = [
      ("Start", "Comece", "Home_Advisor_Capstone_Use_Case.html", "Use case, rules and KPIs", "Caso de uso, regras e KPIs", "The challenge, the official case, the scenes and the 3, 6, 12-month KPIs", "O desafio, o caso oficial, as cenas e os KPIs de 3, 6 e 12 meses"),
      ("State", "Estado", "PROJECT_STATE.md", "Project state (read first)", "Estado do projeto (leia primeiro)", "Decisions, lessons, where things live, next steps", "Decisões, lições, onde fica cada coisa, próximos passos"),
+     ("Demo", "Demo", "Home_Advisor_Demo_Runbook.html", "Live demo runbook", "Roteiro da demo ao vivo", "Roles, checklist, 9 steps with phrases, recovery plan, demo data", "Papéis, checklist, 9 passos com frases, plano de recuperação, dados da demo"),
      ("Deck", "Deck", "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx", "Technical Solution V7", "Solução Técnica V7", "Architecture, tests, KPI journey, demo flow", "Arquitetura, testes, jornada de KPIs, roteiro da demo"),
      ("Deck", "Deck", "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx", "Build Brief V7", "Build Brief V7", "Day 1 peer review (official template)", "Revisão com pares no Day 1 (template oficial)"),
      ("Tests", "Testes", "04 SFDX Project/tests/home_advisor_testing_center_v6.csv", "Testing Center suite", "Suíte do Testing Center", "140 cases to run (T09)", "140 casos para rodar (T09)"),
