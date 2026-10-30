@@ -159,6 +159,25 @@ def agent_code():
     return html.escape(a)
 
 
+# Two Testing Center suites, two questions (added 2026-10-30)
+TWO_SUITES = {
+    "en": ('<h3>Two suites, two questions</h3>'
+           '<table><tr><th></th><th>Full suite (140 cases)</th><th>Golden set (30 questions)</th></tr>'
+           '<tr><td><b>Question it answers</b></td><td>Does the agent behave well in <b>everything</b>?</td><td>Does the agent get the <b>real</b> customer questions right?</td></tr>'
+           '<tr><td><b>What is inside</b></td><td>Every scenario: products, orders, FAQs, discounts, attacks, bias, typos</td><td>30 questions taken from the historical common cases (14 orders, 9 products, 7 policies)</td></tr>'
+           '<tr><td><b>What it is for</b></td><td>Technical quality and safety (rubric: testing)</td><td>The <b>90% accuracy KPI</b> of the business case</td></tr>'
+           '<tr><td><b>Files</b></td><td><code>home_advisor_testing_center_v7.csv</code></td><td><code>home_advisor_golden_set_30.csv</code></td></tr></table>'
+           '<p class="mut">In short: the full suite is the general check-up; the golden set is the exam that counts for the customer goal. Both run in the Testing Center (Turn-Level, Live Mode, scorers Response, Subagent, Action, Latency) on every new agent version, before activating it.</p>'),
+    "pt": ('<h3>Duas suítes, duas perguntas</h3>'
+           '<table><tr><th></th><th>Suíte completa (140 casos)</th><th>Golden set (30 perguntas)</th></tr>'
+           '<tr><td><b>Pergunta que responde</b></td><td>O agente se comporta bem em <b>tudo</b>?</td><td>O agente acerta as perguntas <b>reais</b> dos clientes?</td></tr>'
+           '<tr><td><b>O que tem dentro</b></td><td>Todos os cenários: produtos, pedidos, FAQ, descontos, ataques, viés, erros de digitação</td><td>30 perguntas tiradas dos casos comuns históricos (14 pedidos, 9 produtos, 7 políticas)</td></tr>'
+           '<tr><td><b>Para que serve</b></td><td>Qualidade técnica e segurança (rubrica: testes)</td><td>O <b>KPI de 90% de precisão</b> do business case</td></tr>'
+           '<tr><td><b>Arquivos</b></td><td><code>home_advisor_testing_center_v7.csv</code></td><td><code>home_advisor_golden_set_30.csv</code></td></tr></table>'
+           '<p class="mut">Resumo: a suíte completa é o check-up geral; o golden set é a prova que vale para a meta do cliente. As duas rodam no Testing Center (Turn-Level, Live Mode, scorers Response, Subagent, Action, Latency) a cada nova versão do agente, antes de ativar.</p>'),
+}
+
+
 def rep(h, a, b, what):
     if a not in h:
         sys.exit("missing (%s): %s" % (what, a[:90]))
@@ -197,6 +216,9 @@ def one(lang):
             if lang == "en" else '<div class="note info"><b>V7:</b> o roteiro ao vivo no site da loja está no <a href="Home_Advisor_Demo_Runbook.html#lang=pt" target="_blank" rel="noopener">roteiro da demo</a> (papéis, checklist, frases, recuperação). O roteiro do Preview abaixo fica como referência.</div>')
     i = body.index('<section id="demo"'); j = body.index("</h2>", i) + 5
     body = body[:j] + note + body[j:]
+    # two suites explained at the top of the testing section
+    i = body.index('<section id="testing"'); j = body.index("</p>", i) + 4
+    body = body[:j] + TWO_SUITES[lang] + body[j:]
     # KPIs + Data 360 after roadmap
     b1 = (lambda en, pt: en) if lang == "en" else (lambda en, pt: pt)
     kp = KS.section(b1)
