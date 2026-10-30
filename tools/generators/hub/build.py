@@ -1,6 +1,8 @@
 import os, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from tasks import TASKS as _T, AREAS
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import header as HX
 TASKS = sorted(_T, key=lambda t: int(t[0][1:]))
 
 ROOT = "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/"
@@ -18,7 +20,7 @@ def href(p):
 
 # Google Drive links for the decks: paste the "Copy link" URL of each file here, then rebuild.
 DRIVE = {
-    "01 Build Brief/Build Brief - Team 1 Home Advisor V6.pptx": "",
+    "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx": "",
     "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx": "",
 }
 
@@ -75,24 +77,17 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 0 30px}
 @media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr}}
 """
 
-JS = """
-function setLang(l){document.body.className='lang-'+l;document.documentElement.lang=(l==='pt'?'pt-BR':'en');
-document.querySelectorAll('.lang button').forEach(function(x){x.classList.toggle('on',x.dataset.l===l)});
-try{history.replaceState(null,'','#lang='+l)}catch(e){}}
-function filt(k){document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});
+JS = """function filt(k){document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x.dataset.k===k)});
 document.querySelectorAll('#tasks tbody tr').forEach(function(r){var s=r.dataset.s,p=r.dataset.p;
 r.style.display=(k==='all'||s===k||p===k)?'':'none'})}
-setLang(location.hash.indexOf('lang=en')>-1?'en':'pt');
 """
 
 def page():
     done = sum(1 for t in TASKS if t[4] == "Done")
     out = []
-    out.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor Capstone: Project Hub</title><style>%s</style></head><body class="lang-pt">' % CSS)
-    out.append('<header><div class="in"><div><span class="badge">Project Hub · Team 1</span><h1>Home Advisor: %s</h1><p>%s</p></div>'
-               '<div class="lang"><button data-l="pt" onclick="setLang(\'pt\')">PT</button><button data-l="en" onclick="setLang(\'en\')">EN</button></div></div></header>'
-               % (b("Capstone Project Hub", "Central do Projeto Capstone"),
-                  b("Home Furnishing Retailer · Seattle Capstone · status snapshot " + SNAP, "Home Furnishing Retailer · Capstone Seattle · retrato do status em " + SNAP_PT)))
+    out.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor Capstone: Project Hub</title><style>%s</style></head><body class="lang-en">' % (CSS + HX.CSS))
+    out.append(HX.html("Project Hub", "Central do projeto", "Home Advisor: Capstone Project Hub", "Home Advisor: Central do Projeto Capstone",
+                       "Home Furnishing Retailer · Seattle Capstone · status snapshot", "Home Furnishing Retailer · Capstone Seattle · retrato do status"))
     navs = [("status", "Status", "Status"), ("tasks", "Tasks", "Tarefas"), ("materials", "Materials", "Materiais"),
             ("rubric", "Rubric", "Rubrica"), ("agenda", "Presentation", "Apresentação"),
             ("timeline", "Timeline", "Cronograma"), ("team", "Team and workflow", "Time e fluxo")]
@@ -134,7 +129,7 @@ def page():
      ("Start", "Comece", "Home_Advisor_Capstone_Use_Case.html", "Use case, rules and KPIs", "Caso de uso, regras e KPIs", "The challenge, the official case, the scenes and the 3, 6, 12-month KPIs", "O desafio, o caso oficial, as cenas e os KPIs de 3, 6 e 12 meses"),
      ("State", "Estado", "PROJECT_STATE.md", "Project state (read first)", "Estado do projeto (leia primeiro)", "Decisions, lessons, where things live, next steps", "Decisões, lições, onde fica cada coisa, próximos passos"),
      ("Deck", "Deck", "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx", "Technical Solution V7", "Solução Técnica V7", "Architecture, tests, KPI journey, demo flow", "Arquitetura, testes, jornada de KPIs, roteiro da demo"),
-     ("Deck", "Deck", "01 Build Brief/Build Brief - Team 1 Home Advisor V6.pptx", "Build Brief V6", "Build Brief V6", "Day 1 peer review", "Revisão com pares no Day 1"),
+     ("Deck", "Deck", "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx", "Build Brief V7", "Build Brief V7", "Day 1 peer review (official template)", "Revisão com pares no Day 1 (template oficial)"),
      ("Tests", "Testes", "04 SFDX Project/tests/home_advisor_testing_center_v6.csv", "Testing Center suite", "Suíte do Testing Center", "140 cases to run (T09)", "140 casos para rodar (T09)"),
     ]
     out.append('<section id="materials"><h2>%s</h2><p class="mut">%s</p><div class="grid g3">' % (b("Project materials", "Materiais do projeto"), b(
@@ -145,9 +140,9 @@ def page():
         tag = {"": b("local file", "arquivo local"), "GitHub": "GitHub", "Google Drive": "Google Drive",
                "pending": b("GitHub download", "download no GitHub")}[where]
         out.append('<a class="card" href="%s" target="_blank" rel="noopener"><div class="kind">%s · %s</div><h4>%s</h4><p>%s</p></a>' % (u, b(ke, kp), tag, b(te, tp), b(de, dp)))
-    out.append('<div class="card"><div class="kind">%s</div><h4>%s</h4><p><a href="%s" target="_blank" rel="noopener">PT</a> · <a href="%s" target="_blank" rel="noopener">EN</a></p><p class="mut">%s</p></div>' % (
-        b("Guide · local file", "Guia · arquivo local"), b("Technical guide V6", "Guia técnico V6"), href("Home_Advisor_Capstone_Guide_V6_PT.html"), href("Home_Advisor_Capstone_Guide_V6_EN.html"),
-        b("Design, deploy, tests, Agent Script", "Desenho, deploy, testes, Agent Script")))
+    mats_guide = ("Guide", "Guia", "Home_Advisor_Capstone_Guide_V7.html", "Technical guide V7 (PT/EN)", "Guia técnico V7 (PT/EN)", "Design, web chat and handoff, tests, Agent Script, troubleshooting", "Desenho, chat e handoff, testes, Agent Script, troubleshooting")
+    ke, kp, p, te, tp, de, dp = mats_guide
+    out.append('<a class="card" href="%s" target="_blank" rel="noopener"><div class="kind">%s · %s</div><h4>%s</h4><p>%s</p></a>' % (href(p), b(ke, kp), b("local file", "arquivo local"), b(te, tp), b(de, dp)))
     out.append('</div><h3>%s</h3><div class="grid g4">' % b("Live demo and GitHub", "Demo ao vivo e GitHub"))
     for u, ke, kp, te, tp in [(SITE, "Demo", "Demo", "Store site (incognito)", "Site da loja (anônima)"), (CONSOLE, "Demo", "Demo", "Home Advisor Console (Omni-Channel)", "Home Advisor Console (Omni-Channel)"),
                               ("https://github.com/users/LeandroHotmail/projects/1", "GitHub", "GitHub", "Task board", "Quadro de tarefas"), (REPO + "/pulls", "GitHub", "GitHub", "Pull requests", "Pull requests")]:
@@ -161,7 +156,7 @@ def page():
      ("3", b("Testing", "Testes"), '<span class="bd part">2-3</span>', b("Apex 7/7; 20 multi-turn Preview scenarios; 140-case suite covering functional, edge, guardrail, adversarial, regression, bias and perturbation.", "Apex 7/7; 20 cenários multi-turno no Preview; suíte de 140 casos com funcional, borda, guardrail, adversarial, regressão, bias e perturbação."), b("Run the suite; golden set.", "Rodar a suíte; conjunto de referência."), "T08, T09, T10, T19"),
      ("4", b("Security", "Segurança"), '<span class="bd ok">3</span>', b("Permission set, user-mode SOQL, identity re-checked in Apex, Trust Layer, injection and data-extraction tests.", "Permission set, SOQL em modo de usuário, identidade conferida no Apex, Trust Layer, testes de injeção e extração de dados."), b("Explain Trust Layer input/output filtering live; API security assessment for Level 4.", "Explicar ao vivo o filtro de entrada e saída do Trust Layer; avaliação de segurança da API para o Nível 4."), "T05, T17"),
      ("5", b("Business impact", "Impacto de negócio"), '<span class="bd part">2</span>', b("KPI journey at 3, 6, 12 months with savings estimate; roadmap draft.", "Jornada de KPIs em 3, 6 e 12 meses com estimativa de economia; rascunho de roadmap."), b("Business Value Statement, consumption model, deployment plan, performance tracking.", "Business Value Statement, modelo de consumo, plano de deploy, acompanhamento de performance."), "T03, T04, T05, T06, T14"),
-     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V6 and technical deck V7 ready.", "Build Brief V6 e deck técnico V7 prontos."), b("Roles, final deck on the template, Q&A prep, live rehearsal.", "Papéis, deck final no template, preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T17, T18"),
+     ("6", b("Presentation", "Apresentação"), '<span class="bd todo">—</span>', b("Build Brief V7 (official template, Salesforce logo) and technical deck V7 ready; guide V7.", "Build Brief V7 (template oficial, logo da Salesforce) e deck técnico V7 prontos; guia V7."), b("Roles, final deck on the template, Q&A prep, live rehearsal.", "Papéis, deck final no template, preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T17, T18"),
     ]
     out.append('<section id="rubric"><h2>%s</h2><p class="mut">%s</p>' % (b("Rubric checklist", "Checklist da rubrica"), b("Level is our own estimate, not the panel's. Target: Level 3 in every area.", "O nível é a nossa estimativa, não a da banca. Meta: Nível 3 em todas as áreas.")))
     out.append(table(["#", b("Area", "Área"), b("Now", "Hoje"), b("Evidence", "Evidência"), b("Missing for Level 3+", "Falta para o Nível 3+"), b("Tasks", "Tarefas")], rub))
@@ -205,7 +200,7 @@ def page():
         b("Create a branch, commit, push and open a PR that says <code>Closes #N</code>.", "Crie uma branch, faça commit e push e abra um PR com <code>Closes #N</code>."),
         b("Leandro reviews and approves every merge; never push to <code>main</code>.", "O Leandro revisa e aprova todo merge; nunca dê push na <code>main</code>."),
         b("Never commit passwords, tokens, auth URLs, sandbox usernames or real customer data.", "Nunca commite senhas, tokens, URLs de autenticação, usernames de sandbox ou dados reais de clientes.")))
-    out.append('</main><footer>Home Advisor · Capstone Project Hub · %s</footer><script>%s</script></body></html>' % (SNAP, JS))
+    out.append('</main><footer>Home Advisor · Capstone Project Hub · %s</footer><script>%s</script></body></html>' % (SNAP, JS + HX.JS))
     return "".join(out)
 
 

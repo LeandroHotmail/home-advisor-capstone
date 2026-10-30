@@ -3,6 +3,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svgart as A
 import kpi_section as KS
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import header as HX
 
 ROOT = os.environ.get("CAPSTONE_ROOT", "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/")
 OUT = ROOT + "Home_Advisor_Capstone_Use_Case.html"
@@ -178,12 +180,9 @@ def scene_html(fn, title, who, chat, behind, chips):
 
 def page():
     o = []
-    o.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Capstone Use Case</title><style>%s</style></head><body class="lang-pt">' % (CSS + KS.CSS))
-    o.append('<header><div class="in"><div><span class="badge">Capstone · Team 1</span><h1>%s</h1><p>%s</p></div>'
-             '<div class="lang"><button data-l="pt" onclick="setLang(\'pt\')">PT</button><button data-l="en" onclick="setLang(\'en\')">EN</button></div></div></header>' % (
-        b("Home Advisor: the Capstone challenge", "Home Advisor: o desafio do Capstone"),
-        b("Home Furnishing Retailer · Team 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa",
-          "Home Furnishing Retailer · Time 1: Leandro de Carvalho, Danusio Guimarães Filho, Gabriel dos Santos, Cael Tarifa")))
+    o.append('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Capstone Use Case</title><style>%s</style></head><body class="lang-en">' % (CSS + KS.CSS + HX.CSS))
+    o.append(HX.html("Use case", "Caso de uso", "Home Advisor: the Capstone challenge", "Home Advisor: o desafio do Capstone",
+                     "Home Furnishing Retailer · Seattle Capstone · use case, scenes and KPIs", "Home Furnishing Retailer · Capstone Seattle · caso de uso, cenas e KPIs"))
     navs = [("challenge", "The challenge", "O desafio"), ("rules", "Rules", "Regras"), ("case", "Official use case", "Caso de uso oficial"),
             ("people", "Who it serves", "Quem atende"), ("scenes", "The case in pictures", "O caso em desenhos"), ("journey", "Today vs tomorrow", "Hoje × amanhã"),
             ("how", "How it works", "Como funciona"), ("fit", "How we meet the case", "Como atendemos o caso"), ("kpis", "KPIs: 3, 6, 12 months", "KPIs: 3, 6, 12 meses"), ("open", "What is still open", "O que falta")]
@@ -301,13 +300,13 @@ def page():
                  (b("Proof", "Comprovação"), b("Full automated test run, accuracy on a 30-question golden set, latency target.", "Rodada completa de testes automáticos, precisão num conjunto de 30 perguntas, meta de latência.")),
                  (b("Store site", "Site da loja"), b("The chat and handoff work; next, a storefront with product and store images for the demo.", "O chat e o handoff funcionam; falta a vitrine com imagens dos produtos e da loja para a demo.")),
                  (b("Presentation", "Apresentação"), b("Equal parts for the four of us, final deck on the Capstone template, live rehearsals.", "Partes iguais para nós quatro, deck final no template do Capstone, ensaios ao vivo.")),
-                 (b("Technical detail", "Detalhe técnico"), b('Architecture, deploy, tests and source code: <a href="Home_Advisor_Capstone_Guide_V6_PT.html" target="_blank" rel="noopener">guide (PT)</a> · <a href="Home_Advisor_Capstone_Guide_V6_EN.html" target="_blank" rel="noopener">guide (EN)</a>.',
-                                                                 'Arquitetura, deploy, testes e código: <a href="Home_Advisor_Capstone_Guide_V6_PT.html" target="_blank" rel="noopener">guia (PT)</a> · <a href="Home_Advisor_Capstone_Guide_V6_EN.html" target="_blank" rel="noopener">guia (EN)</a>.')),
+                 (b("Technical detail", "Detalhe técnico"), b('Architecture, web chat and handoff, tests and source code: <a href="Home_Advisor_Capstone_Guide_V7.html#lang=en" target="_blank" rel="noopener">technical guide V7</a>.',
+                                                                 'Arquitetura, chat e handoff, testes e código: <a href="Home_Advisor_Capstone_Guide_V7.html" target="_blank" rel="noopener">guia técnico V7</a>.')),
                  (b("Tasks and status", "Tarefas e status"), b('Owners, due dates and progress: <a href="index.html" target="_blank" rel="noopener">Project Hub</a> · <a href="https://github.com/users/LeandroHotmail/projects/1" target="_blank" rel="noopener">GitHub board</a>.',
                                                               'Responsáveis, prazos e andamento: <a href="index.html" target="_blank" rel="noopener">Project Hub</a> · <a href="https://github.com/users/LeandroHotmail/projects/1" target="_blank" rel="noopener">quadro no GitHub</a>.'))]:
         o.append('<div class="card"><h4>%s</h4><p>%s</p></div>' % (t, d))
     o.append('</div></section>')
-    o.append('</main><footer>%s</footer><script>%s</script></body></html>' % (b("Home Advisor · Capstone use case · Team 1 · updated 2026-10-30 · fictional data", "Home Advisor · Caso de uso do Capstone · Time 1 · atualizado em 30/10/2026 · dados fictícios"), JS))
+    o.append('</main><footer>%s</footer><script>%s</script></body></html>' % (b("Home Advisor · Capstone use case · Team 1 · updated 2026-10-30 · fictional data", "Home Advisor · Caso de uso do Capstone · Time 1 · atualizado em 30/10/2026 · dados fictícios"), HX.JS))
     return "".join(o)
 
 
