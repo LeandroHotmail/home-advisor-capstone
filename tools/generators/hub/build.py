@@ -97,7 +97,7 @@ def page():
     # Status
     out.append('<section id="status"><h2>%s</h2><div class="grid g4">' % b("Where we are", "Onde estamos"))
     cards = [("Apex", "7/7", b("tests pass", "testes passando")),
-             ("Preview", "19/20", b("scenarios pass (16 on the first run)", "cenários passando (16 na primeira)")),
+             ("Testing Center", "84%", b("of 140 responses pass (91% after fixing 11 test expectations); FAQ fix ready", "de 140 respostas passam (91% após ajustar 11 expectativas); correção de FAQ pronta")),
              (b("Web chat", "Chat no site"), b("Live", "No ar"), b("store site + Omni-Channel handoff with a Case", "site da loja + handoff Omni-Channel com caso")),
              (b("Tasks", "Tarefas"), "%d/%d" % (done, len(TASKS)), b("done", "concluídas"))]
     for k, n, d in cards:

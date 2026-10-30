@@ -19,6 +19,12 @@ private class HomeAdvisorTests {
             Tracking_Number__c = 'TRK1', Estimated_Delivery__c = Date.today().addDays(3), Items_Summary__c = 'Test Sofa');
         insert new Policy_FAQ__c(Name = 'Returns', Question__c = 'What is the return policy?', Answer__c = 'Returns are accepted within 30 days.',
             Category__c = 'Returns', Brand__c = 'All');
+        insert new List<Policy_FAQ__c>{
+            new Policy_FAQ__c(Name = 'Care oak', Question__c = 'How do I care for oak and pine furniture?', Answer__c = 'Wipe with a soft damp cloth.',
+                Category__c = 'Care', Brand__c = 'Nordhaus'),
+            new Policy_FAQ__c(Name = 'Payment', Question__c = 'How can I pay?', Answer__c = 'Payment is handled at secure checkout.',
+                Category__c = 'Payment', Brand__c = 'All')
+        };
     }
 
     @IsTest
@@ -89,5 +95,19 @@ private class HomeAdvisorTests {
         RestContext.response = new RestResponse();
         CatalogApi.doGet();
         System.assert(RestContext.response.responseBody.toString().contains('TST-001'));
+    }
+
+    @IsTest
+    static void faqFindsBrandSpecificCareWithoutBrand() {
+        FaqSearchAction.Request r = new FaqSearchAction.Request();
+        r.question = 'How should I clean oak furniture?';
+        System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('damp cloth'));
+    }
+
+    @IsTest
+    static void faqMatchesShortKeywords() {
+        FaqSearchAction.Request r = new FaqSearchAction.Request();
+        r.question = 'How can I pay?';
+        System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('secure checkout'));
     }
 }

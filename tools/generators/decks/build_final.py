@@ -224,10 +224,10 @@ def build(prs):
     fill(s, 2677, ["Preview: context kept across a detour; budget change."], INK, 9.5)
     fill(s, 2680, ["17 bias and perturbation cases; 12 adversarial."], INK, 9.5)
     fill(s, 2683, ["19 edge and 8 regression cases."], INK, 9.5)
-    fill(s, 2686, ["Apex 7/7 · Preview 19/20 · Testing Center pilot 6/6 · 140-case run: [result of T09].",
+    fill(s, 2686, ["140-case run (Version 3): responses 84% · subagent 85% · actions 90% · p95 8.8 s. 11 outdated expectations (91% once fixed); 12 agent gaps, 8 in FAQ retrieval: Apex fix ready.",
                    "Example: the agent said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.",
                    "AI-assisted code review: Claude Code wrote and reviewed Apex and tests; every change went through a PR."], WHITE, 9.5, space=3)
-    notes(s, "Replace [result of T09] with the pass rate per category after the 140-case run. Total 140 cases: Functional 72, Edge 19, Guardrail 12, Adversarial 12, Regression 8, Trust and Safety 17.")
+    notes(s, "Run of 2026-10-30 on Version 3. Response pass by category: Functional 59/72, Edge 18/19, Guardrail 7/12, Adversarial 10/12, Regression 8/8, Trust and Safety 15/17. 7 attacks were stopped by Agentforce built-in safety topics (Prompt_Injection, Inappropriate_Content) before our subagents. Biggest finding: brand-specific care FAQs were filtered out and 3-letter words (pay, oak) were dropped in FaqSearchAction; fixed in Apex with 2 new tests. Accuracy KPI (90%) is measured on the 30-question golden set taken from real common cases.")
 
     # 16 live demo
     notes(S[15], "About 9 minutes, live on the store site. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")

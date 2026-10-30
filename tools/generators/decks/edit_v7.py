@@ -129,7 +129,7 @@ def kpi_journey(slide):
     for c, h in enumerate(head):
         cell(0, c, h, WHITE, True, NAVY)
     SHORTK = {"Sessions that keep context for 30+ min": "Context kept for 30+ min", "Latency per answer, p95": "Latency per answer (p95)"}
-    SHORTV = {"9.1 s (slowest of 6 pilot tests)": "9.1 s", "95% (20 scenarios, small sample)": "95% (20 tests)", "8 min phone · 24 h email": "8 min · 24 h"}
+    SHORTV = {"9.1 s (slowest of 6 pilot tests)": "9.1 s", "95% (20 scenarios, small sample)": "95% (20 tests)", "8.8 s (p95 of 140 tests; p50 3.6 s)": "8.8 s", "84% (140-case run, response check)": "84% (140 tests)", "8 min phone · 24 h email": "8 min · 24 h"}
     prev = None
     for r, (theme, name, vals) in enumerate(rows, start=1):
         zebra = "F7FAFF" if r % 2 == 0 else WHITE
@@ -210,6 +210,10 @@ def updates(prs):
     s = S[1]; set_lines(shape(s, 917), ["Escalation", "Omni-Channel flow + auto Case"])
     notes(s, "Walk the diagram top to bottom. The router runs on every message and picks the flow. Five subagents, four Apex actions used as tools, one prompt template. Escalation now transfers through an Omni-Channel flow that creates a Case and routes to the Home Advisor Queue. The catalog API is a mock by design.")
     s = S[4]; set_lines(shape(s, 924), ["@utils.escalate + connection messaging.", "Complaints, refunds, discounts, safety, a person.", "Flow creates a Case, routes to the queue."])
+    s = S[9]
+    set_lines(shape(s, 934), ["Apex 7/7 · Preview 19/20 · Testing Center: 84% of 140"])
+    set_lines(shape(s, 943), ["140-case run on Version 3: responses 84%, subagent 85%, actions 90%, p95 latency 8.8 s. Triage: 11 outdated expectations (91% once fixed) and 12 agent gaps, 8 of them FAQ retrieval, with an Apex fix ready."])
+    notes(s, "Run of 2026-10-30, 140 cases, 4 scorers. Response pass by category: Functional 59/72, Edge 18/19, Guardrail 7/12, Adversarial 10/12, Regression 8/8, Trust and Safety 15/17. Platform safety topics (Prompt_Injection, Inappropriate_Content) blocked 7 attacks before our subagents. Triage file: tests/results/full_v3_2026-10-30_triage.csv. Accuracy KPI is measured on the 30-question golden set.")
     s = S[11]
     set_lines(shape(s, 918), ["Products, orders, design (tested)", "Web chat, 30+ min session (live)", "Handoff with auto Case (live)", "Multi-brand, guardrails (tested)"])
     set_lines(shape(s, 921), ["Catalog API: mock by design.", "20% deflection: sessions without a Case.", "90% accuracy: Preview 19/20; golden set next.", "Latency: 9.1 s slowest; target < 6 s."])

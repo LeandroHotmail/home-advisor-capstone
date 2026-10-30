@@ -134,6 +134,46 @@ RECOVERY = [
     (b("Console shows “Error initializing the application”", "Console mostra “Error initializing the application”"), b("Browser cache: switch to an incognito window logged in to the org.", "Cache do navegador: trocar para uma janela anônima logada na org.")),
 ]
 
+# Panel Q&A drill (T18): (question, answer, owner)
+QA = [
+ (b("What is the ROI?", "Qual é o ROI?"),
+  b("20% of 30,000 common inquiries = 6,000 contacts a month × $6.50 = $39K saved; minus about $2.4K of Flex Credits = about $439K a year net at the pilot rate, $885K at 12 months. Plus AOV uplift on assisted orders (+5% to +12%). Baseline is a fictional retailer; the 75% common share is measured in our data.",
+    "20% de 30.000 solicitações comuns = 6.000 contatos por mês × US$ 6,50 = US$ 39 mil economizados; menos cerca de US$ 2,4 mil de Flex Credits = cerca de US$ 439 mil por ano líquidos no ritmo do piloto, US$ 885 mil em 12 meses. Mais o aumento de AOV nos pedidos assistidos (+5% a +12%). A base é uma varejista fictícia; os 75% de perguntas comuns foram medidos nos nossos dados."), "DS"),
+ (b("Which consumption model, and what does a chat cost?", "Qual modelo de consumo e quanto custa uma conversa?"),
+  b("Flex Credits: 20 credits per action (pricing page), about $0.10; about 3 actions per chat = about $0.30 against $6.50 per human contact. Flex fits a pilot with variable volume; an AELA makes sense once usage is predictable. Prices to confirm on the order form.",
+    "Flex Credits: 20 créditos por ação (página de preços), cerca de US$ 0,10; cerca de 3 ações por conversa = cerca de US$ 0,30 contra US$ 6,50 por contato humano. Flex cabe num piloto com volume variável; um AELA faz sentido quando o uso ficar previsível. Preços a confirmar no contrato."), "DS"),
+ (b("How do you prove 90% accuracy?", "Como vocês comprovam 90% de precisão?"),
+  b("A golden set of 30 questions taken from the real mix of common cases (14 orders, 9 products, 7 policies), run in the Testing Center on every Script change, plus the 140-case suite and a monthly review of real chats.",
+    "Um conjunto de referência de 30 perguntas tirado da mistura real de casos comuns (14 pedidos, 9 produtos, 7 políticas), rodado no Testing Center a cada mudança no Script, mais a suíte de 140 casos e uma revisão mensal de conversas reais."), "FDE"),
+ (b("How do you measure deflection?", "Como medem a deflexão?"),
+  b("Every handoff creates a Case. Deflection = chats that end without a Case, divided by all common inquiries in all channels in the period.",
+    "Todo handoff cria um caso. Deflexão = conversas que terminam sem caso, divididas por todas as solicitações comuns de todos os canais no período."), "DS"),
+ (b("What stops it from inventing products or prices?", "O que impede que ele invente produtos ou preços?"),
+  b("The bundle prompt only receives catalog results from Apex; system rules forbid invented products, prices, stock or dates; tests check codes and totals.",
+    "O prompt do conjunto só recebe resultados do catálogo vindos do Apex; regras de sistema proíbem inventar produtos, preços, estoque ou datas; os testes conferem códigos e totais."), "FDE"),
+ (b("How is customer data protected?", "Como os dados do cliente são protegidos?"),
+  b("Order data only after the order number and email match, checked inside the Apex action; read-only permission set and user-mode SOQL; Trust Layer masking and zero data retention; no card data in chat. Tested with another customer's email and prompt injection.",
+    "Dados do pedido só depois que número e e-mail conferem, verificados dentro da action Apex; permission set só de leitura e SOQL em modo de usuário; mascaramento e retenção zero do Trust Layer; sem dados de cartão no chat. Testado com e-mail de outro cliente e prompt injection."), "FDE"),
+ (b("Does it scale to production traffic and the real APIs?", "Escala para o tráfego de produção e as APIs reais?"),
+  b("The catalog sits behind CatalogService: in production a Named Credential (or MuleSoft) calls the real catalog and order system without changing the agent. Latency today: 9.1 s worst case (bundle); target p95 under 6 s.",
+    "O catálogo fica atrás do CatalogService: em produção, um Named Credential (ou MuleSoft) chama o catálogo e o sistema de pedidos reais sem mudar o agente. Latência hoje: 9,1 s no pior caso (conjunto); meta de p95 abaixo de 6 s."), "FDE"),
+ (b("Why no Data 360 in the pilot?", "Por que não há Data 360 no piloto?"),
+  b("The pilot needs are met with CRM, Apex and the API; Data 360 would add credits and complexity with no pilot benefit. It comes in for the Design Consultant: unified profile across brands, stores and channels, plus LTV.",
+    "As necessidades do piloto são atendidas com CRM, Apex e a API; o Data 360 traria créditos e complexidade sem ganho no piloto. Ele entra no Design Consultant: perfil unificado entre marcas, lojas e canais, mais LTV."), "DS"),
+ (b("When does a person take over?", "Quando uma pessoa assume?"),
+  b("On request, complaints, damage, refunds, discounts, safety questions or no FAQ match. An Omni-Channel flow creates a Case and routes to the queue; the rep sees the whole conversation.",
+    "A pedido, em reclamações, danos, reembolsos, descontos, perguntas de segurança ou quando não há FAQ. Um fluxo Omni-Channel cria um caso e manda para a fila; o atendente vê a conversa inteira."), "FDE"),
+ (b("What happens when the model or the Script changes?", "O que acontece quando o modelo ou o Script mudam?"),
+  b("New version in Agentforce Builder, then the 140-case suite and the golden set in the Testing Center before activating; versions can be rolled back.",
+    "Nova versão no Agentforce Builder e depois a suíte de 140 casos e o conjunto de referência no Testing Center antes de ativar; dá para voltar uma versão."), "FDE"),
+ (b("How do you roll it out and get adoption?", "Como fazem o rollout e garantem a adoção?"),
+  b("Sandbox → UAT → one brand first, then the other two; reps trained on the console and the Case flow; weekly KPI review for 4 weeks before expanding.",
+    "Sandbox → UAT → uma marca primeiro, depois as outras duas; atendentes treinados no console e no fluxo de casos; revisão semanal dos KPIs por 4 semanas antes de expandir."), "DS"),
+ (b("What did not work, and what did you learn?", "O que não funcionou e o que aprenderam?"),
+  b("The agent once described a transfer without calling the tool; we fixed the instructions and retested live. One bundle went over budget (fix planned, T28). Lesson: open the trace before changing the Script.",
+    "O agente chegou a descrever uma transferência sem chamar a ferramenta; corrigimos as instruções e retestamos ao vivo. Um conjunto passou do orçamento (correção planejada, T28). Lição: abrir o trace antes de mudar o Script."), "FDE"),
+]
+
 DATA = [
     ("HA-100001", "alex.almeida1@example.com", b("In Transit · SwiftFreight · Nov 5 · wrong email for the test: bianca.almeida2@example.com", "In Transit · SwiftFreight · 5/11 · e-mail errado para o teste: bianca.almeida2@example.com")),
     ("HA-100002", "bianca.almeida2@example.com", b("Delayed · new estimate Nov 7 · the agent apologizes and offers a person", "Delayed · nova previsão 7/11 · o agente pede desculpas e oferece uma pessoa")),
@@ -148,7 +188,7 @@ def page():
     o = ['<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Advisor: Demo runbook</title><style>%s</style></head><body class="lang-en">' % (CSS + HX.CSS)]
     o.append(HX.html("Demo runbook", "Roteiro da demo", "Home Advisor: Live demo runbook", "Home Advisor: roteiro da demo ao vivo",
                      "Home Furnishing Retailer · Seattle Capstone · live on the store site, never pre-recorded", "Home Furnishing Retailer · Capstone Seattle · ao vivo no site da loja, nunca gravada"))
-    navs = [("roles", "Roles", "Papéis"), ("check", "Checklist", "Checklist"), ("script", "Script", "Roteiro"), ("recovery", "Recovery", "Recuperação"), ("data", "Demo data", "Dados da demo")]
+    navs = [("roles", "Roles", "Papéis"), ("check", "Checklist", "Checklist"), ("script", "Script", "Roteiro"), ("recovery", "Recovery", "Recuperação"), ("qa", "Panel Q&A", "Perguntas da banca"), ("data", "Demo data", "Dados da demo")]
     o.append('<nav class="top">%s</nav><main>' % "".join('<a href="#%s">%s</a>' % (i, b(e, p)) for i, e, p in navs))
     o.append('<section><div class="note">%s</div><div class="grid g2"><a class="card" href="%s" target="_blank" rel="noopener" style="text-decoration:none"><h3>%s</h3><p>%s</p></a><a class="card" href="%s" target="_blank" rel="noopener" style="text-decoration:none"><h3>%s</h3><p>%s</p></a></div></section>' % (
         b("About 9 minutes inside the 30 to 35-minute presentation. Every line below was tested on the live site on 2026-10-29 and 2026-10-30. The agent is generative: wording changes between runs, the behavior does not.",
@@ -174,6 +214,9 @@ def page():
     o.append('<section id="recovery"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
         b("Recovery plan", "Plano de recuperação"), b("The demo is live by rule; this is how we adapt in front of the panel.", "A demo é ao vivo por regra; é assim que reagimos na frente da banca."),
         b("If", "Se"), b("Then", "Então"), "".join("<tr><td><b>%s</b></td><td>%s</td></tr>" % r for r in RECOVERY)))
+    o.append('<section id="qa"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
+        b("Panel Q&A drill", "Treino de perguntas da banca"), b("Likely CTO questions with a short, evidence-based answer. DS = Leandro; FDE = Danusio, Gabriel or Cael (agree who takes which in Seattle).", "Perguntas prováveis do CTO com resposta curta e baseada em evidência. DS = Leandro; FDE = Danusio, Gabriel ou Cael (combinar em Seattle quem fica com cada uma)."),
+        b("Question", "Pergunta"), b("Answer", "Resposta"), b("Owner", "Responsável"), "".join("<tr><td><b>%s</b></td><td>%s</td><td><span class='role'>%s</span></td></tr>" % r for r in QA)))
     o.append('<section id="data"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
         b("Demo data at hand", "Dados da demo à mão"), b("Fictional people and orders; emails use example.com.", "Pessoas e pedidos fictícios; os e-mails usam example.com."),
         b("Order or code", "Pedido ou código"), "Email", b("Use", "Uso"), "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>" % r for r in DATA)))

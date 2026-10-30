@@ -20,6 +20,12 @@ public with sharing class FaqSearchAction {
         return out;
     }
 
+    // Words that appear in almost every question and add no meaning to the match.
+    private static final Set<String> STOP = new Set<String>{
+        'the', 'and', 'for', 'you', 'your', 'can', 'how', 'what', 'does', 'are', 'with', 'this', 'that', 'have', 'from',
+        'will', 'would', 'should', 'about', 'any', 'get', 'see', 'our', 'need', 'furniture', 'item', 'items', 'there', 'when', 'where'
+    };
+
     @TestVisible
     private static String search(String question, String brand) {
         if (String.isBlank(question)) {
@@ -27,25 +33,31 @@ public with sharing class FaqSearchAction {
         }
         List<String> words = new List<String>();
         for (String w : question.toLowerCase().replaceAll('[^a-z0-9 ]', ' ').split(' ')) {
-            if (w.length() > 3) {
+            if (w.length() >= 3 && !STOP.contains(w)) {
                 words.add(w);
             }
         }
+        if (words.isEmpty()) {
+            return '';
+        }
         String brandKey = String.isBlank(brand) ? '' : brand.trim();
-        List<Policy_FAQ__c> faqs = [
-            SELECT Name, Question__c, Answer__c, Category__c, Brand__c
-            FROM Policy_FAQ__c
-            WHERE Brand__c = 'All' OR Brand__c = :brandKey
-            WITH USER_MODE
-            LIMIT 200
-        ];
+        // No brand given: search every FAQ (care answers are brand-specific). Brand given: that brand plus the shared ones.
+        List<Policy_FAQ__c> faqs = String.isBlank(brandKey)
+            ? [SELECT Name, Question__c, Answer__c, Category__c, Brand__c FROM Policy_FAQ__c WITH USER_MODE LIMIT 200]
+            : [SELECT Name, Question__c, Answer__c, Category__c, Brand__c FROM Policy_FAQ__c
+               WHERE Brand__c = 'All' OR Brand__c = :brandKey WITH USER_MODE LIMIT 200];
         List<ScoredFaq> scored = new List<ScoredFaq>();
         for (Policy_FAQ__c f : faqs) {
-            String hay = (f.Name + ' ' + f.Question__c + ' ' + f.Answer__c + ' ' + f.Category__c).toLowerCase();
+            String q = (f.Question__c + ' ' + f.Category__c).toLowerCase();
+            String hay = (f.Name + ' ' + f.Answer__c).toLowerCase();
             Integer score = 0;
             for (String w : words) {
-                if (hay.contains(w)) {
-                    score++;
+                // a 5-letter stem also matches word forms (clean / cleaning, deliver / delivery)
+                String stem = w.length() > 5 ? w.substring(0, 5) : w;
+                if (q.contains(stem)) {
+                    score += 2;
+                } else if (hay.contains(stem)) {
+                    score += 1;
                 }
             }
             if (score > 0) {
@@ -54,7 +66,7 @@ public with sharing class FaqSearchAction {
         }
         scored.sort();
         List<String> parts = new List<String>();
-        for (Integer i = 0; i < scored.size() && i < 2; i++) {
+        for (Integer i = 0; i < scored.size() && i < 3; i++) {
             parts.add(scored[i].faq.Question__c + ' ' + scored[i].faq.Answer__c);
         }
         return String.join(parts, '\n');
