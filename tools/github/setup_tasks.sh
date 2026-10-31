@@ -56,7 +56,7 @@ issue "T25" "Deploy the Home Advisor Lightning app (tabs, list views, App Access
 issue "T26" "Design the Home Advisor Store storefront with product and store images" "area:2,priority:high" "@me" "To do"
 issue "T27" "Set up observability (Agentforce Analytics, traces) and measure end-to-end latency on 5 prompts" "area:3,priority:medium" "" "To do"
 issue "T28" "Script fixes: bundle within budget with the total shown, unused variables removed, Portuguese input retested" "area:3,priority:medium" "" "In progress"
-issue "T29" "Give the team access: GitHub collaborators, reps in the org and a friendly rep name in the chat" "area:ops,priority:medium" "@me" "To do"
+issue "T29" "Give the team access: GitHub collaborators, reps in the org and a friendly rep name in the chat" "area:ops,priority:medium" "@me" "Done"
 
 # GitHub Project board (Projects v2)
 NUM=$(gh project list --owner "$OWNER" --format json --jq '.projects[] | select(.title=="Home Advisor Capstone") | .number' | head -1)
