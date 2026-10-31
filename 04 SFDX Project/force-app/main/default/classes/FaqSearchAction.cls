@@ -26,6 +26,10 @@ public with sharing class FaqSearchAction {
         'will', 'would', 'should', 'about', 'any', 'get', 'see', 'our', 'need', 'furniture', 'item', 'items', 'there', 'when', 'where'
     };
 
+    private static final Map<String, String> SYN = new Map<String, String>{
+        'back' => 'return', 'reschedule' => 'change', 'move' => 'change'
+    };
+
     @TestVisible
     private static String search(String question, String brand) {
         if (String.isBlank(question)) {
@@ -35,6 +39,24 @@ public with sharing class FaqSearchAction {
         for (String w : question.toLowerCase().replaceAll('[^a-z0-9 ]', ' ').split(' ')) {
             if (w.length() >= 3 && !STOP.contains(w)) {
                 words.add(w);
+            }
+        }
+        // Everyday words for policy terms (send it back = return, move a delivery = change it).
+        for (String w : new List<String>(words)) {
+            if (SYN.containsKey(w) && !words.contains(SYN.get(w))) {
+                words.add(SYN.get(w));
+            }
+        }
+        // A product named in the question adds its material and color: care FAQs are by material (pine, walnut, leather).
+        for (Product2 p : [SELECT Name, Color__c, Description FROM Product2 WHERE IsActive = true WITH USER_MODE LIMIT 200]) {
+            String first = p.Name.split(' ')[0].toLowerCase();
+            if (first.length() >= 4 && words.contains(first)) {
+                String extra = ((p.Color__c == null ? '' : p.Color__c) + ' ' + (p.Description == null ? '' : p.Description)).toLowerCase();
+                for (String w : extra.replaceAll('[^a-z0-9 ]', ' ').split(' ')) {
+                    if (w.length() >= 3 && !STOP.contains(w) && !words.contains(w)) {
+                        words.add(w);
+                    }
+                }
             }
         }
         if (words.isEmpty()) {

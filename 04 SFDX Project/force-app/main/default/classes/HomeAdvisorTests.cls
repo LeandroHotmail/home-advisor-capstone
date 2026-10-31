@@ -128,4 +128,16 @@ private class HomeAdvisorTests {
         System.assert(m.contains('Delivered on'), m);
         System.assert(m.contains('TRK1'), m);
     }
+
+    @IsTest
+    static void faqUsesProductMaterialAndEverydayWords() {
+        insert new Product2(Name = 'Sola Test Bed', ProductCode = 'TST-003', IsActive = true, Category__c = 'Bed', Style__c = 'Scandinavian',
+            Brand__c = 'Nordhaus', Room_Types__c = 'Bedroom', Color__c = 'Natural Pine', Price__c = 500, Width_cm__c = 160, Depth_cm__c = 200,
+            Height_cm__c = 90, Stock_Qty__c = 3, Delivery_Days__c = 7);
+        FaqSearchAction.Request r = new FaqSearchAction.Request();
+        r.question = 'How do I take care of the Sola bed?';
+        System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('damp cloth'));
+        r.question = 'If the sofa does not fit, can I send it back?';
+        System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('30 days'));
+    }
 }
