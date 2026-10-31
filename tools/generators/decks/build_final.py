@@ -190,12 +190,16 @@ def build(prs):
     drop(s, 2591)
     pic = s.shapes.add_picture(ARCH, Inches(0.6), Inches(1.43), Inches(5.3), Inches(2.98))
     pic._element.nvPicPr.cNvPr.set("descr", "Architecture: shopper on web chat, agent router on every message, five subagents (discover and recommend, availability and delivery, order status, store FAQ, escalation), data and services layer")
-    fill(s, 2594, ["Router on every message picks one of 5 subagents.",
+    fill(s, 2594, [[("Archetype: ", True), ("customer-facing Service Agent.", False)],
+                   "Router on every message picks one of 5 subagents.",
                    "Apex tools behind a service layer: the mock API swaps for the real one.",
                    "Verify-then-act: identity checked inside the action.",
                    "Patterns: tool use, grounded retrieval, human-in-the-loop.",
-                   "Tradeoff: one channel, read-only actions."], INK, 9.5, space=4)
-    notes(s, "Agent Script in the New Agent Builder: 5 subagents, 5 Apex actions (catalog, stock, verify, order status, FAQ), 1 prompt template (Room_Bundle_Summary), escalation through a connection messaging block to an Omni-Channel flow. Context engineering: variables for room, style, budget and brand keep the context across topics.")
+                   "Tradeoff: one channel, read-only actions.",
+                   [("Why Agentforce: ", True), ("data, Omni-Channel and Trust Layer already in Salesforce.", False)]], INK, 9.5, space=3)
+    resize(s, 2592, h=3.85)
+    resize(s, 2594, h=3.05)
+    notes(s, "Archetype: a customer-facing Service Agent (answers, designs, verifies, hands off). Why Agentforce and not a stand-alone chatbot: the catalog, orders, Cases, Omni-Channel and the Trust Layer already live in Salesforce, so the agent reads real data with the user permissions and hands off inside the same console. Agent Script in the New Agent Builder: 5 subagents, 5 Apex actions (catalog, stock, verify, order status, FAQ), 1 prompt template (Room_Bundle_Summary), escalation through a connection messaging block to an Omni-Channel flow. Context engineering: variables for room, style, budget and brand keep the context across topics.")
 
     # 11 deployment
     s = S[10]
