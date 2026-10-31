@@ -215,7 +215,7 @@ def build(prs):
     fill(s, 2636, ["A person is one message away.", "No invented products, prices, discounts or safety advice.",
                    "Identity checked before order data.", "Answers grounded on catalog and FAQ data.",
                    "17 bias and perturbation tests."], WHITE, 9.5, space=4)
-    notes(s, "Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing; the fix is ready for agent Version 4: a budget rule in the Script and the prompt template.")
+    notes(s, "Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing and fixed in agent Version 4: a budget rule in the Script and the prompt template.")
 
     # 13 data & integration
     s = S[12]
@@ -247,11 +247,11 @@ def build(prs):
         resize(s, sid, y=2.0, h=0.85)
     resize(s, 2684, h=1.95)
     resize(s, 2686, h=1.35)
-    fill(s, 2686, ["140-case run (Version 3): responses 84% · subagent 85% · actions 90% · p95 8.8 s. 11 outdated expectations (91% once fixed); 12 agent gaps, 8 in FAQ retrieval: Apex fix ready.",
-                   "Latency p95 8.8 s against the 6 s target: the room bundle is the slowest step; next: a shorter bundle prompt.",
-                   "Example: the agent said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.",
-                   "AI-assisted code review: Claude Code wrote and reviewed Apex and tests; every change went through a PR."], WHITE, 9.5, space=3)
-    notes(s, "Run of 2026-10-30 on Version 3. Response pass by category: Functional 59/72, Edge 18/19, Guardrail 7/12, Adversarial 10/12, Regression 8/8, Trust and Safety 15/17. 7 attacks were stopped by Agentforce built-in safety topics (Prompt_Injection, Inappropriate_Content) before our subagents. Biggest finding: brand-specific care FAQs were filtered out and 3-letter words (pay, oak) were dropped in FaqSearchAction; fixed in Apex with 2 new tests. Accuracy KPI (90%) is measured on the 30-question golden set taken from real common cases.")
+    fill(s, 2686, [[("Version 5: ", True), ("140 cases 96% · subagent 96% · actions 96% · Trust & Safety 17/17. Golden set (accuracy KPI): 97%, 29 of 30.", False)],
+                   [("Found and fixed: ", True), ("84% → 96% in three versions: FAQ search fix in Apex, a product-details lookup, Script rules for brands, order changes and delivery dates.", False)],
+                   [("Latency: ", True), ("p95 4.7 s on the golden set, 8.0 s on all 140 (room bundles about 7 s); next: a shorter bundle prompt.", False)],
+                   [("AI-assisted code review: ", True), ("Claude Code wrote and reviewed Apex and tests (11/11); every change went through a PR.", False)]], WHITE, 9.5, space=3)
+    notes(s, "Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.")
 
     # 16 live demo
     notes(S[15], "About 9 minutes, live on the store site. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")

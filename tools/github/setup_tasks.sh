@@ -48,7 +48,7 @@ issue "T14" "Align the roadmap with Williams Sonoma capabilities (self-schedulin
 issue "T15" "Agree roles: equal presentation parts, DS/FDE on the build, managers on the engagement" "area:6,priority:high" "" "To do"
 issue "T16" "Build the final deck on the Capstone Slide Deck Template (30 to 35 min)" "area:6,priority:high" "" "In progress"
 issue "T18" "Rehearse the live demo and the Q&A (KPIs, ROI, security, data governance, consumption, APIs) with a recovery plan" "area:6,priority:high" "" "In progress"
-issue "T19" "Write and run the 30-question golden set (90% accuracy KPI)" "area:3,priority:high" "" "In progress"
+issue "T19" "Write and run the 30-question golden set (90% accuracy KPI)" "area:3,priority:high" "@me" "Done"
 issue "T20" "Agree the definitions of common inquiry, deflection and accuracy" "area:1,priority:high" "" "In progress"
 issue "T23" "After approval: hibernate Data Cloud in the demo org" "area:ops,priority:low" "" "To do"
 issue "T24" "Publish the agent on an Experience Cloud site with Enhanced Chat (activate a version, Omni-Channel queue, Messaging channel with 30+ min timeout, Embedded Service deployment)" "area:2,priority:high" "@me" "Done"

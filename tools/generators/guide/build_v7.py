@@ -232,7 +232,7 @@ def one(lang):
     # agent code
     s = body.index("<details><summary>HomeAdvisor.agent")
     e = body.index("</details>", s) + len("</details>")
-    summ = "HomeAdvisor.agent (Agent Script, Version 3 active in the org)" if lang == "en" else "HomeAdvisor.agent (Agent Script, Version 3 ativa na org)"
+    summ = "HomeAdvisor.agent (Agent Script, Version 5 active in the org)" if lang == "en" else "HomeAdvisor.agent (Agent Script, Version 5 ativa na org)"
     body = body[:s] + "<details><summary>%s</summary><pre><code>%s</code></pre></details>" % (summ, agent_code()) + body[e:]
     for a, b in [("official case vs V6 solution", "official case vs V7 solution"), ("<b>Verdict (V6):</b>", "<b>Verdict (V7):</b>"), ("<th>V6 solution</th>", "<th>V7 solution</th>"),
                  ("caso oficial vs solução V6", "caso oficial vs solução V7"), ("<b>Veredito (V6):</b>", "<b>Veredito (V7):</b>"), ("<th>Solução V6</th>", "<th>Solução V7</th>"),
