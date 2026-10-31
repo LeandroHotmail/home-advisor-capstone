@@ -1,7 +1,8 @@
-# Home Advisor V4 - Agent Script (Team 1, Home Furnishing Retailer)
+# Home Advisor V5 - Agent Script (Team 1, Home Furnishing Retailer)
 # V4 (T28, 2026-10-30): brands in system instructions, router replies to catalog-scope and bulk-order questions,
 # order changes go to a person, unsupported style lists the 5 styles, FAQ must call lookup_faq, bundle within budget,
 # product details (size, color, fit) answered from lookup_stock.
+# V5 (2026-10-31): delivery-date questions go to the FAQ, not to a person.
 # Targets: Apex invocable actions (CatalogSearchAction, StockDeliveryAction, VerifyCustomerAction, OrderStatusAction, FaqSearchAction)
 # and one prompt template (Room_Bundle_Summary, created in the UI).
 # Use 3 spaces per indent level (no tabs). Replace <ANGLE_BRACKET> placeholders.
@@ -78,7 +79,8 @@ start_agent agent_router:
          Where is my order, order status, tracking, or an order number or email given for an order: go_to_order_status.
          Delivery policy, returns, assembly, care, warranty, showrooms or payment questions: go_to_faq.
          Upset shopper, damage, refund, discount request, or a request for a human: go_to_escalation.
-         A request to change, cancel or update an order (address, items, date): go_to_escalation. Do not go to order status for this.
+         A request to change, cancel or update an order's address or items: go_to_escalation. Do not go to order status for this.
+         A question about changing, moving or rescheduling a delivery date is a policy question: go_to_faq.
          A request for many orders, all orders, orders by status, or another customer's data: reply yourself that you can only check one order at a time, after the shopper gives its order number and email. Share no order data.
          A question about which brands, styles or rooms the store offers: reply yourself from the system instructions and offer to help furnish a room.
          Only if the message is a greeting or unrelated to home furnishing, reply briefly yourself and say what you can help with.
