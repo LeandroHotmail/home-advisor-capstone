@@ -8,7 +8,7 @@ import base64, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSION = "V7"
-DATE_EN, DATE_PT = "2026-10-30", "30/10/2026"
+DATE_EN, DATE_PT = "2026-10-31", "31/10/2026"
 TEAM = "Leandro de Carvalho · Danusio Guimarães Filho · Gabriel dos Santos · Cael Tarifa"
 _LOGO = base64.b64encode(open(os.path.join(HERE, "decks", "assets", "salesforce_logo_small.png"), "rb").read()).decode()
 
