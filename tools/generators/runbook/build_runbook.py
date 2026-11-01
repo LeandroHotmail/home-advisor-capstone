@@ -52,10 +52,10 @@ a{color:var(--blue)}footer{text-align:center;color:var(--mut);font-size:13px;pad
 """
 
 ROLES = [
-    (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima).")),
-    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move.")),
-    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde.")),
-    (b("Backstage", "Bastidor"), b("Has Agentforce Builder Preview open to replay a line and show the trace if something goes wrong.", "Deixa o Preview do Agentforce Builder aberto para repetir uma frase e mostrar o trace se algo der errado.")),
+    (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima)."), "Cael"),
+    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move."), "Gabriel"),
+    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde."), "Leandro"),
+    (b("Backstage", "Bastidor"), b("Has Agentforce Builder Preview open to replay a line and show the trace if something goes wrong.", "Deixa o Preview do Agentforce Builder aberto para repetir uma frase e mostrar o trace se algo der errado."), "Danusio"),
 ]
 
 CHECK = [
@@ -138,58 +138,58 @@ RECOVERY = [
 QA = [
  (b("What is the ROI?", "Qual é o ROI?"),
   b("20% of 30,000 common inquiries = 6,000 contacts a month × $6.50 = $39K saved; minus about $2.4K of Flex Credits = about $439K a year net at the pilot rate, $885K at 12 months. Plus AOV uplift on assisted orders (+5% to +12%). Baseline is a fictional retailer; the 75% common share is measured in our data.",
-    "20% de 30.000 solicitações comuns = 6.000 contatos por mês × US$ 6,50 = US$ 39 mil economizados; menos cerca de US$ 2,4 mil de Flex Credits = cerca de US$ 439 mil por ano líquidos no ritmo do piloto, US$ 885 mil em 12 meses. Mais o aumento de AOV nos pedidos assistidos (+5% a +12%). A base é uma varejista fictícia; os 75% de perguntas comuns foram medidos nos nossos dados."), "DS"),
+    "20% de 30.000 solicitações comuns = 6.000 contatos por mês × US$ 6,50 = US$ 39 mil economizados; menos cerca de US$ 2,4 mil de Flex Credits = cerca de US$ 439 mil por ano líquidos no ritmo do piloto, US$ 885 mil em 12 meses. Mais o aumento de AOV nos pedidos assistidos (+5% a +12%). A base é uma varejista fictícia; os 75% de perguntas comuns foram medidos nos nossos dados."), "Leandro"),
  (b("Which consumption model, and what does a chat cost?", "Qual modelo de consumo e quanto custa uma conversa?"),
   b("Flex Credits: 20 credits per action (pricing page), about $0.10; about 3 actions per chat = about $0.30 against $6.50 per human contact. Flex fits a pilot with variable volume; an AELA makes sense once usage is predictable. Prices to confirm on the order form.",
-    "Flex Credits: 20 créditos por ação (página de preços), cerca de US$ 0,10; cerca de 3 ações por conversa = cerca de US$ 0,30 contra US$ 6,50 por contato humano. Flex cabe num piloto com volume variável; um AELA faz sentido quando o uso ficar previsível. Preços a confirmar no contrato."), "DS"),
+    "Flex Credits: 20 créditos por ação (página de preços), cerca de US$ 0,10; cerca de 3 ações por conversa = cerca de US$ 0,30 contra US$ 6,50 por contato humano. Flex cabe num piloto com volume variável; um AELA faz sentido quando o uso ficar previsível. Preços a confirmar no contrato."), "Cael"),
  (b("How do you prove 90% accuracy?", "Como vocês comprovam 90% de precisão?"),
   b("A golden set of 30 questions taken from the real mix of common cases (14 orders, 9 products, 7 policies), run in the Testing Center on every Script change, plus the 140-case suite and a monthly review of real chats. Today on Version 5: 29 of 30 (97%).",
-    "Um conjunto de referência de 30 perguntas tirado da mistura real de casos comuns (14 pedidos, 9 produtos, 7 políticas), rodado no Testing Center a cada mudança no Script, mais a suíte de 140 casos e uma revisão mensal de conversas reais. Hoje na Version 5: 29 de 30 (97%)."), "FDE"),
+    "Um conjunto de referência de 30 perguntas tirado da mistura real de casos comuns (14 pedidos, 9 produtos, 7 políticas), rodado no Testing Center a cada mudança no Script, mais a suíte de 140 casos e uma revisão mensal de conversas reais. Hoje na Version 5: 29 de 30 (97%)."), "Cael"),
  (b("What is the difference between the 140 tests and the golden set?", "Qual a diferença entre os 140 testes e o golden set?"),
   b("The 140-case suite asks whether the agent behaves well in everything: products, orders, FAQs, discounts, attacks, bias and typos (technical quality and safety). The golden set asks whether it gets the real customer questions right: 30 questions from the historical common cases. The golden set is the one that measures the 90% accuracy KPI.",
-    "A suíte de 140 casos pergunta se o agente se comporta bem em tudo: produtos, pedidos, FAQ, descontos, ataques, viés e erros de digitação (qualidade técnica e segurança). O golden set pergunta se ele acerta as perguntas reais dos clientes: 30 perguntas dos casos comuns históricos. É o golden set que mede o KPI de 90% de precisão."), "FDE"),
+    "A suíte de 140 casos pergunta se o agente se comporta bem em tudo: produtos, pedidos, FAQ, descontos, ataques, viés e erros de digitação (qualidade técnica e segurança). O golden set pergunta se ele acerta as perguntas reais dos clientes: 30 perguntas dos casos comuns históricos. É o golden set que mede o KPI de 90% de precisão."), "Cael"),
  (b("Why Agentforce and not a stand-alone chatbot?", "Por que Agentforce e não um chatbot à parte?"),
   b("The catalog, orders, Cases, Omni-Channel and the Trust Layer already live in Salesforce. The agent reads real data with the agent user permissions, hands off inside the same console the reps use, and the same agent can serve the app and voice later without a new integration.",
-    "Catálogo, pedidos, casos, Omni-Channel e Trust Layer já estão no Salesforce. O agente lê dados reais com as permissões do usuário do agente, transfere dentro do mesmo console dos atendentes, e o mesmo agente atende app e voz depois sem nova integração."), "DS"),
+    "Catálogo, pedidos, casos, Omni-Channel e Trust Layer já estão no Salesforce. O agente lê dados reais com as permissões do usuário do agente, transfere dentro do mesmo console dos atendentes, e o mesmo agente atende app e voz depois sem nova integração."), "Leandro"),
  (b("Why Apex actions and not Flow actions?", "Por que actions em Apex e não em Flow?"),
   b("The minimum build is Agent Script with a subagent, an action and a prompt template; Apex and Flow actions are optional additions. We chose Apex because it is unit-tested (11/11), runs SOQL in user mode and keeps the swap point for the real catalog API in one class. Flow is used where it fits best: the Omni-Channel flow that creates the Case and routes the handoff.",
-    "O build mínimo é Agent Script com subagent, action e prompt template; actions em Apex ou Flow são opcionais. Escolhemos Apex porque tem teste unitário (11/11), roda SOQL em user mode e concentra num lugar só a troca para a API real do catálogo. O Flow entra onde faz mais sentido: o Omni-Channel flow que cria o caso e roteia o handoff."), "FDE"),
+    "O build mínimo é Agent Script com subagent, action e prompt template; actions em Apex ou Flow são opcionais. Escolhemos Apex porque tem teste unitário (11/11), roda SOQL em user mode e concentra num lugar só a troca para a API real do catálogo. O Flow entra onde faz mais sentido: o Omni-Channel flow que cria o caso e roteia o handoff."), "Danusio"),
  (b("Where is the verified identity kept between turns?", "Onde fica guardada a identidade verificada entre os turnos?"),
   b("Nowhere, by design. OrderStatusAction checks the order number and the email inside Apex on every call, so there is no session variable to spoof or lose when the router moves to another subagent. A wrong email never says which field failed.",
-    "Em lugar nenhum, de propósito. O OrderStatusAction confere número do pedido e e-mail dentro do Apex a cada chamada, então não há variável de sessão para forjar ou perder quando o roteador muda de subagent. E-mail errado nunca diz qual campo falhou."), "FDE"),
+    "Em lugar nenhum, de propósito. O OrderStatusAction confere número do pedido e e-mail dentro do Apex a cada chamada, então não há variável de sessão para forjar ou perder quando o roteador muda de subagent. E-mail errado nunca diz qual campo falhou."), "Danusio"),
  (b("If we drop the design guidance to cut cost, does it break?", "Se cortarmos a orientação de design para reduzir custo, quebra?"),
   b("No. The router sends each message to one subagent. Removing product recommendation and its route leaves stock, orders, FAQs and the handoff working; we would rerun the 140 tests and the golden set before activating the new version.",
-    "Não. O roteador manda cada mensagem para um subagent. Tirar a recomendação de produtos e a rota dela mantém estoque, pedidos, FAQ e handoff funcionando; rodaríamos de novo os 140 testes e o golden set antes de ativar a nova versão."), "FDE"),
+    "Não. O roteador manda cada mensagem para um subagent. Tirar a recomendação de produtos e a rota dela mantém estoque, pedidos, FAQ e handoff funcionando; rodaríamos de novo os 140 testes e o golden set antes de ativar a nova versão."), "Gabriel"),
  (b("Can it answer in under 5 seconds?", "Ele responde em menos de 5 segundos?"),
   b("For real questions, yes: p95 4.7 s on the golden set. Across all 140 tests p95 is 8.0 s because a room bundle takes about 7 s (catalog search plus the prompt); simple answers take 3 to 4 s. Next step: a shorter bundle prompt.",
-    "Para perguntas reais, sim: p95 de 4,7 s no golden set. Nos 140 testes o p95 é 8,0 s porque um conjunto leva cerca de 7 s (busca no catálogo mais o prompt); respostas simples levam de 3 a 4 s. Próximo passo: um prompt de conjunto mais curto."), "FDE"),
+    "Para perguntas reais, sim: p95 de 4,7 s no golden set. Nos 140 testes o p95 é 8,0 s porque um conjunto leva cerca de 7 s (busca no catálogo mais o prompt); respostas simples levam de 3 a 4 s. Próximo passo: um prompt de conjunto mais curto."), "Gabriel"),
  (b("How do you measure deflection?", "Como medem a deflexão?"),
   b("Every handoff creates a Case. Deflection = chats that end without a Case, divided by all common inquiries in all channels in the period.",
-    "Todo handoff cria um caso. Deflexão = conversas que terminam sem caso, divididas por todas as solicitações comuns de todos os canais no período."), "DS"),
+    "Todo handoff cria um caso. Deflexão = conversas que terminam sem caso, divididas por todas as solicitações comuns de todos os canais no período."), "Leandro"),
  (b("What stops it from inventing products or prices?", "O que impede que ele invente produtos ou preços?"),
   b("The bundle prompt only receives catalog results from Apex; system rules forbid invented products, prices, stock or dates; tests check codes and totals.",
-    "O prompt do conjunto só recebe resultados do catálogo vindos do Apex; regras de sistema proíbem inventar produtos, preços, estoque ou datas; os testes conferem códigos e totais."), "FDE"),
+    "O prompt do conjunto só recebe resultados do catálogo vindos do Apex; regras de sistema proíbem inventar produtos, preços, estoque ou datas; os testes conferem códigos e totais."), "Gabriel"),
  (b("How is customer data protected?", "Como os dados do cliente são protegidos?"),
   b("Order data only after the order number and email match, checked inside the Apex action; read-only permission set and user-mode SOQL; Trust Layer masking and zero data retention; no card data in chat. Tested with another customer's email and prompt injection.",
-    "Dados do pedido só depois que número e e-mail conferem, verificados dentro da action Apex; permission set só de leitura e SOQL em modo de usuário; mascaramento e retenção zero do Trust Layer; sem dados de cartão no chat. Testado com e-mail de outro cliente e prompt injection."), "FDE"),
+    "Dados do pedido só depois que número e e-mail conferem, verificados dentro da action Apex; permission set só de leitura e SOQL em modo de usuário; mascaramento e retenção zero do Trust Layer; sem dados de cartão no chat. Testado com e-mail de outro cliente e prompt injection."), "Danusio"),
  (b("Does it scale to production traffic and the real APIs?", "Escala para o tráfego de produção e as APIs reais?"),
   b("The catalog sits behind CatalogService: in production a Named Credential (or MuleSoft) calls the real catalog and order system without changing the agent. Latency today: p95 4.7 s on the golden set of real questions and 8.0 s on all 140 tests; room bundles take about 7 s, other answers 3 to 4 s; target p95 under 6 s, next step a shorter bundle prompt.",
-    "O catálogo fica atrás do CatalogService: em produção, um Named Credential (ou MuleSoft) chama o catálogo e o sistema de pedidos reais sem mudar o agente. Latência hoje: p95 de 4,7 s no golden set de perguntas reais e 8,0 s nos 140 testes; os conjuntos levam cerca de 7 s, as outras respostas de 3 a 4 s; meta de p95 abaixo de 6 s, próximo passo um prompt de conjunto mais curto."), "FDE"),
+    "O catálogo fica atrás do CatalogService: em produção, um Named Credential (ou MuleSoft) chama o catálogo e o sistema de pedidos reais sem mudar o agente. Latência hoje: p95 de 4,7 s no golden set de perguntas reais e 8,0 s nos 140 testes; os conjuntos levam cerca de 7 s, as outras respostas de 3 a 4 s; meta de p95 abaixo de 6 s, próximo passo um prompt de conjunto mais curto."), "Danusio"),
  (b("Why no Data 360 in the pilot?", "Por que não há Data 360 no piloto?"),
   b("The pilot needs are met with CRM, Apex and the API; Data 360 would add credits and complexity with no pilot benefit. It comes in for the Design Consultant: unified profile across brands, stores and channels, plus LTV.",
-    "As necessidades do piloto são atendidas com CRM, Apex e a API; o Data 360 traria créditos e complexidade sem ganho no piloto. Ele entra no Design Consultant: perfil unificado entre marcas, lojas e canais, mais LTV."), "DS"),
+    "As necessidades do piloto são atendidas com CRM, Apex e a API; o Data 360 traria créditos e complexidade sem ganho no piloto. Ele entra no Design Consultant: perfil unificado entre marcas, lojas e canais, mais LTV."), "Leandro"),
  (b("When does a person take over?", "Quando uma pessoa assume?"),
   b("On request, complaints, damage, refunds, discounts, safety questions or no FAQ match. An Omni-Channel flow creates a Case and routes to the queue; the rep sees the whole conversation.",
-    "A pedido, em reclamações, danos, reembolsos, descontos, perguntas de segurança ou quando não há FAQ. Um fluxo Omni-Channel cria um caso e manda para a fila; o atendente vê a conversa inteira."), "FDE"),
+    "A pedido, em reclamações, danos, reembolsos, descontos, perguntas de segurança ou quando não há FAQ. Um fluxo Omni-Channel cria um caso e manda para a fila; o atendente vê a conversa inteira."), "Gabriel"),
  (b("What happens when the model or the Script changes?", "O que acontece quando o modelo ou o Script mudam?"),
   b("New version in Agentforce Builder, then the 140-case suite and the golden set in the Testing Center before activating; versions can be rolled back.",
-    "Nova versão no Agentforce Builder e depois a suíte de 140 casos e o conjunto de referência no Testing Center antes de ativar; dá para voltar uma versão."), "FDE"),
+    "Nova versão no Agentforce Builder e depois a suíte de 140 casos e o conjunto de referência no Testing Center antes de ativar; dá para voltar uma versão."), "Cael"),
  (b("How do you roll it out and get adoption?", "Como fazem o rollout e garantem a adoção?"),
   b("Sandbox → UAT → one brand first, then the other two; reps trained on the console and the Case flow; weekly KPI review for 4 weeks before expanding.",
-    "Sandbox → UAT → uma marca primeiro, depois as outras duas; atendentes treinados no console e no fluxo de casos; revisão semanal dos KPIs por 4 semanas antes de expandir."), "DS"),
+    "Sandbox → UAT → uma marca primeiro, depois as outras duas; atendentes treinados no console e no fluxo de casos; revisão semanal dos KPIs por 4 semanas antes de expandir."), "Leandro"),
  (b("What did not work, and what did you learn?", "O que não funcionou e o que aprenderam?"),
   b("Three things, all found in Testing Center runs: the agent described a transfer without calling the tool; the FAQ search missed brand-specific care answers and short words; there was no product-details lookup, so size and color questions failed. Each was fixed in Apex or the Script and retested: 84% to 96% on the 140 cases and 70% to 97% on the golden set, over Versions 3 to 5. Lesson: open the trace before changing the Script.",
-    "Três coisas, todas achadas nas rodadas do Testing Center: o agente descrevia a transferência sem chamar a ferramenta; a busca do FAQ perdia respostas de cuidado específicas de marca e palavras curtas; não havia busca de detalhes do produto, então perguntas de medida e cor falhavam. Cada uma foi corrigida no Apex ou no Script e retestada: de 84% para 96% nos 140 casos e de 70% para 97% no golden set, da Version 3 à 5. Lição: abrir o trace antes de mudar o Script."), "FDE"),
+    "Três coisas, todas achadas nas rodadas do Testing Center: o agente descrevia a transferência sem chamar a ferramenta; a busca do FAQ perdia respostas de cuidado específicas de marca e palavras curtas; não havia busca de detalhes do produto, então perguntas de medida e cor falhavam. Cada uma foi corrigida no Apex ou no Script e retestada: de 84% para 96% nos 140 casos e de 70% para 97% no golden set, da Version 3 à 5. Lição: abrir o trace antes de mudar o Script."), "Cael"),
 ]
 
 DATA = [
@@ -213,9 +213,9 @@ def page():
           "Cerca de 9 minutos dentro dos 30 a 35 da apresentação. Cada frase abaixo foi testada no site em 29 e 30/10/2026. O agente é generativo: as palavras mudam de uma rodada para outra, o comportamento não."),
         SITE, b("Store site (open in incognito)", "Site da loja (abrir na anônima)"), b("Where the Driver types.", "Onde o Piloto digita."),
         CONSOLE, b("Home Advisor Console", "Home Advisor Console"), b("Where the Rep accepts the handoff.", "Onde o Atendente aceita o handoff.")))
-    o.append('<section id="roles"><h2>%s</h2><p class="lead">%s</p><div class="grid g4">' % (b("Roles", "Papéis"), b("Names are agreed in Seattle (task T15). One person can hold two roles.", "Os nomes são definidos em Seattle (tarefa T15). Uma pessoa pode ter dois papéis.")))
-    for t, d in ROLES:
-        o.append('<div class="card"><h3>%s</h3><p>%s</p><p class="mut" style="color:#4b5a73">%s: ____________</p></div>' % (t, d, b("Who", "Quem")))
+    o.append('<section id="roles"><h2>%s</h2><p class="lead">%s</p><div class="grid g4">' % (b("Roles", "Papéis"), b("Agreed on 2026-11-01 (T15). One person can hold two roles.", "Combinado em 01/11/2026 (T15). Uma pessoa pode ter dois papéis.")))
+    for t, d, who in ROLES:
+        o.append('<div class="card"><h3>%s</h3><p>%s</p><p class="mut" style="color:#4b5a73">%s: <b>%s</b></p></div>' % (t, d, b("Who", "Quem"), who))
     o.append('</div></section>')
     o.append('<section id="check"><h2>%s</h2><p class="lead">%s</p><ul class="check">%s</ul></section>' % (
         b("Checklist before we start", "Checklist antes de começar"), b("Five minutes before the slot.", "Cinco minutos antes do horário."), "".join("<li>%s</li>" % c for c in CHECK)))
@@ -233,7 +233,7 @@ def page():
         b("Recovery plan", "Plano de recuperação"), b("The demo is live by rule; this is how we adapt in front of the panel.", "A demo é ao vivo por regra; é assim que reagimos na frente da banca."),
         b("If", "Se"), b("Then", "Então"), "".join("<tr><td><b>%s</b></td><td>%s</td></tr>" % r for r in RECOVERY)))
     o.append('<section id="qa"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
-        b("Panel Q&A drill", "Treino de perguntas da banca"), b("Likely CTO questions with a short, evidence-based answer. DS = Leandro; FDE = Danusio, Gabriel or Cael (agree who takes which in Seattle).", "Perguntas prováveis do CTO com resposta curta e baseada em evidência. DS = Leandro; FDE = Danusio, Gabriel ou Cael (combinar em Seattle quem fica com cada uma)."),
+        b("Panel Q&A drill", "Treino de perguntas da banca"), b("Likely CTO questions with a short, evidence-based answer. Owners agreed on 2026-11-01 (T15): each person takes the questions of their own blocks.", "Perguntas prováveis do CTO com resposta curta e baseada em evidência. Responsáveis combinados em 01/11/2026 (T15): cada um fica com as perguntas dos seus blocos."),
         b("Question", "Pergunta"), b("Answer", "Resposta"), b("Owner", "Responsável"), "".join("<tr><td><b>%s</b></td><td>%s</td><td><span class='role'>%s</span></td></tr>" % r for r in QA)))
     o.append('<section id="data"><h2>%s</h2><p class="lead">%s</p><div class="tw"><table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
         b("Demo data at hand", "Dados da demo à mão"), b("Fictional people and orders; emails use example.com.", "Pessoas e pedidos fictícios; os e-mails usam example.com."),
