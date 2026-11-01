@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import header as HX
 TASKS = sorted(_T, key=lambda t: int(t[0][1:]))
 
-ROOT = "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/"
+ROOT = os.environ.get("CAPSTONE_ROOT", "/sessions/cool-gallant-darwin/mnt/Seattle Capstone/")
 REPO = "https://github.com/LeandroHotmail/home-advisor-capstone"
 SNAP = "2026-10-31"
 SNAP_PT = "31/10/2026"
@@ -22,7 +22,7 @@ def href(p):
 DRIVE = {
     "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx": "",
     "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx": "",
-    "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.2.pptx": "",
+    "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.3.pptx": "",
 }
 
 def link(p):
@@ -103,8 +103,8 @@ def page():
     for k, n, d in cards:
         out.append('<div class="card"><div class="kind">%s</div><div class="big">%s</div><p>%s</p></div>' % (k, n, d))
     out.append('</div><div class="note info">%s</div></section>' % b(
-        "Technical build and deliverables are done. Agent <b>Version 5</b> is live on the store site with an Omni-Channel handoff that creates a Case; golden set <b>97%</b>, 140-case suite <b>96%</b>. Final deck V7.2, technical deck and Build Brief are in the team Drive folder. What is left is teamwork in Seattle: <b>Build Brief peer review</b>, <b>who presents each block</b> (T15), <b>rehearsals</b> (T18) and the <b>Agentforce Analytics</b> dashboard (T27).",
-        "O build técnico e os entregáveis estão prontos. O agente <b>Version 5</b> está no ar no site da loja, com handoff Omni-Channel que cria um caso; golden set <b>97%</b>, suíte de 140 casos <b>96%</b>. Deck final V7.2, deck técnico e Build Brief estão na pasta do time no Drive. O que falta é trabalho em equipe em Seattle: <b>revisão do Build Brief</b>, <b>quem apresenta cada bloco</b> (T15), <b>ensaios</b> (T18) e o dashboard do <b>Agentforce Analytics</b> (T27)."))
+        "Technical build and deliverables are done. Agent <b>Version 5</b> is live on the store site with an Omni-Channel handoff that creates a Case; golden set <b>97%</b>, 140-case suite <b>96%</b>. Final deck V7.3, technical deck and Build Brief are in the team Drive folder. What is left is teamwork in Seattle: <b>Build Brief peer review</b>, <b>rehearsals</b> (T18) and the <b>Agentforce Analytics</b> dashboard (T27).",
+        "O build técnico e os entregáveis estão prontos. O agente <b>Version 5</b> está no ar no site da loja, com handoff Omni-Channel que cria um caso; golden set <b>97%</b>, suíte de 140 casos <b>96%</b>. Deck final V7.3, deck técnico e Build Brief estão na pasta do time no Drive. O que falta é trabalho em equipe em Seattle: <b>revisão do Build Brief</b>, <b>ensaios</b> (T18) e o dashboard do <b>Agentforce Analytics</b> (T27)."))
 
 
     # Tasks
@@ -135,7 +135,7 @@ def page():
      ("Start", "Comece", "Home_Advisor_Capstone_Use_Case.html", "Use case, rules and KPIs", "Caso de uso, regras e KPIs", "The challenge, the official case, the scenes and the 3, 6, 12-month KPIs", "O desafio, o caso oficial, as cenas e os KPIs de 3, 6 e 12 meses"),
      ("State", "Estado", "PROJECT_STATE.md", "Project state (read first)", "Estado do projeto (leia primeiro)", "Decisions, lessons, where things live, next steps", "Decisões, lições, onde fica cada coisa, próximos passos"),
      ("Demo", "Demo", "Home_Advisor_Demo_Runbook.html", "Live demo runbook", "Roteiro da demo ao vivo", "Roles, checklist, 9 steps with phrases, recovery plan, demo data", "Papéis, checklist, 9 passos com frases, plano de recuperação, dados da demo"),
-     ("Deck", "Deck", "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.2.pptx", "Final Capstone deck V7.2", "Deck final do Capstone V7", "Official template, 19 slides, for the panel on Day 5", "Template oficial, 19 slides, para a banca no Day 5"),
+     ("Deck", "Deck", "06 Capstone Presentation/Capstone Presentation - Team 1 Home Advisor V7.3.pptx", "Final Capstone deck V7.3", "Deck final do Capstone V7", "Official template, 19 slides, for the panel on Day 5", "Template oficial, 19 slides, para a banca no Day 5"),
      ("Deck", "Deck", "03 Technical Presentation/Technical Solution - Team 1 Home Advisor V7.pptx", "Technical Solution V7", "Solução Técnica V7", "Architecture, tests, KPI journey, demo flow", "Arquitetura, testes, jornada de KPIs, roteiro da demo"),
      ("Deck", "Deck", "01 Build Brief/Build Brief - Team 1 Home Advisor V7.pptx", "Build Brief V7", "Build Brief V7", "Day 1 peer review (official template)", "Revisão com pares no Day 1 (template oficial)"),
      ("Tests", "Testes", "04 SFDX Project/tests/home_advisor_testing_center_v7.csv", "Testing Center suite (140)", "Suíte do Testing Center (140)", "96% on Version 5", "96% na Version 5"),
@@ -166,7 +166,7 @@ def page():
      ("3", b("Testing", "Testes"), '<span class="bd ok">3</span>', b("Apex 11/11; 140-case suite 96% and golden set 97% on Version 5; Trust & Safety 17/17; 3 rounds of fixes found by the tests (V3 84% to V5 96%).", "Apex 11/11; suíte de 140 casos 96% e golden set 97% na Version 5; Trust & Safety 17/17; 3 rodadas de correções achadas pelos testes (V3 84% para V5 96%)."), b("Show one failure-and-fix story live; open traces for the few FAQ misses.", "Mostrar ao vivo uma história de falha e correção; abrir os traces dos poucos erros de FAQ."), "T08, T09, T10, T19"),
      ("4", b("Security", "Segurança"), '<span class="bd ok">3</span>', b("Permission set, user-mode SOQL, identity re-checked in Apex, Trust Layer, injection and data-extraction tests.", "Permission set, SOQL em modo de usuário, identidade conferida no Apex, Trust Layer, testes de injeção e extração de dados."), b("Explain Trust Layer input/output filtering live; API security assessment for Level 4.", "Explicar ao vivo o filtro de entrada e saída do Trust Layer; avaliação de segurança da API para o Nível 4."), "T05, T18"),
      ("5", b("Business impact", "Impacto de negócio"), '<span class="bd part">2-3</span>', b("Business impact in the final deck: $439K a year net of Flex Credits at the pilot rate, 20% deflection, 5 FTE; consumption model (Flex Credits, then AELA); phased roadmap; measuring success.", "Impacto no deck final: US$ 439 mil por ano líquidos de Flex Credits no piloto, 20% de deflexão, 5 FTE; modelo de consumo (Flex Credits, depois AELA); roadmap em fases; acompanhamento."), b("Agentforce Analytics dashboard to show how we track it (T27); rehearse the math.", "Dashboard do Agentforce Analytics para mostrar como acompanhamos (T27); ensaiar as contas."), "T03, T04, T05, T06, T14"),
-     ("6", b("Presentation", "Apresentação"), '<span class="bd part">2-3</span>', b("Final deck V7.2 on the official template (19 slides, speaker notes), technical deck V7, Build Brief V7, demo runbook with 18 panel questions.", "Deck final V7.2 no template oficial (19 slides, com notas), deck técnico V7, Build Brief V7, roteiro da demo com 18 perguntas da banca."), b("Roles, polish of the final deck V7 (official template), Q&A prep, live rehearsal.", "Papéis, ajuste fino do deck final V7 (template oficial), preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T18"),
+     ("6", b("Presentation", "Apresentação"), '<span class="bd part">2-3</span>', b("Final deck V7.3 on the official template (19 slides, speaker notes), technical deck V7, Build Brief V7, demo runbook with 18 panel questions.", "Deck final V7.2 no template oficial (19 slides, com notas), deck técnico V7, Build Brief V7, roteiro da demo com 18 perguntas da banca."), b("Roles, polish of the final deck V7 (official template), Q&A prep, live rehearsal.", "Papéis, ajuste fino do deck final V7 (template oficial), preparação de perguntas, ensaio ao vivo."), "T02, T15, T16, T18"),
     ]
     out.append('<section id="rubric"><h2>%s</h2><p class="mut">%s</p>' % (b("Rubric checklist", "Checklist da rubrica"), b("Level is our own estimate, not the panel's. Target: Level 3 in every area.", "O nível é a nossa estimativa, não a da banca. Meta: Nível 3 em todas as áreas.")))
     out.append(table(["#", b("Area", "Área"), b("Now", "Hoje"), b("Evidence", "Evidência"), b("Missing for Level 3+", "Falta para o Nível 3+"), b("Tasks", "Tarefas")], rub))
@@ -174,17 +174,17 @@ def page():
 
     # Agenda
     ag = [
-     ("1", b("Opening and business challenge", "Abertura e desafio de negócio"), "3", b("Why this matters to a multi-brand retailer; Williams Sonoma and Lennar lessons.", "Por que importa para uma varejista multimarca; lições Williams Sonoma e Lennar.")),
-     ("2", b("Personas, KPIs and business value", "Personas, KPIs e valor de negócio"), "5", b("Job story, 20% deflection, 90% accuracy, AOV and retention, ROI.", "Job story, 20% de deflexão, 90% de precisão, AOV e retenção, ROI.")),
-     ("3", b("Solution design and architecture", "Desenho e arquitetura da solução"), "6", b("Archetype, Guided Design, AIforce, patterns, Agent Script, APIs, Data 360.", "Arquétipo, Guided Design, AIforce, padrões, Agent Script, APIs, Data 360.")),
-     ("4", b("Live demo", "Demo ao vivo"), "8-10", b("On the store site: bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.", "No site da loja: conjunto, estoque, pedido verificado, FAQ, desvio de contexto, desconto recusado, handoff ao vivo com caso.")),
-     ("5", b("Testing and results", "Testes e resultados"), "5", b("Apex, Preview, Testing Center pass rate, one failure-and-fix story.", "Apex, Preview, taxa do Testing Center, uma história de falha e correção.")),
-     ("6", b("Security and trust", "Segurança e confiança"), "3", b("Trust Layer, access control, verification inside Apex, adversarial tests.", "Trust Layer, controle de acesso, verificação dentro do Apex, testes adversariais.")),
-     ("7", b("Consumption, deployment and roadmap", "Consumo, deploy e roadmap"), "5", b("Consumption model, sandbox to production, performance tracking, Personal Design Consultant.", "Modelo de consumo, sandbox até produção, acompanhamento de performance, Personal Design Consultant.")),
-     ("8", b("Close and the UAT ask", "Fechamento e pedido de UAT"), "1-2", b("Ready to proceed to UAT: what is proven, what is next.", "Pronto para seguir para UAT: o que está provado e o que vem a seguir.")),
+     ("1", b("Opening and business challenge", "Abertura e desafio de negócio"), "3", b("Why this matters to a multi-brand retailer; Williams Sonoma and Lennar lessons.", "Por que importa para uma varejista multimarca; lições Williams Sonoma e Lennar."), "Leandro"),
+     ("2", b("Personas, KPIs and business value", "Personas, KPIs e valor de negócio"), "5", b("Job story, 20% deflection, 90% accuracy, AOV and retention, ROI.", "Job story, 20% de deflexão, 90% de precisão, AOV e retenção, ROI."), "Leandro"),
+     ("3", b("Solution design and architecture", "Desenho e arquitetura da solução"), "6", b("Archetype, Guided Design, AIforce, patterns, Agent Script, APIs, Data 360.", "Arquétipo, Guided Design, AIforce, padrões, Agent Script, APIs, Data 360."), "Danusio"),
+     ("4", b("Live demo", "Demo ao vivo"), "8-10", b("On the store site: bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.", "No site da loja: conjunto, estoque, pedido verificado, FAQ, desvio de contexto, desconto recusado, handoff ao vivo com caso."), "Gabriel"),
+     ("5", b("Testing and results", "Testes e resultados"), "5", b("Apex, Preview, Testing Center pass rate, one failure-and-fix story.", "Apex, Preview, taxa do Testing Center, uma história de falha e correção."), "Cael"),
+     ("6", b("Security and trust", "Segurança e confiança"), "3", b("Trust Layer, access control, verification inside Apex, adversarial tests.", "Trust Layer, controle de acesso, verificação dentro do Apex, testes adversariais."), "Danusio"),
+     ("7", b("Consumption, deployment and roadmap", "Consumo, deploy e roadmap"), "5", b("Consumption model, sandbox to production, performance tracking, Personal Design Consultant.", "Modelo de consumo, sandbox até produção, acompanhamento de performance, Personal Design Consultant."), "Cael"),
+     ("8", b("Close and the UAT ask", "Fechamento e pedido de UAT"), "1-2", b("Ready to proceed to UAT: what is proven, what is next.", "Pronto para seguir para UAT: o que está provado e o que vem a seguir."), "Leandro"),
     ]
-    out.append('<section id="agenda"><h2>%s</h2><p class="mut">%s</p>' % (b("Presentation plan (30 to 35 min)", "Plano da apresentação (30 a 35 min)"), b("Suggested split; owners to agree in task T15. Then 15 to 20 min of Q&A.", "Divisão sugerida; responsáveis a combinar na tarefa T15. Depois, 15 a 20 min de perguntas.")))
-    out.append(table(["#", b("Block", "Bloco"), "Min", b("Content", "Conteúdo"), b("Presenter", "Apresentador")], [r + (b("to assign", "a definir"),) for r in ag]))
+    out.append('<section id="agenda"><h2>%s</h2><p class="mut">%s</p>' % (b("Presentation plan (30 to 35 min)", "Plano da apresentação (30 a 35 min)"), b("Agreed on 2026-11-01 (T15). Then 15 to 20 min of Q&A.", "Combinado em 01/11/2026 (T15). Depois, 15 a 20 min de perguntas.")))
+    out.append(table(["#", b("Block", "Bloco"), "Min", b("Content", "Conteúdo"), b("Presenter", "Apresentador")], ag))
     out.append('</section>')
 
     # Timeline
