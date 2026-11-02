@@ -1,6 +1,6 @@
 # Home Advisor Capstone: project state
 
-**Read this first** at the start of any new session (Claude chat, Claude Code or a teammate). It is the memory of the project: what exists, what was decided, what was learned and what is next. Last updated: 2026-10-29.
+**Read this first** at the start of any new session (Claude chat, Claude Code or a teammate). It is the memory of the project: what exists, what was decided, what was learned and what is next. Last updated: 2026-11-02 (onsite week, Day 1).
 
 Keep it current: every time a decision is made, a test is run or a task closes, update this file in the same PR.
 
@@ -11,9 +11,11 @@ Keep it current: every time a decision is made, a test is run or a task closes, 
 | Program | Salesforce Professional Builder Onboarding, Seattle cohort (Oct 5), Capstone |
 | Team | Team 1: Leandro de Carvalho (owner, **Deployment Strategist, DS**), Danusio Guimarães Filho (**FDE**), Gabriel dos Santos (**FDE**), Cael Tarifa (**FDE**) (roster confirmed 2026-10-29, roles 2026-10-30; Wirland Filho moved to Team 3). Roles shown in the final deck (slides 1 and 4). Presentation split agreed 2026-11-01 (T15): Leandro blocks 1, 2, 8 (≈9.5 min); Danusio blocks 3, 6 (≈9 min); Gabriel block 4, live demo (≈9 min); Cael blocks 5, 7 (≈10 min). Demo: Gabriel Narrator, Cael Driver, Leandro Rep, Danusio Backstage. Build areas: Danusio agent / Apex (#44), Gabriel store site / handoff (#42), Cael tests (T098/T103 rerun) |
 | Use case | Home Furnishing Retailer: launching an AI-powered Home Advisor (official text in the Participant Guide Use Cases PDF) |
-| Build | Agentforce New Agent Builder with Agent Script, 5 subagents, 4 Apex actions used as tools, 1 prompt template, mock catalog API, fictional data |
-| Status | Deployed and tested in a Dev sandbox on 2026-10-28. Apex 7/7, Preview 19/20 scenarios (Apex 8/8 after the T09 FAQ fix, PR #52, deployed 2026-10-30). Testing Center pilot (6 cases) run on 2026-10-29: responses 6/6 pass; CSVs recalibrated; full 140-case run pending |
-| Biggest gaps | Rubric area 5 (Business Value Statement, consumption model, deployment plan, performance tracking) and area 6 (roles, final deck, rehearsal) |
+| Build | Agentforce New Agent Builder with Agent Script, **Version 5 active (frozen for the demo)**: 5 subagents, 5 Apex actions used as tools, 1 prompt template, Omni-Channel flow for the handoff (creates a Case), Experience Cloud store site with Enhanced Chat, mock catalog API, fictional data |
+| Status | Live on the store site. Testing Center on Version 5 (2026-10-31): 140-case suite **96%** (p95 8.0 s), golden set **97%** (29/30, p95 4.7 s; KPI 90%), Trust & Safety 17/17, Apex 11/11. Deliverables: final deck V7.3 (presenter per slide in the notes), technical deck V7, Build Brief V7, team site (Google Sites, Salesforce only), demo runbook with 18 panel questions |
+| Dates | Onsite week 2026-11-02 to 11-06 in Seattle: Day 1 (Mon 11-02) Build Brief peer review; Day 4 (Thu 11-05) individual Experience Quiz; Day 5 (Fri 11-06) Capstone presentation, 50 min (30-35 + 15-20 Q&A) |
+| Open | Team work: rehearsals (T18) with a target of about 8 min per person (the T15 split adds up to about 37.5 min, over the 35 min limit), confirm KPI definitions (T20), Agentforce Analytics dashboard (T27). Optional: T28 leftovers and the 6 remaining test fails. After approval: T23 |
+| Source of truth | **GitHub `main`** (since 2026-11-02, teammates commit directly). Before editing in iCloud, sync repo to iCloud (`rsync` without `--delete`, excludes .git and HomeAdvisor_revised.agent); then send changes back by PR. Never rsync iCloud to repo with `--delete` without pulling first |
 
 ## 2. Official requirements (sources: Participant Guide, Use Cases PDF, kickoff decks)
 
