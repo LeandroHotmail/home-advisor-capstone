@@ -30,3 +30,6 @@ node_modules/
 # Python caches (generators)
 __pycache__/
 *.pyc
+
+context/
+.claude/
