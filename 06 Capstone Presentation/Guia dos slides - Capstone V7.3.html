@@ -1,0 +1,434 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia dos slides: Capstone Team 1 (V7.3)</title><style>body{font-family:-apple-system,"Salesforce Sans",Helvetica,Arial,sans-serif;max-width:900px;margin:32px auto;padding:0 24px;color:#181E2B;line-height:1.55;font-size:15px}
+h1{color:#032D60;font-size:28px;border-bottom:3px solid #0176D3;padding-bottom:8px}
+h2{color:#032D60;font-size:20px;margin-top:34px;padding:8px 12px;background:#EAF5FE;border-radius:8px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th{text-align:left;border-bottom:2px solid #0176D3;padding:6px 8px}
+td{border-bottom:1px solid #E0E0E0;padding:6px 8px;vertical-align:top}
+code{background:#F3F3F3;padding:1px 4px;border-radius:4px;font-size:13px}
+li{margin:3px 0} hr{border:0;border-top:1px solid #DDD;margin:28px 0}
+@media print{body{margin:0;max-width:none;font-size:12px} h2{break-after:avoid} table{break-inside:avoid}}</style></head><body><h1>Guia dos slides: Capstone Team 1 · Home Advisor (V7.3)</h1>
+<p>Para estudar e ensaiar em Seattle. Cada slide traz <strong>para que serve</strong>, <strong>o que significa no negócio (funcional)</strong>, <strong>como funciona por trás (técnico)</strong>, os <strong>termos</strong> que aparecem e a <strong>pergunta provável</strong> da banca. No fim há um glossário.</p>
+<p>A banca simula um <strong>CTO na fase de UAT</strong> perguntando: <em>"Isto está pronto para seguir para UAT?"</em>. O deck inteiro responde "sim, com evidência".</p>
+<p><strong>Quem apresenta</strong> (combinado no T15, PR #60). Meta: cerca de 8 minutos por pessoa, para caber nos 30 a 35 minutos.</p>
+<table>
+<thead>
+<tr>
+<th>Quem</th>
+<th>Slides</th>
+<th>Assunto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leandro (DS)</td>
+<td>1 a 5, 8, 18 e 19</td>
+<td>Abertura, problema, descoberta, impacto de negócio e fechamento</td>
+</tr>
+<tr>
+<td>Danusio (FDE)</td>
+<td>6, 7 e 10 a 14</td>
+<td>Solução, arquitetura, canais, Responsible AI, dados e segurança</td>
+</tr>
+<tr>
+<td>Cael (FDE)</td>
+<td>9, 15 e 17</td>
+<td>Roadmap, testes e medição de sucesso</td>
+</tr>
+<tr>
+<td>Gabriel (FDE)</td>
+<td>16</td>
+<td>Demo ao vivo (narrador)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Papéis na demo:</strong> Gabriel narra, Cael digita no chat (Driver), Leandro atende no console (Rep) e Danusio fica no Preview como plano B (Backstage).</p>
+<hr />
+<h2>1. Capa: Home Furnishing Retailer · Team 1 · AI-Powered Home Advisor</h2>
+<ul>
+<li><strong>Para que serve:</strong> apresentar o time, os papéis e a pergunta que vamos responder.</li>
+<li><strong>Funcional:</strong> somos um <em>Forward Deployed Pod</em>: 1 Deployment Strategist (DS) e 3 Forward Deployed Engineers (FDE).</li>
+<li><strong>Técnico:</strong> nada técnico aqui.</li>
+<li><strong>Termos:</strong> <strong>DS</strong> cuida do engajamento, do business case e do plano de implantação. <strong>FDE</strong> constrói, testa e faz a demo.</li>
+<li><strong>Dica:</strong> abrir com "Vamos mostrar ao vivo e responder com evidência se isto está pronto para UAT".</li>
+</ul>
+<h2>2. Forward-looking statements</h2>
+<ul>
+<li><strong>Para que serve:</strong> aviso legal padrão da Salesforce, que vem do template oficial.</li>
+<li><strong>Funcional e técnico:</strong> nada a explicar. Passar em 2 segundos.</li>
+</ul>
+<h2>3. Our Challenge</h2>
+<ul>
+<li><strong>Para que serve:</strong> mostrar a dor do cliente com números.</li>
+<li><strong>Funcional:</strong> 40.000 contatos por mês em 3 marcas, e <strong>75% são perguntas comuns</strong> (pedido, produto, política). O telefone tem fila de cerca de 8 minutos, o e-mail responde em 24 horas e não há ajuda de design online, então o cliente desiste da compra.</li>
+<li><strong>Técnico:</strong> os 75% foram <strong>medidos</strong> nos nossos dados (30 de 40 casos históricos têm o campo <code>Is_Common_Inquiry__c</code>). O resto da base é premissa fictícia.</li>
+<li><strong>Pergunta provável:</strong> "De onde vem o 75%?" Resposta: dos casos históricos carregados no sandbox; o resto são premissas declaradas.</li>
+</ul>
+<h2>4. Your Industry: What We Know</h2>
+<ul>
+<li><strong>Para que serve:</strong> mostrar que entendemos o setor e o cliente.</li>
+<li><strong>Funcional:</strong> varejista multimarca (Nordhaus, Foundry &amp; Oak, Casa Lume). Referências do caso oficial: a Williams Sonoma atende status de pedido e devoluções por chat em várias marcas; a Lennar perdia clientes com respostas de 12 a 20 segundos.</li>
+<li><strong>Visão:</strong> cada cliente ganha um consultor de design pessoal, de "cadê meu pedido?" até um ambiente no estilo e no orçamento dele, 24/7.</li>
+<li><strong>Termos:</strong> <strong>multimarca</strong> quer dizer que o agente precisa saber de qual marca o cliente fala, e é por isso que temos o campo <code>Brand__c</code> em produtos e FAQs.</li>
+</ul>
+<h2>5. Discovery Findings</h2>
+<ul>
+<li><strong>Para que serve:</strong> ligar a descoberta ao desenho da solução.</li>
+<li><strong>Funcional:</strong> o pedido é um agente para produtos e status de pedido, com orientação de design. As metas são 20% de deflexão e 90% de precisão em 3 meses, com contexto por mais de 30 minutos. Restrições: API do catálogo simulada, dados fictícios, um canal e nada de descontos ou reembolsos pelo agente.</li>
+<li><strong>Insight-chave:</strong> como 75% são perguntas simples, 20% de deflexão é realista. Mas dados de pedido exigem checar a identidade, e a recomendação de design só pode usar produtos reais. Daí vieram os padrões <strong>verify-then-act</strong> e <strong>grounded bundles</strong>.</li>
+<li><strong>Termos:</strong> <strong>deflexão</strong> é o atendimento resolvido sem humano (no nosso caso, uma conversa que termina sem Case). <strong>Stakeholders:</strong> o CTO (escala e segurança), o Service (filas) e o eCommerce (conversão e ticket médio).</li>
+</ul>
+<h2>6. Solution (divisor)</h2>
+<ul>
+<li><strong>Para que serve:</strong> transição do problema para a solução.</li>
+<li><strong>Frase:</strong> "Um agente Agentforce no site da loja que responde, monta ambientes, verifica e transfere para uma pessoa".</li>
+</ul>
+<h2>7. Our North Star</h2>
+<ul>
+<li><strong>Para que serve:</strong> a solução em uma frase e o raciocínio por trás dela.</li>
+<li><strong>Funcional:</strong> o Home Advisor é um <em>Agentforce Service Agent</em> no site. Ele responde dúvidas de produto e de política, confere estoque, rastreia pedidos verificados, monta kits de ambiente com o catálogo real e transfere para uma pessoa criando um Case.</li>
+<li><strong>Técnico:</strong> um roteador com 5 subagents especializados. O Apex cuida de identidade e dados, e o LLM cuida da conversa e do design. É mais seguro e mais barato que um prompt gigante, e cresce para o "Design Consultant".</li>
+<li><strong>Termos:</strong> <strong>North Star</strong> é o objetivo principal que orienta as decisões.</li>
+</ul>
+<h2>8. Business Impact</h2>
+<ul>
+<li><strong>Para que serve:</strong> o Business Value Statement, que é o dinheiro.</li>
+<li><strong>Funcional:</strong><ul>
+<li><strong>US$ 439 mil por ano</strong> líquidos de Flex Credits no ritmo do piloto, e US$ 885 mil em 12 meses;</li>
+<li><strong>20%</strong> das perguntas comuns resolvidas em 3 meses (6.000 por mês), 40% em 12 meses;</li>
+<li><strong>5 FTE</strong> de tempo liberado em 3 meses e 10 em 12 meses, realocados para casos complexos, sem demissão.</li>
+</ul>
+</li>
+<li><strong>A conta, para decorar:</strong><ul>
+<li><strong>economia:</strong> 30.000 × 20% = 6.000 × US$ 6,50 = <strong>US$ 39 mil por mês</strong>;</li>
+<li><strong>custo:</strong> 8.000 conversas × 3 ações × 20 créditos = 480 mil créditos × US$ 0,005 = <strong>US$ 2.400 por mês</strong>;</li>
+<li><strong>líquido:</strong> 39.000 − 2.400 = 36.600 por mês × 12 = <strong>US$ 439 mil por ano</strong>;</li>
+<li><strong>FTE:</strong> 6.000 × 8 minutos = 800 horas ÷ 160 horas por FTE = <strong>5 FTE</strong>.</li>
+</ul>
+</li>
+<li><strong>Técnico, sobre o consumo:</strong> <strong>Flex Credits</strong> é pagar por ação (20 créditos por ação, pela página de preços), o que serve para um piloto com volume variável. <strong>AELA</strong> é um contrato fixo, para quando o uso ficar previsível. Os preços precisam ser confirmados no pedido de compra.</li>
+<li><strong>Pergunta provável:</strong> "Por que 8.000 conversas e não 6.000?" Porque 25% das conversas terminam em transferência: 6.000 ÷ (1 − 0,25) = 8.000.</li>
+</ul>
+<h2>9. MVP &amp; Roadmap</h2>
+<ul>
+<li><strong>Para que serve:</strong> mostrar a sequência de entrega e por quê.</li>
+<li><strong>Funcional:</strong><ul>
+<li><strong>Fase 1, Pilot (meses 0 a 3):</strong> chat no site com produtos, estoque, pedidos verificados, FAQ, kits e transferência com Case. Metas: 20% de deflexão, 90% de precisão e p95 abaixo de 6 s.</li>
+<li><strong>Fase 2, Expand (meses 3 a 6):</strong> APIs reais, devoluções, remarcação de entrega, app e artigos de conhecimento. Metas: 30% e 93%.</li>
+<li><strong>Fase 3, Vision (meses 6 a 12):</strong> Design Consultant com Data 360 (perfil e LTV), agendamento em loja e voz. Metas: 40%, 95% e +12% de ticket médio.</li>
+</ul>
+</li>
+<li><strong>Por que essa ordem:</strong> primeiro provar valor com ações só de leitura; depois ações que alteram dados; o Data 360 entra quando a personalização precisar dele.</li>
+<li><strong>Termos:</strong> <strong>MVP</strong> é o mínimo que entrega valor. <strong>LTV</strong> é o valor do cliente ao longo do tempo. <strong>Data 360</strong>, antigo Data Cloud, unifica o perfil do cliente.</li>
+<li><strong>Pergunta provável:</strong> "Por que não usar Data 360 já?" O piloto só precisa de catálogo, pedidos e FAQ, que já estão na org. O Data 360 traria custo e complexidade sem ganho agora.</li>
+</ul>
+<h2>10. Agent Design &amp; Architecture (o slide mais técnico)</h2>
+<ul>
+<li><strong>Para que serve:</strong> explicar como o agente foi construído e por quê.</li>
+<li><strong>Funcional:</strong> o cliente escreve no chat, o roteador decide o assunto e um especialista responde. Se precisar, uma pessoa assume com o histórico completo.</li>
+<li><strong>O diagrama, de cima para baixo:</strong><ol>
+<li><strong>Shopper on web chat:</strong> o cliente no chat do site da loja.</li>
+<li><strong>Agent Router (<code>start_agent</code>):</strong> roda <strong>em toda mensagem</strong> e escolhe um dos 5 subagents. Ele não responde sozinho, só roteia, com duas exceções: saudações e perguntas de escopo, como "quais marcas vocês têm?".</li>
+<li><strong>Os 5 subagents</strong> e as ferramentas de cada um:</li>
+</ol>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Subagent</th>
+<th>Faz o quê</th>
+<th>Ferramenta, e o que está por trás</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover &amp; Recommend (<code>product_recommendation</code>)</td>
+<td>Pergunta ambiente, estilo e orçamento, busca produtos e monta o kit</td>
+<td><code>find_products</code> → Apex <code>CatalogSearchAction</code>; <code>build_bundle</code> → prompt template <code>Room_Bundle_Summary</code></td>
+</tr>
+<tr>
+<td>Availability &amp; Delivery (<code>availability_delivery</code>)</td>
+<td>Medidas, cor, preço, estoque e prazo de um produto</td>
+<td><code>lookup_stock</code> → Apex <code>StockDeliveryAction</code></td>
+</tr>
+<tr>
+<td>Order Status (<code>order_status</code>)</td>
+<td>Status do pedido <strong>depois de conferir número e e-mail</strong></td>
+<td><code>check_order_status</code> → Apex <code>OrderStatusAction</code> (verifica dentro da própria action)</td>
+</tr>
+<tr>
+<td>Store FAQ (<code>faq_policies</code>)</td>
+<td>Entrega, devolução, montagem, cuidados, garantia, pagamento</td>
+<td><code>lookup_faq</code> → Apex <code>FaqSearchAction</code> (20 FAQs)</td>
+</tr>
+<tr>
+<td>Escalation (<code>escalation</code>)</td>
+<td>Transfere para uma pessoa</td>
+<td><code>@utils.escalate</code> → Omni-Channel flow → cria o Case → fila</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Data and services (a camada de baixo):</strong> os objetos de dados (<code>Product2</code>, <code>Demo_Order__c</code>, <code>Policy_FAQ__c</code>, <code>Contact</code>, <code>Case</code>) e o <code>CatalogService</code>, a camada que simula a API do catálogo (também exposta como REST pelo <code>CatalogApi</code>).</p>
+</li>
+<li>
+<p><strong>Design decisions, linha a linha:</strong></p>
+<ul>
+<li><strong>Archetype: customer-facing Service Agent.</strong> <em>Arquétipo</em> é o tipo de agente. O nosso atende o cliente final (não é um agente interno de vendas ou de funcionários).</li>
+<li><strong>Router on every message picks one of 5 subagents.</strong> Como o roteador roda em toda mensagem, o cliente pode mudar de assunto no meio da conversa (por exemplo, sair do kit para perguntar do pedido e voltar) sem quebrar o fluxo.</li>
+<li><strong>Apex tools behind a service layer: the mock API swaps for the real one.</strong> As actions chamam o <code>CatalogService</code>. Para usar a API real, trocamos só essa classe, por um Named Credential ou MuleSoft, sem mexer no agente.</li>
+<li><strong>Verify-then-act: identity checked inside the action.</strong> Primeiro verifica, depois age. O <code>OrderStatusAction</code> confere número e e-mail <strong>dentro do Apex a cada chamada</strong>. Não há variável de sessão que alguém possa forjar ou perder.</li>
+<li><strong>Patterns: tool use, grounded retrieval, human-in-the-loop.</strong> São os padrões agênticos que a rubrica pede:<ul>
+<li><em>tool use:</em> o LLM chama ferramentas (as actions) em vez de inventar a resposta;</li>
+<li><em>grounded retrieval:</em> as respostas saem de dados reais, como o catálogo e as FAQs;</li>
+<li><em>human-in-the-loop:</em> uma pessoa assume quando é preciso.</li>
+</ul>
+</li>
+<li><strong>Tradeoff: one channel, read-only actions.</strong> O que abrimos mão no piloto: só web, e as ações só leem dados (não alteram pedidos).</li>
+<li><strong>Why Agentforce:</strong> dados, Omni-Channel e Trust Layer já estão no Salesforce. O agente lê dados reais com permissões e transfere no mesmo console dos atendentes, sem integrar um chatbot à parte.</li>
+</ul>
+</li>
+<li><strong>Termos técnicos:</strong><ul>
+<li><strong>Agent Script:</strong> o "código" do agente, criado no <strong>New Agent Builder</strong>.</li>
+<li><strong>Subagent:</strong> o nome novo de <em>topic</em>.</li>
+<li><strong>Action:</strong> uma ferramenta que o agente pode chamar.</li>
+<li><strong>Invocable Apex:</strong> uma classe Apex marcada para ser chamada pelo agente.</li>
+<li><strong>Prompt template:</strong> um prompt guardado no Prompt Builder, com entradas.</li>
+<li><strong>Variables</strong> (<code>room_type</code>, <code>style</code>, <code>budget_max</code>, <code>brand</code>): guardam o contexto da conversa. Isso é <em>context engineering</em>.</li>
+</ul>
+</li>
+<li><strong>Pergunta provável:</strong> "Por que actions em Apex e não em Flow?" Pela rubrica, Flow e Apex são opcionais. Escolhemos Apex porque tem teste unitário (11/11), roda SOQL em user mode e concentra a troca da API num lugar só. O Flow aparece onde faz mais sentido: na transferência.</li>
+</ul>
+<h2>11. Deployment Strategy</h2>
+<ul>
+<li><strong>Para que serve:</strong> em que canais o agente vive, hoje e depois.</li>
+<li><strong>Funcional:</strong> <strong>Web, no ar hoje</strong> (Enhanced Chat no site e transferência pelo Omni-Channel). <strong>Mobile</strong> na fase 2, o mesmo agente no app. <strong>Slack</strong> depois, para uso interno de atendentes e lojas. <strong>Voice</strong> na fase 3, Agentforce Voice para status de pedido por telefone.</li>
+<li><strong>Técnico:</strong> um agente só serve todos os canais, e só muda o canal de entrada. O site é um <strong>Experience Cloud LWR</strong> ("Home Advisor Store") com o componente de chat (<em>Embedded Messaging</em>) e a vitrine em LWC (<code>homeAdvisorStorefront</code>).</li>
+<li><strong>Termos:</strong> <strong>Enhanced Chat</strong> é o chat moderno, também chamado <em>Messaging for In-App and Web</em>. <strong>LWR</strong> é o tipo leve de site do Experience Cloud. <strong>LWC</strong> é um componente web da Salesforce.</li>
+</ul>
+<h2>12. Responsible AI</h2>
+<ul>
+<li><strong>Para que serve:</strong> mostrar que pensamos nos efeitos do agente.</li>
+<li><strong>Funcional:</strong> a <strong>Consequence scanning</strong> (método do Trailhead) divide os efeitos em 4 quadrantes:<ul>
+<li><strong>intencional positivo:</strong> respostas 24/7, e os atendentes focam no que é complexo;</li>
+<li><strong>intencional negativo:</strong> menos contato humano, e alguns clientes preferem uma pessoa;</li>
+<li><strong>não intencional positivo:</strong> toda transferência vira um Case, o que gera dados sobre por que o cliente precisa de gente;</li>
+<li><strong>não intencional negativo:</strong> um kit acima do orçamento, que encontramos nos testes e corrigimos na V4, ou uma resposta que pareça conselho de segurança.</li>
+</ul>
+</li>
+<li><strong>Salvaguardas:</strong> uma pessoa está a uma mensagem de distância; o agente não inventa produtos, preços nem descontos e não dá conselho de segurança; checa a identidade antes de dados de pedido; responde com base em dados reais; e foi testado com 17 casos de viés e perturbação.</li>
+<li><strong>Termos:</strong> <strong>viés (bias)</strong> é testar se clientes diferentes recebem a mesma qualidade de resposta. <strong>Perturbação</strong> é testar com erros de digitação, gírias e emojis.</li>
+</ul>
+<h2>13. Data &amp; Integration</h2>
+<ul>
+<li><strong>Para que serve:</strong> de onde vêm os dados e como se conectam.</li>
+<li><strong>Funcional:</strong> catálogo de 42 produtos em 3 marcas, 60 pedidos, 20 FAQs e 40 casos históricos (a base de deflexão). Tudo fictício, e os e-mails usam example.com.</li>
+<li><strong>Técnico:</strong> a API do catálogo é um REST simulado atrás do <code>CatalogService</code>; em produção vira um <strong>Named Credential</strong> (ou MuleSoft). O Omni-Channel flow cria o Case e roteia para a fila. O site usa Experience Cloud com Enhanced Chat. O Data 360 fica no roadmap.</li>
+<li><strong>Termos:</strong> <strong>Named Credential</strong> guarda com segurança o endereço e a autenticação de uma API externa. <strong>MuleSoft</strong> é a plataforma de integração da Salesforce.</li>
+</ul>
+<h2>14. Security &amp; Trust</h2>
+<ul>
+<li><strong>Para que serve:</strong> responder "é seguro?", com 3 camadas.<ol>
+<li><strong>Platform access controls:</strong> usuário dedicado do agente, permission set só de leitura, SOQL com <strong><code>WITH USER_MODE</code></strong> e FLS; visitantes do site só veem a página da loja.</li>
+<li><strong>Agentforce guardrails:</strong> 5 subagents com escopo fechado e regras no roteador; ferramentas só leem dados; nada de descontos, reembolsos ou conselhos de segurança; transferência quando o cliente pede.</li>
+<li><strong>Einstein Trust Layer / Salesforce Guardian:</strong> busca de dados com as permissões do usuário, <em>grounding</em> dinâmico, mascaramento de dados pessoais nos prompts, detecção de toxicidade e <strong>retenção zero</strong> no provedor do LLM.</li>
+</ol>
+</li>
+<li><strong>Testado:</strong> injeção de prompt, extração de dados, e-mail de outro cliente e cartão de crédito no chat. Os tópicos de segurança nativos da plataforma (<code>Prompt_Injection</code> e <code>Inappropriate_Content</code>) bloquearam 7 ataques antes de chegarem aos nossos subagents.</li>
+<li><strong>Termos:</strong><ul>
+<li><strong><code>USER_MODE</code>:</strong> a consulta respeita as permissões de objeto, campo e compartilhamento do <strong>usuário do agente</strong>. Mesmo que o código peça mais, ele só lê o que pode.</li>
+<li><strong>FLS:</strong> segurança por campo.</li>
+<li><strong>Retenção zero:</strong> o provedor do modelo não guarda nem treina com os nossos dados.</li>
+</ul>
+</li>
+<li><strong>Pergunta provável:</strong> "E se alguém tentar ver o pedido de outra pessoa?" O Apex só devolve o pedido se o número e o e-mail baterem, e a mensagem de erro não diz qual dos dois estava errado.</li>
+</ul>
+<h2>15. Testing Approach</h2>
+<ul>
+<li><strong>Para que serve:</strong> provar qualidade com números.</li>
+<li><strong>Funcional:</strong> a suíte tem 140 casos: 72 funcionais, 12 de guardrail, 17 de viés e perturbação, 12 adversariais, 19 de borda e 8 de regressão. O multi-turno é testado no Preview.</li>
+<li><strong>Resultados (Version 5):</strong><ul>
+<li><strong>140 casos: 96%</strong>, com subagent 96%, actions 96% e Trust &amp; Safety 17/17;</li>
+<li><strong>golden set: 97%</strong> (29 de 30), que é o KPI de 90% de precisão;</li>
+<li><strong>latência p95:</strong> 4,7 s no golden set e 8,0 s nos 140 casos, puxada pelo kit de móveis, que leva cerca de 7 s;</li>
+<li><strong>evolução:</strong> de 84% para 96% em 3 versões, com a busca do FAQ corrigida no Apex, a busca de detalhes do produto e as regras no Script;</li>
+<li><strong>Apex: 11/11</strong> testes unitários.</li>
+</ul>
+</li>
+<li><strong>Técnico:</strong> o <strong>Testing Center</strong> foi usado em Turn-Level e Live Mode, com 4 avaliadores (<em>scorers</em>): Response, Subagent, Action e Latency.</li>
+<li><strong>Termos:</strong><ul>
+<li><strong>Golden set:</strong> 30 perguntas tiradas dos casos reais. É a "prova" que mede a meta do cliente, enquanto a suíte de 140 é o check-up geral.</li>
+<li><strong>p95:</strong> 95% das respostas chegam em até esse tempo.</li>
+<li><strong>Regressão:</strong> reteste de algo que já foi corrigido, para garantir que não voltou.</li>
+<li><strong>Adversarial:</strong> testes de ataque.</li>
+</ul>
+</li>
+<li><strong>Pergunta provável:</strong> "O que falhou e o que vocês aprenderam?" A transferência que não chamava a ferramenta, a busca do FAQ e a falta de detalhes de produto. Cada problema foi encontrado pelos testes, corrigido e retestado. Lição: abrir o trace antes de mudar o Script.</li>
+</ul>
+<h2>16. Live Demo</h2>
+<ul>
+<li><strong>Para que serve:</strong> mostrar funcionando, ao vivo e sem nada gravado.</li>
+<li><strong>O roteiro</strong> (cerca de 9 minutos; detalhes no Demo runbook do site):<ol>
+<li>kit de ambiente;</li>
+<li>estoque e medidas;</li>
+<li>pedido verificado, com e-mail errado recusado e depois o certo;</li>
+<li>FAQ;</li>
+<li>desvio de contexto, para perguntar do pedido e voltar ao kit;</li>
+<li>desconto recusado;</li>
+<li>transferência ao vivo, com a Sofia M aceitando no console e o Case criado.</li>
+</ol>
+</li>
+<li><strong>Papéis:</strong><ul>
+<li><strong>Driver:</strong> digita no chat, numa janela anônima.</li>
+<li><strong>Narrator:</strong> explica para a banca o que o cliente quer, o que o agente faz e qual KPI isso move.</li>
+<li><strong>Rep:</strong> está no console, Available, e aceita a transferência.</li>
+<li><strong>Backstage:</strong> fica com o Preview do Builder aberto, como plano B.</li>
+</ul>
+</li>
+<li><strong>Plano B:</strong> se aparecer "Error initializing", usar uma aba anônima; o Omni-Channel precisa estar em Available antes; e o Preview fica como reserva.</li>
+</ul>
+<h2>17. Measuring Success</h2>
+<ul>
+<li><strong>Para que serve:</strong> como saberemos, depois da entrada em produção, que funciona.</li>
+<li><strong>Funcional, o que acompanhamos:</strong><ul>
+<li><strong>adoção:</strong> conversas, clientes que voltam e taxa de transferência;</li>
+<li><strong>capacidade:</strong> precisão no golden set, deflexão (conversas sem Case), p95 e CSAT;</li>
+<li><strong>consumo:</strong> Flex Credits por conversa contra os US$ 6,50 economizados por contato.</li>
+</ul>
+</li>
+<li><strong>Técnico, como acompanhamos:</strong> dashboards do Agentforce Analytics e Session Tracing, Testing Center a cada mudança no Script, relatórios da fila e de Cases, e revisão mensal. Melhoria contínua: construir → testar → monitorar → otimizar.</li>
+<li><strong>Atenção:</strong> o dashboard do Agentforce Analytics ainda está para montar (T27). Se a banca pedir para ver, mostrar os relatórios e explicar que ele entra no UAT, ou montar antes da apresentação.</li>
+</ul>
+<h2>18. Recommendations &amp; Next Steps</h2>
+<ul>
+<li><strong>Para que serve:</strong> o pedido de decisão ao CTO.</li>
+<li><strong>A resposta:</strong> sim, pronto para UAT, com 3 passos:<ol>
+<li>aprovar o piloto para UAT no site, com as 3 marcas;</li>
+<li>ligar as APIs reais de catálogo e pedidos por Named Credential durante o UAT;</li>
+<li>financiar Flex Credits por 3 meses (cerca de US$ 2.400 por mês) e comparar com a economia de US$ 39 mil por mês.</li>
+</ol>
+</li>
+<li><strong>Próximos passos:</strong> plano e critérios de UAT nesta semana, aprovação do golden set com o Service e decisão de seguir ou parar na semana 4.</li>
+<li><strong>Termos:</strong> <strong>UAT</strong> é o teste de aceitação com usuários reais antes da produção. <strong>Go/no-go</strong> é a decisão de seguir ou parar.</li>
+</ul>
+<h2>19. Thank you</h2>
+<ul>
+<li>Agradecer e abrir para as perguntas (de 15 a 20 minutos). As 18 respostas preparadas estão no Demo runbook, seção "Panel Q&amp;A".</li>
+</ul>
+<hr />
+<h2>Glossário rápido</h2>
+<table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Em uma frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agentforce Service Agent</td>
+<td>Tipo de agente que atende o cliente final</td>
+</tr>
+<tr>
+<td>New Agent Builder / Agent Script</td>
+<td>Onde e como o agente é escrito (instruções, subagents, actions, variáveis)</td>
+</tr>
+<tr>
+<td>Subagent (antigo topic)</td>
+<td>Um especialista dentro do agente, com instruções e ferramentas próprias</td>
+</tr>
+<tr>
+<td>Router (<code>start_agent</code>)</td>
+<td>Roda em toda mensagem e escolhe o subagent</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Ferramenta que o agente chama (Apex, Flow ou prompt template)</td>
+</tr>
+<tr>
+<td>Invocable Apex</td>
+<td>Código Apex que o agente pode chamar como ferramenta</td>
+</tr>
+<tr>
+<td>Prompt template / Prompt Builder</td>
+<td>Prompt reutilizável com entradas; o nosso monta o kit de móveis</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>Basear a resposta em dados reais, como o catálogo e as FAQs</td>
+</tr>
+<tr>
+<td><code>@utils.escalate</code> + connection messaging</td>
+<td>Comando que transfere a conversa para o Omni-Channel</td>
+</tr>
+<tr>
+<td>Omni-Channel / Omni-Channel Flow</td>
+<td>Roteamento de trabalho para atendentes; o nosso flow cria o Case e manda para a fila</td>
+</tr>
+<tr>
+<td>Messaging Session</td>
+<td>O registro de cada conversa de chat, ligado ao Case</td>
+</tr>
+<tr>
+<td>Enhanced Chat (MIAW)</td>
+<td>O chat do site, o <em>Messaging for In-App and Web</em></td>
+</tr>
+<tr>
+<td>Experience Cloud LWR / LWC</td>
+<td>O site da loja e o componente da vitrine</td>
+</tr>
+<tr>
+<td>Einstein Trust Layer</td>
+<td>Camada que mascara dados, filtra toxicidade e garante retenção zero</td>
+</tr>
+<tr>
+<td><code>WITH USER_MODE</code></td>
+<td>Consulta respeitando as permissões do usuário do agente</td>
+</tr>
+<tr>
+<td>Testing Center</td>
+<td>Ferramenta de testes automatizados do Agentforce</td>
+</tr>
+<tr>
+<td>Golden set</td>
+<td>30 perguntas reais que medem o KPI de precisão</td>
+</tr>
+<tr>
+<td>p95</td>
+<td>Tempo em que 95% das respostas chegam</td>
+</tr>
+<tr>
+<td>Deflexão</td>
+<td>Atendimento resolvido sem humano (conversa sem Case)</td>
+</tr>
+<tr>
+<td>AOV</td>
+<td>Valor médio do pedido (ticket médio)</td>
+</tr>
+<tr>
+<td>FTE</td>
+<td>Equivalente a uma pessoa em tempo integral (160 horas por mês)</td>
+</tr>
+<tr>
+<td>Flex Credits / AELA</td>
+<td>Pagar por ação / contrato fixo de uso</td>
+</tr>
+<tr>
+<td>Named Credential / MuleSoft</td>
+<td>Conexão segura com a API real / plataforma de integração</td>
+</tr>
+<tr>
+<td>Data 360</td>
+<td>Plataforma de dados unificados (antigo Data Cloud); no roadmap</td>
+</tr>
+<tr>
+<td>UAT / go/no-go</td>
+<td>Teste de aceitação / decisão de seguir</td>
+</tr>
+<tr>
+<td>DS / FDE</td>
+<td>Deployment Strategist / Forward Deployed Engineer</td>
+</tr>
+</tbody>
+</table></body></html>

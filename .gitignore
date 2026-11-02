@@ -33,3 +33,8 @@ __pycache__/
 
 context/
 .claude/
+
+# Personal files kept next to the project (not part of the Capstone)
+Novo_Cargo_*.md
+linkedin_*.png
+HomeAdvisor_revised.agent
