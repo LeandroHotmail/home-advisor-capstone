@@ -140,4 +140,51 @@ private class HomeAdvisorTests {
         r.question = 'If the sofa does not fit, can I send it back?';
         System.assert(FaqSearchAction.run(new List<FaqSearchAction.Request>{ r })[0].answer.contains('30 days'));
     }
+
+    // V6b: bundle picked in code
+    private static void addBundlePieces() {
+        insert new List<Product2>{
+            new Product2(Name = 'Test Coffee Table', ProductCode = 'TST-004', IsActive = true, Category__c = 'Coffee Table', Style__c = 'Scandinavian',
+                Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = 200, Width_cm__c = 100, Depth_cm__c = 60, Height_cm__c = 45,
+                Stock_Qty__c = 2, Delivery_Days__c = 5),
+            new Product2(Name = 'Test Rug', ProductCode = 'TST-005', IsActive = true, Category__c = 'Rug', Style__c = 'Scandinavian',
+                Brand__c = 'Nordhaus', Room_Types__c = 'Living Room;Bedroom', Price__c = 150, Width_cm__c = 200, Depth_cm__c = 140, Height_cm__c = 1,
+                Stock_Qty__c = 4, Delivery_Days__c = 5)
+        };
+    }
+
+    @IsTest
+    static void bundleStaysWithinBudget() {
+        addBundlePieces();
+        BundleBuilderAction.Request r = new BundleBuilderAction.Request();
+        r.roomType = 'Living Room';
+        r.style = 'Scandinavian';
+        r.budgetMax = 1200;
+        String m = BundleBuilderAction.run(new List<BundleBuilderAction.Request>{ r })[0].productsSummary;
+        System.assert(m.startsWith('Total: $1150 of your $1200 budget'), m);
+        System.assert(m.contains('TST-001') && m.contains('TST-004') && m.contains('TST-005'), m);
+        System.assert(!m.contains('TST-002'), m); // out of stock
+        System.assert(!m.contains('Budget note'), m);
+
+        String tight = CatalogService.bundleSummary('Living Room', 'Scandinavian', 1000, null);
+        System.assert(tight.startsWith('Total: $1000 of your $1000 budget'), tight);
+        System.assert(tight.contains('Budget note: only 2 pieces fit'), tight);
+    }
+
+    @IsTest
+    static void bundleWithTinyBudgetOrNoMatch() {
+        String m = CatalogService.bundleSummary('Living Room', 'Scandinavian', 50, null);
+        System.assert(m.startsWith('No matching piece fits the $50 budget'), m);
+        System.assert(m.contains('TST-001'), m);
+        System.assertEquals('', CatalogService.bundleSummary('Living Room', 'Boho', 2000, null));
+        System.assertEquals('', CatalogService.bundleSummary('Living Room', 'Scandinavian', null, null));
+    }
+
+    @IsTest
+    static void bundleFallsBackToOtherBrands() {
+        String m = CatalogService.bundleSummary('Living Room', 'Scandinavian', 2000, 'Casa Lume');
+        System.assert(m.startsWith('No Casa Lume pieces match this request.'), m);
+        System.assert(m.contains('Total: $800 of your $2000 budget'), m);
+        System.assert(!m.contains('Budget note'), m); // the catalog, not the budget, has only one piece
+    }
 }
