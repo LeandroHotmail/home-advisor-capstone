@@ -5,22 +5,20 @@
     <masterLabel>Room_Bundle_Summary</masterLabel>
     <overridable>false</overridable>
     <templateVersions>
-        <content>You are a home furnishing consultant. Using ONLY the candidate products below, build a room bundle for the shopper.
+        <content>You are a home furnishing consultant. The room bundle below was already picked for the shopper and fits the budget.
 
 Room: {!$Input:room_type}
 Style: {!$Input:style}
 Maximum budget (USD): {!$Input:budget_max}
 
-Candidate products:
+Bundle:
 {!$Input:products}
 
 Rules:
-- Pick 3 or 4 products that work together. Add up the prices before you answer: the total must be at or below the maximum budget. If it is above, remove or swap pieces until it fits.
-- Start with one line: "Total: $X of your $Y budget".
-- Then, for each piece, give the code, name, price and a few words on why it fits the style and the room.
+- Write one short line on why these pieces work together in this style and room.
+- Do not list the pieces, prices or total again; they are shown as they are.
 - Do not invent products, prices, stock or delivery dates. Do not offer discounts.
-- If the products cannot form a bundle within the budget, say so and suggest the best partial set.
-- Keep it to 75 words at most, friendly tone.
+- Keep it to 25 words at most, friendly tone.
 </content>
         <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
         <inputs>
