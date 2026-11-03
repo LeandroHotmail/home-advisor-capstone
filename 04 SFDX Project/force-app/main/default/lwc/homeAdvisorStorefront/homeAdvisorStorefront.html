@@ -37,7 +37,7 @@
             <h2>Featured pieces</h2><p class="lead">Real items from our catalog. Ask the advisor about stock and delivery.</p>
             <div class="grid g4">
                 <template for:each={products} for:item="p"><div key={p.code} class="card">
-                    <img src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
+                    <img class="photo" src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
                     <span class="code">{p.code}</span><span class={p.stockClass}>{p.stock}</span>
                     <div class="meta"><span class="price">{p.price}</span><button class="btn small light" data-prompt={p.prompt} onclick={handleAsk}>Ask about it</button></div></div></div></template>
             </div>
