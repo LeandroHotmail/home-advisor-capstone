@@ -38,7 +38,7 @@ def products():
         p = recs[code]
         stock = p.get("Stock_Qty__c") or 0
         out.append({"code": code, "name": p["Name"], "brand": p["Brand__c"], "style": p["Style__c"], "category": p["Category__c"],
-                    "price": "$" + format(int(p["Price__c"]), ","), "img": "p_%s.jpg" % code.lower().replace("-", "_"),
+                    "price": "$" + format(int(p["Price__c"]), ","), "img": "p_%s.svg" % code.lower().replace("-", "_"),
                     "stock": ("In stock · about %s days" % p.get("Delivery_Days__c")) if stock else "Out of stock",
                     "prompt": "Is the %s (%s) in stock?" % (p["Name"], code)})
     return out
@@ -51,7 +51,7 @@ def assets():
     for b in art.BRANDS:
         files["brand_%s.svg" % b.split()[0].lower()] = art.brand_mark(b)
     for p in products():
-        files[p["img"]] = open(HERE + "/photos/" + p["img"], "rb").read()
+        files[p["img"]] = art.product(p["category"], p["brand"])
     return files
 
 
@@ -83,7 +83,6 @@ section.block .lead{margin:0 0 22px;color:#5E6B63;font-size:16px}
 .grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:#FFFFFF;border:1px solid #EAE3D8;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;height:auto;display:block}
-.card img.photo{aspect-ratio:1/1;object-fit:cover;background:#FFFFFF}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:17px}
 .card p{margin:0;font-size:14px;color:#5E6B63;line-height:1.45}
@@ -144,7 +143,7 @@ LWC_HTML = """<template>
             <h2>Featured pieces</h2><p class="lead">Real items from our catalog. Ask the advisor about stock and delivery.</p>
             <div class="grid g4">
                 <template for:each={products} for:item="p"><div key={p.code} class="card">
-                    <img class="photo" src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
+                    <img src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
                     <span class="code">{p.code}</span><span class={p.stockClass}>{p.stock}</span>
                     <div class="meta"><span class="price">{p.price}</span><button class="btn small light" data-prompt={p.prompt} onclick={handleAsk}>Ask about it</button></div></div></div></template>
             </div>
@@ -237,7 +236,7 @@ SR_META = """<?xml version="1.0" encoding="UTF-8"?>
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>
     <contentType>application/zip</contentType>
-    <description>Illustrations and product photos for the Home Advisor Store storefront (fictional brands).</description>
+    <description>Original illustrations for the Home Advisor Store storefront (fictional brands).</description>
 </StaticResource>
 """
 
@@ -253,14 +252,14 @@ def data():
 
 
 def preview(files, rooms, brands, prods, chips):
-    uri = lambda n: ("data:image/jpeg;base64," + base64.b64encode(files[n]).decode()) if n.endswith(".jpg") else ("data:image/svg+xml;base64," + base64.b64encode(files[n].encode()).decode())
+    uri = lambda n: "data:image/svg+xml;base64," + base64.b64encode(files[n].encode()).decode()
     h = LWC_HTML
     h = h.replace("<template>\n", "", 1).rsplit("</template>", 1)[0]
     blocks = {
         "chips": "".join('<span class="chip">%s</span>' % H.escape(c["label"]) for c in chips),
         "rooms": "".join('<div class="card room"><img src="%s" alt=""><div class="body"><h3>%s</h3><p>%s</p><p class="code">“%s”</p></div></div>' % (uri(r["img"]), r["title"], r["text"], r["prompt"]) for r in rooms),
         "brands": "".join('<div class="card"><img src="%s" alt=""><div class="body"><span class="brandtag">%s</span><p>%s</p><div class="meta"><span></span><button class="btn small light">Explore %s</button></div></div></div>' % (uri(b["img"]), b["style"], b["text"], H.escape(b["name"])) for b in brands),
-        "products": "".join('<div class="card"><img class="photo" src="%s" alt=""><div class="body"><span class="brandtag">%s · %s</span><h3>%s</h3><span class="code">%s</span><span class="%s">%s</span><div class="meta"><span class="price">%s</span><button class="btn small light">Ask about it</button></div></div></div>' % (
+        "products": "".join('<div class="card"><img src="%s" alt=""><div class="body"><span class="brandtag">%s · %s</span><h3>%s</h3><span class="code">%s</span><span class="%s">%s</span><div class="meta"><span class="price">%s</span><button class="btn small light">Ask about it</button></div></div></div>' % (
             uri(p["img"]), H.escape(p["brand"]), p["style"], p["name"], p["code"], "stock out" if p["stock"] == "Out of stock" else "stock", p["stock"], p["price"]) for p in prods),
     }
     import re
