@@ -2,5 +2,5 @@
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>
     <contentType>application/zip</contentType>
-    <description>Illustrations and product photos for the Home Advisor Store storefront (fictional brands).</description>
+    <description>Original illustrations for the Home Advisor Store storefront (fictional brands).</description>
 </StaticResource>
