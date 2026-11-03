@@ -42,14 +42,20 @@ TASKS = [
   "Done 2026-10-29: agent live on the Home Advisor Store site; handoff with auto Case tested end to end.", "Feito em 29/10/2026: agente no ar no site Home Advisor Store; handoff com caso automático testado de ponta a ponta."),
  ("T25", "2", M, "Leandro", "Done", "Deploy the Home Advisor Lightning app (tabs, list views, App Access permission set) to show the data the agent reads", "Implantar o app Lightning Home Advisor (abas, list views, permission set de acesso) para mostrar os dados que o agente lê",
   "App visible in the App Launcher; list views show catalog, orders, FAQs and the deflection baseline.", "App visível no App Launcher; list views mostram catálogo, pedidos, FAQs e a base da deflexão."),
- ("T23", "ops", L, "TBD", "To do", "After approval: hibernate Data Cloud in the demo org", "Depois da aprovação: hibernar o Data Cloud da demo org",
+ ("T23", "ops", L, "Leandro", "To do", "After approval: hibernate Data Cloud in the demo org", "Depois da aprovação: hibernar o Data Cloud da demo org",
   "Data Cloud Hibernate QBrix deployed.", "QBrix Data Cloud Hibernate implantado."),
  ("T26", "2", H, "Leandro", "Done", "Design the Home Advisor Store storefront with product and store images", "Montar a vitrine do Home Advisor Store com imagens dos produtos e da loja",
   "Banner, the 3 brands, room shortcuts, product images (fictional), chat branding; published with a description.", "Banner, as 3 marcas, atalhos por cômodo, imagens de produtos (fictícias), visual do chat; publicado com descrição."),
- ("T27", "3", M, "TBD", "To do", "Set up observability (Agentforce Analytics, traces) and measure end-to-end latency on 5 prompts", "Configurar a observabilidade (Agentforce Analytics, traces) e medir a latência ponta a ponta em 5 perguntas",
+ ("T27", "3", M, "Gabriel", "To do", "Set up observability (Agentforce Analytics, traces) and measure end-to-end latency on 5 prompts", "Configurar a observabilidade (Agentforce Analytics, traces) e medir a latência ponta a ponta em 5 perguntas",
   "Analytics on; one report for deflection, handoff and latency; p95 latency recorded against the < 6 s target; trace shown in the demo. (Includes former T11.)", "Analytics ligado; um relatório de deflexão, handoff e latência; latência p95 registrada contra a meta de < 6 s; trace mostrado na demo. (Inclui o antigo T11.)"),
- ("T28", "3", M, "TBD", "In progress", "Script fixes: bundle within budget with the total shown, unused variables removed, Portuguese input retested", "Ajustes no Script: bundle dentro do orçamento com total visível, variáveis sem uso removidas, mensagem em português retestada",
+ ("T28", "3", M, "Danusio", "In progress", "Script fixes: bundle within budget with the total shown, unused variables removed, Portuguese input retested", "Ajustes no Script: bundle dentro do orçamento com total visível, variáveis sem uso removidas, mensagem em português retestada",
   "Industrial $2,000 no longer returns $2,207; total visible; no unused-variable warnings; scenario 18 retested; regression test added. (Includes former T22.)", "Industrial com US$ 2.000 não retorna mais US$ 2.207; total visível; sem avisos de variável sem uso; cenário 18 retestado; teste de regressão adicionado. (Inclui o antigo T22.)"),
+ ("T30", "2", H, "Danusio", "In progress", "Capstone surprise twist 3: hit a 5-second response target (Mandatory Performance Constraint)", "Twist surpresa do Capstone nº 3: responder em até 5 segundos (Mandatory Performance Constraint)",
+  "Version 6 tested by Wed 11-04: p95 under 5 s on the 140-case suite and golden set at 95% or more, then activated; otherwise stay on Version 5 and present the plan with measured numbers. Answer ready for the panel either way.", "Version 6 testada até quarta 04/11: p95 abaixo de 5 s na suíte de 140 e golden set em 95% ou mais, e então ativada; senão, ficar na Version 5 e apresentar o plano com os números medidos. Resposta pronta para a banca nos dois casos."),
+ ("T31", "3", H, "Cael", "To do", "Test Version 6 for the latency twist: regression, golden set and 140-case suite (check the version in the suite header)", "Testar a Version 6 do twist de latência: regressão, golden set e suíte de 140 (conferir a versão no topo da suíte)",
+  "Wed 11-04: exports saved in tests/results with date, version, pass rates and p95; results recorded in PROJECT_STATE.", "Quarta 04/11: exports salvos em tests/results com data, versão, taxas e p95; resultados registrados no PROJECT_STATE."),
+ ("T32", "6", H, "Leandro", "To do", "Panel story for the latency twist, ready for both outcomes (Version 6 activated, or Version 5 with the plan and measured numbers)", "Narrativa para a banca sobre o twist de latência, pronta para os dois cenários (Version 6 ativada, ou Version 5 com o plano e os números medidos)",
+  "Answer added to the demo runbook Panel Q&A and to the slide 15 or 17 notes, with the final numbers.", "Resposta no Panel Q&A do roteiro da demo e nas notas do slide 15 ou 17, com os números finais."),
  ("T29", "ops", M, "Leandro", "Done", "Give the team access: GitHub collaborators, reps in the org and a friendly rep name in the chat", "Dar acesso ao time: colaboradores no GitHub, atendentes na org e nome amigável no chat",
   "Invitations accepted and everyone can open PRs; Service Cloud User, App Access permission set and the console app for each rep; chat shows a friendly name instead of OrgFarm E. (Includes former T21.)", "Convites aceitos e todos abrem PRs; Service Cloud User, permission set de acesso e o app console para cada atendente; o chat mostra um nome amigável em vez de OrgFarm E. (Inclui o antigo T21.)"),
 ]
@@ -58,7 +64,7 @@ TASKS = [
 PHASE = {
  "T03": "Before onsite", "T04": "Before onsite", "T05": "Before onsite", "T06": "Before onsite", "T07": "Before onsite",
  "T09": "Before onsite", "T19": "Before onsite", "T20": "Before onsite", "T26": "Before onsite", "T28": "Before onsite",
- "T14": "Onsite", "T15": "Onsite", "T16": "Onsite", "T18": "Onsite", "T27": "Onsite", "T29": "Onsite",
+ "T14": "Onsite", "T15": "Onsite", "T16": "Onsite", "T18": "Onsite", "T27": "Onsite", "T29": "Onsite", "T30": "Onsite", "T31": "Onsite", "T32": "Onsite",
  "T23": "After approval",
 }
 PHASES = {"Before onsite": ("Before onsite", "Antes do onsite"), "Onsite": ("Onsite", "Onsite"), "After approval": ("After approval", "Depois da aprovação")}
