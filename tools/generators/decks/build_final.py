@@ -109,13 +109,13 @@ def build(prs):
     resize(s, 2473, w=5.6)
     drop(s, 2474)
     fill(s, 2475, ["Capstone Presentation"], WHITE, 18)
-    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs: Leandro slides 1-5, Danusio 6-7, Leandro 8, Cael 9, Danusio 10-14, Cael 15, Gabriel 16 (live demo), Cael 17, Leandro 18-19.")
+    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs, in slide order: Leandro slides 1-5, Danusio 6-15, Cael 16 (live demo, with Leandro driving the store site), Gabriel 17-19.")
 
     # 3 challenge
     s = S[2]
     fill(s, 2490, ["Give shoppers instant, accurate and personal help with products, orders and design, so service costs drop and sales grow."], "3FB4FF", 16, True)
     fill(s, 2489, [
-        [("Volume: ", True), ("40,000 service contacts a month across 3 brands; 75% are common questions about orders, products and policies.", False)],
+        [("Volume: ", True), ("Home Furnishing Retailer (HFR) gets 40,000 service contacts a month across 3 brands; 75% are common questions about orders, products and policies.", False)],
         [("Slow: ", True), ("phone queues of about 8 minutes and email replies in 24 hours frustrate shoppers.", False)],
         [("Generic: ", True), ("no personal design help online, so shoppers leave without buying.", False)],
     ], INK, 13, space=8)
@@ -124,12 +124,12 @@ def build(prs):
 
     # 4 industry
     s = S[3]
-    fill(s, 2499, ["A multi-brand furniture and décor retailer (Nordhaus, Foundry & Oak, Casa Lume), online and in stores.",
+    fill(s, 2499, ["HFR: multi-brand furniture and décor retailer (Nordhaus, Foundry & Oak, Casa Lume), online and in stores.",
                    "Peers: Williams Sonoma serves order status and returns by web chat across brands; Lennar lost shoppers to 12 to 20 s answers."], INK, 10)
     fill(s, 2502, ["Every shopper gets a personal design consultant: from “where is my order?” to a room that fits their style and budget, on any channel, 24/7."], INK, 12)
     fill(s, 2505, [TEAM[0] + " — " + ROLE[TEAM[0]] + " · " + TEAM[1] + " — FDE", TEAM[2] + " — FDE · " + TEAM[3] + " — FDE"], INK, 11)
     resize(s, 2505, w=8.6, h=1.0)
-    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents an equal part and explains what they built: Danusio the design, architecture and security; Gabriel the live demo; Cael testing, roadmap and measuring success.")
+    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents a part in slide order and explains what they built: Leandro the problem and discovery; Danusio the solution, business impact, architecture, security and testing; Cael the live demo; Gabriel measuring success and the close.")
 
     # 5 discovery
     s = S[4]
@@ -140,7 +140,12 @@ def build(prs):
     fill(s, 2523, ["CTO: scale and security. Service: deflection and queues. eCommerce: conversion and AOV."], INK, 10)
     fill(s, 2526, ["Peak season volume; competitors already chat on their sites."], INK, 10)
     fill(s, 2528, [[("Key Discovery Insight: ", True), ("75% of past cases are common questions, so 20% deflection is realistic. But order data needs an identity check and design advice must use only real catalog items, which led to verify-then-act and grounded bundles.", False)]], WHITE, 11)
-    notes(s, "Leandro: The insight is the bridge to the design: high volume of simple questions plus two risks (privacy and invented products).")
+    pb = textbox(s, 0.44, 3.92, 9.1, 0.35, "Persona: ", INK, 10.5)
+    pb.text_frame.paragraphs[0].runs[0].font.bold = True
+    r = pb.text_frame.paragraphs[0].add_run()
+    r.text = "online shoppers of the 3 brands, mostly on mobile, who want room ideas and fast answers; service reps get only complex cases."
+    r.font.name, r.font.size, r.font.color.rgb = FONT, Pt(10.5), RGBColor.from_string(INK)
+    notes(s, "Leandro: Persona first: the online shopper of the 3 brands, mostly on mobile, who wants ideas that fit the room and a clear answer on stock, orders and policies without waiting; and the service rep, who should receive only the complex cases, with the summary. The insight is the bridge to the design: high volume of simple questions plus two risks (privacy and invented products).")
 
     # 6 solution divider
     s = S[5]
@@ -169,7 +174,7 @@ def build(prs):
             format(I3[1], ","), k(I3[2]), format(C3["chats"], ","), C3["credits"] // 1000, format(int(C3["cost"]), ",")), False)],
         [("Consumption model: ", True), ("Flex Credits (pay per action) for a pilot with variable volume; move to an AELA when usage is predictable.", False)],
     ], WHITE, 10.5)
-    notes(s, "Leandro: Assumptions: 40,000 contacts a month, 75% common (measured), $6.50 per contact, 8-minute handle time, 160 h per FTE, 3 actions per chat. Pricing: 20 Flex Credits per action on the Agentforce pricing page; $500 per 100,000 credits list price per pricing guides; confirm on the order form. FTE are redeployed to complex cases, not cut.")
+    notes(s, "Danusio: Assumptions: 40,000 contacts a month, 75% common (measured), $6.50 per contact, 8-minute handle time, 160 h per FTE, 3 actions per chat. Pricing: 20 Flex Credits per action on the Agentforce pricing page; $500 per 100,000 credits list price per pricing guides; confirm on the order form. FTE are redeployed to complex cases, not cut.")
 
     # 9 roadmap (phase names and months match usecase/kpis.py)
     s = S[8]
@@ -183,7 +188,7 @@ def build(prs):
     fill(s, 2581, [[("Months 6-12. ", True), ("Personal Design Consultant: Data 360 profile and LTV for personal recommendations, store appointments, voice.", False)],
                    "Targets 40% deflection, 95% accuracy, +12% AOV."], INK, 10, space=5)
     fill(s, 2583, [[("Why this sequence: ", True), ("prove value on the highest-volume questions with read-only actions first; add actions that change data after accuracy is proven; add Data 360 when personalization needs it.", False)]], INK, 10.5)
-    notes(s, "Cael: Same phases and targets as the use case page (3, 6 and 12 months). Data 360 is not in the pilot on purpose: the pilot needs catalog, orders and FAQs, which live in the org. It comes in Phase 3 for the unified profile, LTV and personal recommendations; RAG earlier only if FAQ content grows or retrieval fails.")
+    notes(s, "Danusio: Same phases and targets as the use case page (3, 6 and 12 months). Data 360 is not in the pilot on purpose: the pilot needs catalog, orders and FAQs, which live in the org. It comes in Phase 3 for the unified profile, LTV and personal recommendations; RAG earlier only if FAQ content grows or retrieval fails.")
 
     # 10 architecture
     s = S[9]
@@ -255,10 +260,10 @@ def build(prs):
                    [("Found and fixed: ", True), ("84% → 96% in three versions: FAQ search fix in Apex, a product-details lookup, Script rules for brands, order changes and delivery dates.", False)],
                    [("Latency: ", True), ("p95 4.7 s on the golden set, 8.0 s on all 140 (room bundles about 7 s); next: a shorter bundle prompt.", False)],
                    [("AI-assisted code review: ", True), ("Claude Code wrote and reviewed Apex and tests (11/11); every change went through a PR.", False)]], WHITE, 9.5, space=3)
-    notes(s, "Cael: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.")
+    notes(s, "Danusio: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.")
 
     # 16 live demo
-    notes(S[15], "Gabriel: About 9 minutes, live on the store site. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
+    notes(S[15], "Cael: About 9 minutes, live on the store site; Leandro types in the chat. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
 
     # 17 measuring success
     s = S[16]
@@ -269,7 +274,7 @@ def build(prs):
                    "Omni-Channel queue and Case reports.", "Monthly review with Service and eCommerce."], INK, 10.5, space=5)
     fill(s, 2705, ["Build → Test (140 cases + golden set) → Monitor (weekly) → Optimize (Script, data, prompts)"], INK, 11)
     resize(s, 2705, w=9.0)
-    notes(s, "Cael: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
+    notes(s, "Gabriel: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
 
     # 18 recommendations
     s = S[17]
@@ -281,8 +286,8 @@ def build(prs):
                    "Next steps: UAT plan and success criteria this week, golden-set sign-off with Service, go/no-go at week 4."], "152F62", 13, space=6)
     resize(s, 2712, w=8.4, h=2.9)
     drop(s, 2713)
-    notes(s, "Leandro: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
-    notes(S[18], "Leandro: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
+    notes(s, "Gabriel: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
+    notes(S[18], "Gabriel: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
 
 
 if __name__ == "__main__":

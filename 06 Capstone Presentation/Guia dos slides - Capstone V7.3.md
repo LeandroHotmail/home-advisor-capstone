@@ -8,12 +8,12 @@ A banca simula um **CTO na fase de UAT** perguntando: *"Isto está pronto para s
 
 | Quem | Slides | Assunto |
 |---|---|---|
-| Leandro (DS) | 1 a 5, 8, 18 e 19 | Abertura, problema, descoberta, impacto de negócio e fechamento |
-| Danusio (FDE) | 6, 7 e 10 a 14 | Solução, arquitetura, canais, Responsible AI, dados e segurança |
-| Cael (FDE) | 9, 15 e 17 | Roadmap, testes e medição de sucesso |
-| Gabriel (FDE) | 16 | Demo ao vivo (narrador) |
+| Leandro (DS) | 1 a 5 | Abertura, desafio, setor, personas e descoberta |
+| Danusio (FDE) | 6 a 15 | Solução, impacto de negócio, roadmap, arquitetura, canais, Responsible AI, dados, segurança e testes |
+| Cael (FDE) | 16 | Demo ao vivo (narrador) |
+| Gabriel (FDE) | 17 a 19 | Medição de sucesso, recomendação e fechamento |
 
-**Papéis na demo:** Gabriel narra, Cael digita no chat (Driver), Leandro atende no console (Rep) e Danusio fica no Preview como plano B (Backstage).
+**Papéis na demo:** Cael narra, Leandro digita no site da loja (Driver), Gabriel atende no console (Rep) e Danusio fica no Preview como plano B (Backstage).
 
 ---
 

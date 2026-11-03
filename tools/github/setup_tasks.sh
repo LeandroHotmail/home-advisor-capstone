@@ -50,13 +50,16 @@ issue "T16" "Build the final deck on the Capstone Slide Deck Template (30 to 35 
 issue "T18" "Rehearse the live demo and the Q&A (KPIs, ROI, security, data governance, consumption, APIs) with a recovery plan" "area:6,priority:high" "" "In progress"
 issue "T19" "Write and run the 30-question golden set (90% accuracy KPI)" "area:3,priority:high" "@me" "Done"
 issue "T20" "Agree the definitions of common inquiry, deflection and accuracy" "area:1,priority:high" "" "In progress"
-issue "T23" "After approval: hibernate Data Cloud in the demo org" "area:ops,priority:low" "" "To do"
+issue "T23" "After approval: hibernate Data Cloud in the demo org" "area:ops,priority:low" "@me" "To do"
 issue "T24" "Publish the agent on an Experience Cloud site with Enhanced Chat (activate a version, Omni-Channel queue, Messaging channel with 30+ min timeout, Embedded Service deployment)" "area:2,priority:high" "@me" "Done"
 issue "T25" "Deploy the Home Advisor Lightning app (tabs, list views, App Access permission set) to show the data the agent reads" "area:2,priority:medium" "@me" "Done"
 issue "T26" "Design the Home Advisor Store storefront with product and store images" "area:2,priority:high" "@me" "Done"
 issue "T27" "Set up observability (Agentforce Analytics, traces) and measure end-to-end latency on 5 prompts" "area:3,priority:medium" "" "To do"
 issue "T28" "Script fixes: bundle within budget with the total shown, unused variables removed, Portuguese input retested" "area:3,priority:medium" "" "In progress"
 issue "T29" "Give the team access: GitHub collaborators, reps in the org and a friendly rep name in the chat" "area:ops,priority:medium" "@me" "Done"
+issue "T30" "Capstone surprise twist 3: hit a 5-second response target (Mandatory Performance Constraint)" "area:2,priority:high" "" "In progress"
+issue "T31" "Test Version 6 for the latency twist: regression, golden set and 140-case suite (check the version in the suite header)" "area:3,priority:high" "" "To do"
+issue "T32" "Panel story for the latency twist, ready for both outcomes (Version 6 activated, or Version 5 with the plan and measured numbers)" "area:6,priority:high" "@me" "To do"
 
 # GitHub Project board (Projects v2)
 NUM=$(gh project list --owner "$OWNER" --format json --jq '.projects[] | select(.title=="Home Advisor Capstone") | .number' | head -1)

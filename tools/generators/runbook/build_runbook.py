@@ -52,9 +52,9 @@ a{color:var(--blue)}footer{text-align:center;color:var(--mut);font-size:13px;pad
 """
 
 ROLES = [
-    (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima)."), "Cael"),
-    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move."), "Gabriel"),
-    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde."), "Leandro"),
+    (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima)."), "Leandro"),
+    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move."), "Cael"),
+    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde."), "Gabriel"),
     (b("Backstage", "Bastidor"), b("Has Agentforce Builder Preview open to replay a line and show the trace if something goes wrong.", "Deixa o Preview do Agentforce Builder aberto para repetir uma frase e mostrar o trace se algo der errado."), "Danusio"),
 ]
 
