@@ -5,10 +5,15 @@ An Agentforce "Home Advisor" agent for a fictional multi-brand home furnishing r
 
 ## Layout
 - `force-app/main/default`: objects/fields (Product2 custom fields, `Demo_Order__c`, `Policy_FAQ__c`, Case fields), Apex classes, permission set.
-- `force-app/agent/aiAuthoringBundles/HomeAdvisor/HomeAdvisor.agent`: Agent Script (6 subagents).
+- `force-app/agent/aiAuthoringBundles/HomeAdvisor/HomeAdvisor.agent`: Agent Script (router + 5 subagents + connection messaging).
 - `data/`: seed data and `data-plan.json` (fictional data only, emails use example.com).
 - `DEPLOY_GUIDE.md`: steps and the list of unverified assumptions. Read it first.
-- `tests/`: Testing Center CSV suites (pilot, full v6, catalog); pilot run results in `tests/results/`.
+- `tests/`: Testing Center CSV suites (full v7 with 140 cases, golden set of 30, T28 regression, plus older pilot and v6) and their catalogs; run exports in `tests/results/`.
+
+## Current constraints
+- The agent is frozen on **Version 5** until the presentation (Fri 11-06). Do not activate a version or change the prompt template, flow, queue, site or chat deployment without the team's agreement (`../CONTRIBUTING.md`, onsite rules).
+- The last day for agent changes is **Wed 11-04**. Thursday and Friday are for rehearsal only.
+- Latency twist (T30): the agent must respond within 5 s. The target is **p95 < 5 s**. Version 6 is activated only if p95 < 5 s and the golden set is >= 95%.
 
 ## Working rules
 - Target org is the sandbox alias `ha-sandbox`. Never deploy to or query any other org.
@@ -18,6 +23,13 @@ An Agentforce "Home Advisor" agent for a fictional multi-brand home furnishing r
 - Agent Script uses 3 spaces per indent level, no tabs. Action targets are `apex://ClassName`; output names must match the `@InvocableVariable` field names.
 - When a deploy or compile error appears, read the full error, fix the root cause in the source, and explain the change in one or two sentences. Do not silence tests.
 - Keep Apex bulk-safe, use `WITH USER_MODE` in SOQL, and keep `HomeAdvisorTests` passing.
+
+## Salesforce context
+- For Apex, metadata, deploys and retrieves, use the `salesforce-development` plugin. For `.agent` files and Agentforce testing, use `agentforce-adlc`. Where they disagree with this file (for example indentation), this file wins.
+- Check field and object names with `sf sobject describe --sobject <Name> -o ha-sandbox` or the local `force-app/main/default/objects/` folder. Don't rely on memory.
+- Prefer API 66.0 docs (`sourceApiVersion` in `sfdx-project.json`).
+- After every `.agent` edit, run `python3 ../tools/check_agent_script.py` and fix what it reports.
+- The full Agent Script and platform lessons are in `../PROJECT_STATE.md` §5. Read them before changing the Script or a test suite.
 
 ## Useful commands
 ```
