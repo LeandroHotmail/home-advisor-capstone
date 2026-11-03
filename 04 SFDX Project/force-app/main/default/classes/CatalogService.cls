@@ -4,7 +4,7 @@
  * In the MVP, replace the SOQL below with a callout to the retailer's real catalog API (Named Credential).
  */
 public with sharing class CatalogService {
-    public static final Integer DEFAULT_ROWS = 10;
+    public static final Integer DEFAULT_ROWS = 6;
     private static final Integer PER_CATEGORY = 2;
 
     public static List<Product2> search(String roomType, String style, Decimal budgetMax, String brand, Integer maxRows) {
@@ -38,9 +38,8 @@ public with sharing class CatalogService {
     }
 
     public static String formatLine(Product2 p) {
-        return p.ProductCode + ' | ' + p.Name + ' | ' + p.Brand__c + ' | $' + String.valueOf(p.Price__c.setScale(0))
-            + ' | ' + String.valueOf(p.Width_cm__c) + 'x' + String.valueOf(p.Depth_cm__c) + 'x' + String.valueOf(p.Height_cm__c) + ' cm'
-            + ' | stock ' + String.valueOf(p.Stock_Qty__c) + ' | delivery ' + String.valueOf(p.Delivery_Days__c) + ' days';
+        // Compact line for the bundle template; size, stock and delivery come from lookup_stock.
+        return p.ProductCode + ' | ' + p.Name + ' | ' + p.Brand__c + ' | $' + String.valueOf(p.Price__c.setScale(0));
     }
 
     public static String searchSummary(String roomType, String style, Decimal budgetMax, String brand) {

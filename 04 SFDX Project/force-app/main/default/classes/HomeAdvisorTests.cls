@@ -44,6 +44,21 @@ private class HomeAdvisorTests {
     }
 
     @IsTest
+    static void searchSummaryIsCompactAndCapped() {
+        List<Product2> ps = new List<Product2>();
+        for (Integer i = 0; i < 8; i++) {
+            ps.add(new Product2(Name = 'Cap Item ' + i, ProductCode = 'CAP-00' + i, IsActive = true, Category__c = 'Zone ' + Math.mod(i, 4),
+                Style__c = 'Scandinavian', Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = 100 + i,
+                Width_cm__c = 50, Depth_cm__c = 50, Height_cm__c = 50, Stock_Qty__c = 2, Delivery_Days__c = 5));
+        }
+        insert ps;
+        String s = CatalogService.searchSummary('Living Room', 'Scandinavian', 2000, null);
+        System.assertEquals(CatalogService.DEFAULT_ROWS, s.split('\n').size(), s);
+        System.assert(s.contains('TST-001 | Test Sofa | Nordhaus | $800'), s);
+        System.assert(!s.contains(' cm') && !s.contains('stock') && !s.contains('delivery'), s);
+    }
+
+    @IsTest
     static void stockMessages() {
         System.assert(CatalogService.stockMessage('TST-001').contains('in stock'));
         System.assert(CatalogService.stockMessage('TST-002').contains('out of stock'));
