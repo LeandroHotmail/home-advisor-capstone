@@ -1,11 +1,8 @@
-# Home Advisor V6 - Agent Script (Team 1, Home Furnishing Retailer)
+# Home Advisor V5 - Agent Script (Team 1, Home Furnishing Retailer)
 # V4 (T28, 2026-10-30): brands in system instructions, router replies to catalog-scope and bulk-order questions,
 # order changes go to a person, unsupported style lists the 5 styles, FAQ must call lookup_faq, bundle within budget,
 # product details (size, color, fit) answered from lookup_stock.
 # V5 (2026-10-31): delivery-date questions go to the FAQ, not to a person.
-# V6 (2026-11-03, T30 latency): product_recommendation shows the build_bundle text as returned, with no rewrite or budget re-check;
-# find_products returns 6 compact lines (code, name, brand, price) instead of 10;
-# find_products also picks the bundle in Apex (bundleSummary: total within budget, then the pieces) and build_bundle writes only why it fits.
 # Targets: Apex invocable actions (CatalogSearchAction, StockDeliveryAction, VerifyCustomerAction, OrderStatusAction, FaqSearchAction)
 # and one prompt template (Room_Bundle_Summary, created in the UI).
 # Use 3 spaces per indent level (no tabs). Replace <ANGLE_BRACKET> placeholders.
@@ -33,10 +30,8 @@ variables:
       description: "Brand the shopper is browsing or prefers: Nordhaus, Foundry & Oak or Casa Lume. Empty means any brand"
    products_summary: mutable string = ""
       description: "Candidate products returned by the catalog lookup"
-   bundle_summary: mutable string = ""
-      description: "Room bundle picked by the catalog lookup: total within budget, then one line per piece"
    bundle_text: mutable string = ""
-      description: "Short line on why the bundle fits the room and style"
+      description: "Curated room bundle written for the shopper"
    delivery_message: mutable string = ""
       description: "Stock and delivery message for the product being checked"
    order_number: mutable string = ""
@@ -110,8 +105,9 @@ subagent product_recommendation:
             | Ask only for what is still missing, one question at a time, in this order: room type, style, budget. Do not ask for the room size. Brand is optional; use it only if the shopper mentions one.
             | If the shopper asks for a style that is not one of the five (for example Boho), say we do not carry it, list the five styles and ask which is closest. Do not call find_products until they pick one.
             | As soon as you have room type, style and budget, call find_products right away, without asking for confirmation.
-            | Then call build_bundle with the bundleSummary that find_products returned as the products, and the same room type, style and budget.
-            | Show the bundleSummary from find_products exactly as returned, then the line from build_bundle. Do not rewrite, shorten, reorder or re-check the bundle, and do not recalculate the total; find_products already gives the total within budget and each piece.
+            | Then call build_bundle with the products that find_products returned and the same room type, style and budget.
+            | Present the bundle in a friendly, short way: the total first, then the product code, name and price of each piece. Only mention products, prices and totals that come from these results.
+            | The total must be within the budget. Never present a bundle whose total is above the budget; if build_bundle returns one, drop pieces until it fits and show the new total.
             | If the shopper asked for a brand that has nothing in the requested style, say so clearly and show the best options from the other brands.
             | If find_products returns no products, say so and offer to adjust the style, budget or brand, or to connect them with a team member.
             | If the shopper changes the room, style, budget or brand, call find_products and build_bundle again with the new values.
@@ -124,9 +120,8 @@ subagent product_recommendation:
                 with budgetMax=...
                 with brand=...
                 set @variables.products_summary = @outputs.productsSummary
-                set @variables.bundle_summary = @outputs.bundleSummary
             build_bundle: @actions.build_room_bundle
-                description: "Write one short line on why the bundle returned by find_products fits the room and style"
+                description: "Write a curated room bundle from the products returned by find_products"
                 with "Input:products"=...
                 with "Input:room_type"=...
                 with "Input:style"=...
@@ -154,13 +149,11 @@ subagent product_recommendation:
                     description: "Optional brand filter"
             outputs:
                 productsSummary: string
-                    description: "Up to 6 matching products with code, name, brand and price"
-                bundleSummary: string
-                    description: "Room bundle within budget: a total line, then up to 4 pieces with code, name, brand and price"
+                    description: "Matching products with code, name, brand, price, dimensions, stock and delivery days"
             target: "apex://CatalogSearchAction"
         build_room_bundle:
             label: "build_room_bundle"
-            description: "Write one short line on why the room bundle fits the room and style"
+            description: "Write a curated, justified room bundle from the candidate products"
             target: "generatePromptResponse://Room_Bundle_Summary"
             inputs:
                 "Input:room_type": string
@@ -173,7 +166,7 @@ subagent product_recommendation:
                     is_required: True
                 "Input:products": string
                     label: "products"
-                    description: "Room bundle returned by the catalog search (bundleSummary)"
+                    description: "Candidate products returned by the catalog search"
                     is_required: True
                 "Input:budget_max": string
                     label: "budget_max"
