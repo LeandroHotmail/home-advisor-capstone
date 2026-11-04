@@ -1,26 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
     <activeVersionIdentifier>s+MbPhLehusoKRq5++OABlMxYMhwjpOFRNaEjAjFP8Q=_1</activeVersionIdentifier>
-    <developerName>Room_Bundle_Summary</developerName>
-    <masterLabel>Room_Bundle_Summary</masterLabel>
+    <developerName>Room_Bundle_Summary_Why</developerName>
+    <masterLabel>Room_Bundle_Summary_Why</masterLabel>
     <overridable>false</overridable>
     <templateVersions>
-        <content>You are a home furnishing consultant. Using ONLY the candidate products below, build a room bundle for the shopper.
+        <content>You are a home furnishing consultant. The room bundle below was already picked for the shopper and fits the budget.
 
 Room: {!$Input:room_type}
 Style: {!$Input:style}
 Maximum budget (USD): {!$Input:budget_max}
 
-Candidate products:
+Bundle:
 {!$Input:products}
 
 Rules:
-- Pick 3 to 5 products that work together and keep the total price within the budget.
-- For each piece give the code, name, price and one sentence on why it fits the style and the room.
-- Show the total price.
+- Write one short line on why these pieces work together in this style and room.
+- Do not list the pieces, prices or total again; they are shown as they are.
 - Do not invent products, prices, stock or delivery dates. Do not offer discounts.
-- If the products cannot form a bundle within the budget, say so and suggest the best partial set.
-- Keep it under 150 words, friendly tone.
+- Keep it to 25 words at most, friendly tone.
 </content>
         <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
         <inputs>

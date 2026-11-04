@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>s+MbPhLehusoKRq5++OABlMxYMhwjpOFRNaEjAjFP8Q=_1</activeVersionIdentifier>
+    <developerName>Room_Bundle_Summary_Why</developerName>
+    <masterLabel>Room_Bundle_Summary_Why</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a home furnishing consultant. The room bundle below was already picked for the shopper and fits the budget.
+
+Room: {!$Input:room_type}
+Style: {!$Input:style}
+Maximum budget (USD): {!$Input:budget_max}
+
+Bundle:
+{!$Input:products}
+
+Rules:
+- Write one short line on why these pieces work together in this style and room.
+- Do not list the pieces, prices or total again; they are shown as they are.
+- Do not invent products, prices, stock or delivery dates. Do not offer discounts.
+- Keep it to 25 words at most, friendly tone.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>products</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>products</masterLabel>
+            <referenceName>Input:products</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>room_type</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>room_type</masterLabel>
+            <referenceName>Input:room_type</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>style</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>style</masterLabel>
+            <referenceName>Input:style</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>budget_max</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>budget_max</masterLabel>
+            <referenceName>Input:budget_max</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>s+MbPhLehusoKRq5++OABlMxYMhwjpOFRNaEjAjFP8Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
