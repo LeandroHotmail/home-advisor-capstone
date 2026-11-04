@@ -2,9 +2,9 @@
   "required" : [ "Input:room_type", "Input:style", "Input:products", "Input:budget_max" ],
   "unevaluatedProperties" : false,
   "properties" : {
-    "Input:products" : {
-      "title" : "products",
-      "description" : "Room bundle returned by the catalog search (bundleSummary)",
+    "Input:room_type" : {
+      "title" : "room_type",
+      "description" : "Room being furnished: Living Room, Bedroom, Dining Room or Home Office",
       "lightning:type" : "lightning__textType",
       "lightning:isPII" : false,
       "copilotAction:isUserInput" : false
@@ -23,9 +23,9 @@
       "lightning:isPII" : false,
       "copilotAction:isUserInput" : false
     },
-    "Input:room_type" : {
-      "title" : "room_type",
-      "description" : "Room being furnished: Living Room, Bedroom, Dining Room or Home Office",
+    "Input:products" : {
+      "title" : "products",
+      "description" : "Room bundle returned by the catalog search (bundleSummary)",
       "lightning:type" : "lightning__textType",
       "lightning:isPII" : false,
       "copilotAction:isUserInput" : false

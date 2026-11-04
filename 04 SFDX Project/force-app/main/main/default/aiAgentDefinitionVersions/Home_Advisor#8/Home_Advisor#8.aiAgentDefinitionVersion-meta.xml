@@ -139,13 +139,13 @@
         <label>Style</label>
         <visibility>Internal</visibility>
     </conversationVariables>
-    <genAiPlannerName>Home_Advisor_v7</genAiPlannerName>
+    <genAiPlannerName>Home_Advisor_v8</genAiPlannerName>
     <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
     <knowledgeActionEnabled>false</knowledgeActionEnabled>
     <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
     <planner>
-        <fullName>Home_Advisor_v7</fullName>
-        <agentGraphRef>20Zh800000029FJ</agentGraphRef>
+        <fullName>Home_Advisor_v8</fullName>
+        <agentGraphRef>20Zh80000002Akr</agentGraphRef>
         <description>Helps shoppers find furniture and room bundles, checks stock and delivery, answers policy FAQs and order status after verification, and hands off to a human when needed.</description>
         <localTopicLinks>
             <genAiPluginName>agent_router</genAiPluginName>
@@ -182,9 +182,9 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FS7</developerName>
+                <developerName>instruction0_179h80000000G3E</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FS7</masterLabel>
+                <masterLabel>instruction0_179h80000000G3E</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
@@ -209,9 +209,9 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FS5</developerName>
+                <developerName>instruction0_179h80000000G3F</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FS5</masterLabel>
+                <masterLabel>instruction0_179h80000000G3F</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
@@ -248,9 +248,9 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FS6</developerName>
+                <developerName>instruction0_179h80000000G3D</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FS6</masterLabel>
+                <masterLabel>instruction0_179h80000000G3D</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
@@ -275,9 +275,9 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FS8</developerName>
+                <developerName>instruction0_179h80000000G3B</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FS8</masterLabel>
+                <masterLabel>instruction0_179h80000000G3B</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
@@ -314,17 +314,17 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FSA</developerName>
+                <developerName>instruction0_179h80000000G3C</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FSA</masterLabel>
+                <masterLabel>instruction0_179h80000000G3C</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>get_order_status</functionName>
+                <functionName>verify_customer</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>verify_customer</functionName>
+                <functionName>get_order_status</functionName>
             </localActionLinks>
             <localActions>
                 <description>Return the status of a verified order</description>
@@ -365,21 +365,21 @@ Always reply in the same language the shopper writes in.
 Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
 Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
 If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
-                <developerName>instruction0_179h80000000FS9</developerName>
+                <developerName>instruction0_179h80000000G3G</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179h80000000FS9</masterLabel>
+                <masterLabel>instruction0_179h80000000G3G</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>build_room_bundle</functionName>
+                <functionName>search_catalog</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>search_catalog</functionName>
+                <functionName>build_room_bundle</functionName>
             </localActionLinks>
             <localActions>
                 <description>Write one short line on why the room bundle fits the room and style</description>
-                <invocationTarget>Room_Bundle_Summary</invocationTarget>
+                <invocationTarget>Room_Bundle_Summary_Why</invocationTarget>
                 <invocationTargetType>generatePromptResponse</invocationTargetType>
                 <isConfirmationRequired>false</isConfirmationRequired>
                 <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
@@ -419,6 +419,6 @@ If the shopper is upset, reports damage, asks for a refund or asks for a human, 
     <stopRecPrompts>false</stopRecPrompts>
     <surfacesEnabled>false</surfacesEnabled>
     <toneType>Casual</toneType>
-    <version>7</version>
+    <version>8</version>
     <welcomeMessage>Hi! I&apos;m your Home Advisor. I can help you furnish a room, check stock and delivery, track an order or answer policy questions.</welcomeMessage>
 </AiAgentDefinitionVersion>
