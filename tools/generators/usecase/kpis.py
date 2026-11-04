@@ -72,7 +72,7 @@ THEMES = [
                 "API do catálogo mock por desenho; p95 de 4,5 s no golden set de perguntas reais (Version 8, média de 3 rodadas) e 7,7 s nos 140 testes, puxado pelo conjunto (busca no catálogo + prompt)."),
         "kpis": [
             {"name": ("Latency per answer, p95", "Latência por resposta, p95"),
-             "v": {"today": (("4.5 s (p95, golden set, 3 runs); 7.7 s on all 140 tests", "4,5 s (p95, golden set, 3 rodadas); 7,7 s nos 140 testes"), "measured"), "m3": ("< 6 s", "target"), "m6": ("< 5 s", "target"), "m12": ("< 4 s", "target")},
+             "v": {"today": (("4.5 s (p95, golden set, 3 runs); 7.7 s on all 140 tests", "4,5 s (p95, golden set, 3 rodadas); 7,7 s nos 140 testes"), "measured"), "m3": ("< 5 s", "target"), "m6": ("< 5 s", "target"), "m12": ("< 4 s", "target")},
              "chart": [7.7, 6, 5, 4], "unit": "s", "better": "down"},
         ],
     },
