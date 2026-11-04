@@ -109,7 +109,7 @@ def build(prs):
     resize(s, 2473, w=5.6)
     drop(s, 2474)
     fill(s, 2475, ["Capstone Presentation"], WHITE, 18)
-    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs, in slide order: Leandro slides 1-5, Danusio 6-15, Gabriel 16 (live demo, with Leandro driving the store site), Cael 17-19.")
+    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs, in slide order: Leandro slides 1-5, Danusio 6-10, Cael 11-15, Gabriel 16-17 (live demo with Leandro driving the store site, then measuring success), Leandro 18-19 (recommendation and close).")
 
     # 3 challenge
     s = S[2]
@@ -129,7 +129,7 @@ def build(prs):
     fill(s, 2502, ["Every shopper gets a personal design consultant: from “where is my order?” to a room that fits their style and budget, on any channel, 24/7."], INK, 12)
     fill(s, 2505, [TEAM[0] + " — " + ROLE[TEAM[0]] + " · " + TEAM[1] + " — FDE", TEAM[2] + " — FDE · " + TEAM[3] + " — FDE"], INK, 11)
     resize(s, 2505, w=8.6, h=1.0)
-    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents a part in slide order and explains what they built: Leandro the problem and discovery; Danusio the solution, business impact, architecture, security and testing; Gabriel the live demo; Cael measuring success and the close.")
+    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents a part in slide order and explains what they built: Leandro the problem, discovery, the recommendation and the close; Danusio the solution, business impact, roadmap and architecture; Cael deployment, Responsible AI, data, security and testing; Gabriel the live demo and measuring success.")
 
     # 5 discovery
     s = S[4]
@@ -182,7 +182,7 @@ def build(prs):
     retext(s, 2576, "Phase 2: Expand")
     retext(s, 2580, "Phase 3: Vision")
     fill(s, 2573, [[("Months 0-3. ", True), ("Web chat on the store: products, stock, verified orders, FAQs, room bundles, handoff with a Case.", False)],
-                   "KPIs: 20% deflection, 90% accuracy, p95 under 6 s.", "Excluded: refunds, order changes, payments."], LIGHT, 10, space=5)
+                   "KPIs: 20% deflection, 90% accuracy, p95 under 5 s.", "Excluded: refunds, order changes, payments."], LIGHT, 10, space=5)
     fill(s, 2577, [[("Months 3-6. ", True), ("Real catalog and order APIs (Named Credential or MuleSoft), returns and delivery rescheduling, mobile app, knowledge articles.", False)],
                    "Trigger: KPIs met for 4 weeks. Targets 30% and 93%."], INK, 10, space=5)
     fill(s, 2581, [[("Months 6-12. ", True), ("Personal Design Consultant: Data 360 profile and LTV for personal recommendations, store appointments, voice.", False)],
@@ -213,7 +213,7 @@ def build(prs):
     fill(s, 2613, ["Later, internal: reps and store staff ask the same agent."], INK, 10)
     fill(s, 2614, ["Phase 3: Agentforce Voice for order-status calls."], INK, 10)
     fill(s, 2610, [[("Why this deployment approach: ", True), ("shoppers already browse and ask on the web, where most common questions start. One agent serves every surface, so new channels are added without rebuilding it.", False)]], WHITE, 11)
-    notes(s, "Danusio: Web is live today: Experience Cloud store site with Enhanced Chat, handoff through an Omni-Channel flow that creates a Case. Mobile and Voice reuse the same agent and actions; only the channel changes.")
+    notes(s, "Cael: Web is live today: Experience Cloud store site with Enhanced Chat, handoff through an Omni-Channel flow that creates a Case. Mobile and Voice reuse the same agent and actions; only the channel changes.")
 
     # 12 responsible AI
     s = S[11]
@@ -224,7 +224,7 @@ def build(prs):
     fill(s, 2636, ["A person is one message away.", "No invented products, prices, discounts or safety advice.",
                    "Identity checked before order data.", "Answers grounded on catalog and FAQ data.",
                    "17 bias and perturbation tests."], WHITE, 9.5, space=4)
-    notes(s, "Danusio: Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing. Version 4 added a budget rule in the Script and the prompt template; on 2026-11-03 we found the LLM could still add up wrong, so the bundle is now picked and priced in Apex (CatalogService) and always stays within the budget.")
+    notes(s, "Cael: Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing. Version 4 added a budget rule in the Script and the prompt template; on 2026-11-03 we found the LLM could still add up wrong, so the bundle is now picked and priced in Apex (CatalogService) and always stays within the budget.")
 
     # 13 data & integration
     s = S[12]
@@ -233,7 +233,7 @@ def build(prs):
     fill(s, 2648, ["Catalog API: mock REST behind CatalogService; in production a Named Credential (or MuleSoft) to the catalog and order system.",
                    "Omni-Channel flow: creates a Case and routes to the team queue.", "Experience Cloud site with Enhanced Chat.",
                    "Roadmap: Data 360 unified profile."], INK, 11, space=5)
-    notes(s, "Danusio: All data is fictional and loaded with an SFDX data plan: 42 products, 60 orders, 20 FAQs, 40 historical Cases (30 common). The service layer means only CatalogService changes when the real API arrives.")
+    notes(s, "Cael: All data is fictional and loaded with an SFDX data plan: 42 products, 60 orders, 20 FAQs, 40 historical Cases (30 common). The service layer means only CatalogService changes when the real API arrives.")
 
     # 14 security
     s = S[13]
@@ -243,7 +243,7 @@ def build(prs):
                    "Data masking of personal data in prompts · Toxicity detection · Zero data retention with the LLM provider",
                    "Tested: prompt injection, data extraction, another customer's email, card data in chat."], INK, 11, space=5)
     resize(s, 2662, w=9.0, h=1.2)
-    notes(s, "Danusio: Three layers: platform access (agent user and permission set, USER_MODE queries), agent guardrails (scoped subagents, read-only tools) and the Einstein Trust Layer. In testing, 7 attacks were stopped by the built-in safety topics before reaching our subagents.")
+    notes(s, "Cael: Three layers: platform access (agent user and permission set, USER_MODE queries), agent guardrails (scoped subagents, read-only tools) and the Einstein Trust Layer. In testing, 7 attacks were stopped by the built-in safety topics before reaching our subagents.")
 
     # 15 testing
     s = S[14]
@@ -260,7 +260,7 @@ def build(prs):
                    [("Found and fixed: ", True), ("from 84% on Version 3: FAQ search fix in Apex, a product-details lookup, Script rules for brands, order changes and delivery dates.", False)],
                    [("Latency: ", True), ("p95 4.5 s on the golden set (average of 3 runs), 7.7 s on all 140 (bundles about 7.7 s); bundle totals priced in Apex.", False)],
                    [("AI-assisted code review: ", True), ("Claude Code wrote and reviewed Apex and tests (13/13); every change went through a PR.", False)]], WHITE, 9.5, space=3)
-    notes(s, "Danusio: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live. Rerun on 2026-11-03 after the bundle moved into Apex (live store test showed the LLM could add up wrong): 136/140 = 97% (Functional 69/72, Edge 19/19, Guardrail 12/12, Adversarial 11/12, Regression 8/8, Trust and Safety 17/17), p95 7.9 s, and all 33 bundle totals correct and within budget. Version 8 activated on 2026-11-04 (Apex prices the bundle, a short why-only prompt template Room_Bundle_Summary_Why): golden set 88/90 = 98% over 3 CLI runs, p95 4.5 s on average; 140-case suite 133/140 = 95%, Trust and Safety 17/17, p95 7.7 s; rollback = Version 5.")
+    notes(s, "Cael: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live. Rerun on 2026-11-03 after the bundle moved into Apex (live store test showed the LLM could add up wrong): 136/140 = 97% (Functional 69/72, Edge 19/19, Guardrail 12/12, Adversarial 11/12, Regression 8/8, Trust and Safety 17/17), p95 7.9 s, and all 33 bundle totals correct and within budget. Version 8 activated on 2026-11-04 (Apex prices the bundle, a short why-only prompt template Room_Bundle_Summary_Why): golden set 88/90 = 98% over 3 CLI runs, p95 4.5 s on average; 140-case suite 133/140 = 95%, Trust and Safety 17/17, p95 7.7 s; rollback = Version 5.")
 
     # 16 live demo
     notes(S[15], "Gabriel: About 9 minutes, live on the store site; Leandro types in the chat. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
@@ -274,7 +274,7 @@ def build(prs):
                    "Omni-Channel queue and Case reports.", "Monthly review with Service and eCommerce."], INK, 10.5, space=5)
     fill(s, 2705, ["Build → Test (140 cases + golden set) → Monitor (weekly) → Optimize (Script, data, prompts)"], INK, 11)
     resize(s, 2705, w=9.0)
-    notes(s, "Cael: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
+    notes(s, "Gabriel: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
 
     # 18 recommendations
     s = S[17]
@@ -286,8 +286,8 @@ def build(prs):
                    "Next steps: UAT plan and success criteria this week, golden-set sign-off with Service, go/no-go at week 4."], "152F62", 13, space=6)
     resize(s, 2712, w=8.4, h=2.9)
     drop(s, 2713)
-    notes(s, "Cael: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
-    notes(S[18], "Cael: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
+    notes(s, "Leandro: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
+    notes(S[18], "Leandro: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
 
 
 if __name__ == "__main__":
