@@ -1,4 +1,12 @@
-# Latency twist (T30): why we stay on Version 5
+# Latency twist (T30): Version 8 is live (decision updated 2026-11-04)
+
+> **Update 2026-11-04:** after Danusio fixed V7 into **Version 8** (one-line "why" template `Room_Bundle_Summary_Why`) and we measured the golden set **3 times** on the CLI, V8 met every release criterion: golden set **88/90 = 98%**, p95 **4.5 s average** (target 5 s), 140-case suite **133/140 = 95%**, Trust & Safety 17/17, regression equal to V5. V8 was activated at about 12:45 on 11-04 and passed the store-site smoke test. Rollback = Version 5. The section below is the 11-03 decision, kept for the story.
+
+**Panel answer now:** "Real questions answer in about 3.6 s at the median and 4.5 s at p95 over three runs, within the 5-second target. Room bundles take about 7.7 s because they still make two LLM calls; the total is priced in Apex so it is always right. A single test run is not enough: the same version gave p95 from 4.1 to 6.8 s across runs, so we decide on the median of three. Next after UAT: one LLM call less on bundles."
+
+---
+
+## 11-03 decision (superseded): why we stayed on Version 5 that day
 
 Capstone surprise twist 3, "Mandatory Performance Constraint": the agent must respond within 5 seconds. Decision of 2026-11-03: **Version 5 stays active for the presentation; Version 7 is tested and kept as the next step after UAT.** Not in the deck on purpose; use it as a Q&A answer (owner: Danusio).
 

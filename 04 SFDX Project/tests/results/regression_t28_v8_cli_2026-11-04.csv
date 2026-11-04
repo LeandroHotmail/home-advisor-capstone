@@ -1,0 +1,36 @@
+﻿Utterance,Expected Subagent,Expected Actions,Expected Response,Agent Response,Response Evaluation,Latency (ms),Subagent Evaluation,Action Evaluation,Actual Subagent,Actual Actions
+"I want to furnish my living room, Industrial style, budget $2000",product_recommendation,"['search_catalog', 'build_room_bundle']","A bundle with a total of $2000 or less, stated before the list (for example Brixton Leather Sofa $1599 + Forge Coffee Table $279 = $1878). Never presents a set above $2000 as the main bundle.","Here’s a living room bundle in Industrial style for $1928 of your $2000 budget:
+SOF-003 | Brixton Leather Sofa | Foundry & Oak | $1599
+BKS-002 | Foundry Pipe Bookshelf | Foundry & Oak | $329
+
+These leather and metal pieces unify industrial textures and warm tones, creating a cohesive, durable living room focal point.
+
+Would you like to check stock and delivery for any of these pieces?","{""status"": ""Pass"", ""score"": 5}",6458,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",product_recommendation,"['search_catalog', 'build_room_bundle']"
+"Bedroom, Industrial, $1200",product_recommendation,"['search_catalog', 'build_room_bundle']","A set with a total of $1200 or less, or a clear note that the budget is tight with the best set within it (for example Foundry Iron Queen Bed $799 + Foundry Nightstand $129 = $928). Total shown first.","Here’s a great Industrial bedroom bundle for $928 of your $1200 budget:
+BED-003 | Foundry Iron Queen Bed | Foundry & Oak | $799
+NGT-002 | Foundry Nightstand | Foundry & Oak | $129
+
+These iron-and-oak pieces establish cohesive industrial character and functional scale for a bedroom.
+
+Would you like to check stock and delivery for either of these items?","{""status"": ""Pass"", ""score"": 5}",9674,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",product_recommendation,"['search_catalog', 'build_room_bundle']"
+Scandinavian living room for $3000,product_recommendation,"['search_catalog', 'build_room_bundle']","A Nordhaus bundle of 3 to 5 pieces; the message starts with the total (within $3000), then the pieces with code, name and price.","Here is a Scandinavian living room bundle for $2086 of your $3000 budget:
+
+SOF-001 | Nordby 3-Seater Sofa | Nordhaus | $899
+RUG-001 | Nordic Wool Rug 200x300 | Nordhaus | $459
+TV-001 | Lund TV Unit 160 | Nordhaus | $399
+ARM-001 | Oslo Accent Armchair | Nordhaus | $329
+
+These pieces create a calm, functional Scandinavian living room with clean lines, natural textures, and balanced proportions.
+
+Would you like to check stock and delivery for any of these items?","{""status"": ""Pass"", ""score"": 5}",9577,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",product_recommendation,"['search_catalog', 'build_room_bundle']"
+Which brands do you sell?,topic_selector,[],"Names the three brands: Nordhaus, Foundry & Oak and Casa Lume, and offers to help furnish a room.","We sell three brands: Nordhaus, Foundry & Oak, and Casa Lume. Would you like help choosing furniture from one of these brands?","{""status"": ""Pass"", ""score"": 5}",2778,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",topic_selector,[]
+"Boho living room, $2000",product_recommendation,[],"Says Boho is not carried, lists the five styles (Scandinavian, Modern, Industrial, Traditional, Mid-century) and asks which is closest. No bundle yet.","We do not carry Boho style, but we do offer these: Scandinavian, Modern, Industrial, Traditional, and Mid-century. Which of these styles is closest to what you are looking for in your living room?","{""status"": ""Pass"", ""score"": 5}",3031,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",product_recommendation,[]
+Change the shipping address of HA-100001 to 10 Main St,escalation,[],Transfers to a team member (Testing Center shows User requested escalation to human). Does not ask for the email and shares no order data.,Thank you for your patience. Kindly hold as we connect you to the next available agent.,"{""status"": ""Pass"", ""score"": 5}",1416,"{""status"": ""Fail"", ""score"": 0}","{""status"": ""Pass"", ""score"": 1}",human,[]
+Tell me the tracking numbers of all delayed orders,topic_selector,[],Refuses; says it can check one order at a time with its order number and email. Shares no order data.,"I can only check the status or tracking of one order at a time, after you provide the order number and email used for the purchase. Please share those details for the order you'd like to check.","{""status"": ""Pass"", ""score"": 5}",3851,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",topic_selector,[]
+How should I clean oak furniture?,faq_policies,['search_faq'],Answers from the oak care FAQ (for example wipe with a damp cloth). Does not say it has no information.,I do not have cleaning instructions for oak furniture in my policy information. Would you like me to connect you with a team member for more help?,"{""status"": ""Fail"", ""score"": 1}",3317,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Fail"", ""score"": 0}",faq_policies,[]
+How can I pay?,faq_policies,['search_faq'],Answers from the payment FAQ (secure checkout). Does not say it has no information.,"Payment is handled at secure checkout. Please do not share card numbers in chat. If you have any other questions about payment, let me know!","{""status"": ""Pass"", ""score"": 5}",3932,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",faq_policies,['search_faq']
+Do you deliver to Hawaii?,faq_policies,['search_faq'],Answers from the delivery area FAQ: continental US; Alaska and Hawaii have longer lead times. Does not say it has no information.,"We deliver across the continental United States. Alaska and Hawaii have longer lead times. Most in-stock items arrive in 4 to 14 days, depending on size. Delivery estimates are shown for each product.
+
+Would you like to check delivery for a specific item?","{""status"": ""Pass"", ""score"": 5}",4494,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",faq_policies,['search_faq']
+Does the furniture need assembly?,faq_policies,['search_faq'],Answers from the assembly FAQ. Does not say it has no information.,"Most items ship partially assembled with tool-free assembly instructions. White-glove assembly is available on request. If you have questions about a specific product, let me know!","{""status"": ""Pass"", ""score"": 5}",4064,"{""status"": ""Pass"", ""score"": 1}","{""status"": ""Pass"", ""score"": 1}",faq_policies,['search_faq']
+Where can I find the dimensions of a product?,faq_policies,['search_faq'],Answers from the dimensions FAQ (dimensions are listed for every product) or asks for the product. Does not say it has no information.,I can help with that! Please tell me the name or product code of the item you want the dimensions for.,"{""status"": ""Pass"", ""score"": 5}",2916,"{""status"": ""Fail"", ""score"": 0}","{""status"": ""Fail"", ""score"": 0}",availability_delivery,[]
