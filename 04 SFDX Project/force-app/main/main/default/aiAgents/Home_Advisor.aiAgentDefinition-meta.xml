@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentDSLEnabled>true</agentDSLEnabled>
+    <agentDescription>Helps shoppers find furniture and room bundles, checks stock and delivery, answers policy FAQs and order status after verification, and hands off to a human when needed.</agentDescription>
+    <agentType>EinsteinServiceAgent</agentType>
+    <botUser>agentforce_service_agent2.sf4e6prvi7zd.aptachnctxht@orgfarm.salesforce.com.sandbox</botUser>
+    <logPrivateConversationData>false</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <type>ExternalCopilot</type>
+</AiAgentDefinition>

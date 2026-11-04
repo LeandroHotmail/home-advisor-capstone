@@ -1,0 +1,22 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "bundleSummary" : {
+      "title" : "Bundle Summary",
+      "description" : "Room bundle within budget: a total line, then up to 4 pieces with code, name, brand and price",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "productsSummary" : {
+      "title" : "Products Summary",
+      "description" : "Up to 6 matching products with code, name, brand and price",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

@@ -90,6 +90,9 @@ private class HomeAdvisorTests {
         System.assert(CatalogService.stockMessage('TST-002').contains('out of stock'));
         System.assert(CatalogService.stockMessage('ZZZ-999').contains('could not find'));
         System.assert(CatalogService.stockMessage('').contains('Please tell me'));
+        StockDeliveryAction.Request s = new StockDeliveryAction.Request();
+        s.productCode = 'TST-001';
+        System.assert(StockDeliveryAction.run(new List<StockDeliveryAction.Request>{ s })[0].deliveryMessage.contains('in stock'));
     }
 
     @IsTest
