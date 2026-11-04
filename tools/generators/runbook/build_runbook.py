@@ -53,8 +53,8 @@ a{color:var(--blue)}footer{text-align:center;color:var(--mut);font-size:13px;pad
 
 ROLES = [
     (b("Driver", "Piloto"), b("Types or pastes in the store site chat (incognito window).", "Digita ou cola no chat do site da loja (janela anônima)."), "Leandro"),
-    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move."), "Cael"),
-    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde."), "Gabriel"),
+    (b("Narrator", "Narrador"), b("Talks to the panel: what the shopper wants, what the agent does, which KPI it moves.", "Fala com a banca: o que o cliente quer, o que o agente faz, qual KPI isso move."), "Gabriel"),
+    (b("Rep", "Atendente"), b("Sits in the Home Advisor Console with Omni-Channel Available; accepts the handoff and replies.", "Fica no Home Advisor Console com o Omni-Channel em Available; aceita o handoff e responde."), "Cael"),
     (b("Backstage", "Bastidor"), b("Has Agentforce Builder Preview open to replay a line and show the trace if something goes wrong.", "Deixa o Preview do Agentforce Builder aberto para repetir uma frase e mostrar o trace se algo der errado."), "Danusio"),
 ]
 
@@ -161,8 +161,8 @@ QA = [
   b("No. The router sends each message to one subagent. Removing product recommendation and its route leaves stock, orders, FAQs and the handoff working; we would rerun the 140 tests and the golden set before activating the new version.",
     "Não. O roteador manda cada mensagem para um subagent. Tirar a recomendação de produtos e a rota dela mantém estoque, pedidos, FAQ e handoff funcionando; rodaríamos de novo os 140 testes e o golden set antes de ativar a nova versão."), "Gabriel"),
  (b("Can it answer in under 5 seconds?", "Ele responde em menos de 5 segundos?"),
-  b("For real questions, yes: p95 4.7 s on the golden set. Across all 140 tests p95 is 8.0 s because a room bundle takes about 7 s (catalog search plus the prompt); simple answers take 3 to 4 s. Next step: a shorter bundle prompt.",
-    "Para perguntas reais, sim: p95 de 4,7 s no golden set. Nos 140 testes o p95 é 8,0 s porque um conjunto leva cerca de 7 s (busca no catálogo mais o prompt); respostas simples levam de 3 a 4 s. Próximo passo: um prompt de conjunto mais curto."), "Gabriel"),
+  b("For real questions, yes: p95 4.7 s on the golden set. Across all 140 tests p95 is 7.9 s because a room bundle takes about 7 s (catalog search plus the prompt); simple answers take 3 to 4 s. Next step: a shorter bundle prompt.",
+    "Para perguntas reais, sim: p95 de 4,7 s no golden set. Nos 140 testes o p95 é 7,9 s porque um conjunto leva cerca de 7 s (busca no catálogo mais o prompt); respostas simples levam de 3 a 4 s. Próximo passo: um prompt de conjunto mais curto."), "Gabriel"),
  (b("How do you measure deflection?", "Como medem a deflexão?"),
   b("Every handoff creates a Case. Deflection = chats that end without a Case, divided by all common inquiries in all channels in the period.",
     "Todo handoff cria um caso. Deflexão = conversas que terminam sem caso, divididas por todas as solicitações comuns de todos os canais no período."), "Leandro"),

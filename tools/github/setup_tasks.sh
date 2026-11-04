@@ -60,7 +60,7 @@ issue "T29" "Give the team access: GitHub collaborators, reps in the org and a f
 issue "T30" "Capstone surprise twist 3: hit a 5-second response target (Mandatory Performance Constraint)" "area:2,priority:high" "" "Done"
 issue "T31" "Test Version 6b for the latency twist: regression, golden set and 140-case suite (check the version in the suite header)" "area:3,priority:high" "" "Done"
 issue "T32" "Panel story for the latency twist: we stay on Version 5, with measured numbers, what we tried (V6, V6b) and the plan" "area:6,priority:high" "@me" "To do"
-issue "T33" "Known issue on Version 5: the bundle total can be wrong or over budget. Decide the fix (Apex-only pre-pick, Wed 11-04) or protect the demo" "area:3,priority:high" "@me" "To do"
+issue "T33" "Known issue on Version 5: the bundle total can be wrong or over budget. Decide the fix (Apex-only pre-pick, Wed 11-04) or protect the demo" "area:3,priority:high" "@me" "Done"
 issue "T34" "After the presentation: delete agent Version 6, BundleBuilderAction and Room_Bundle_Summary_Fast from the org; rework or close PR #67" "area:ops,priority:medium" "@me" "To do"
 
 # GitHub Project board (Projects v2)
