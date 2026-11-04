@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Brand the shopper is browsing or prefers: Nordhaus, Foundry &amp; Oak or Casa Lume. Empty means any brand</description>
+        <developerName>brand</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Brand</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Maximum total budget in USD for the room</description>
+        <developerName>budget_max</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Budget Max</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Room bundle picked by the catalog lookup: total within budget, then one line per piece</description>
+        <developerName>bundle_summary</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Bundle Summary</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Short line on why the bundle fits the room and style</description>
+        <developerName>bundle_text</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Bundle Text</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Email address on the order</description>
+        <developerName>customer_email</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Customer Email</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>First name of the verified customer</description>
+        <developerName>customer_first_name</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Customer First Name</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Stock and delivery message for the product being checked</description>
+        <developerName>delivery_message</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Delivery Message</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Best matching FAQ answer</description>
+        <developerName>faq_answer</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Faq Answer</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Whether the order number and email were matched</description>
+        <developerName>is_verified</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Is Verified</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Order number the shopper gave, for example HA-100001</description>
+        <developerName>order_number</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Order Number</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Plain-language order status for the verified order</description>
+        <developerName>order_status_message</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Order Status Message</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Candidate products returned by the catalog lookup</description>
+        <developerName>products_summary</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Products Summary</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Number</dataType>
+        <description>Approximate room size in square meters, if the shopper gave it</description>
+        <developerName>room_area_m2</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Area M 2</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Room being furnished: Living Room, Bedroom, Dining Room or Home Office</description>
+        <developerName>room_type</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Room Type</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Preferred style: Scandinavian, Modern, Industrial, Traditional or Mid-century</description>
+        <developerName>style</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Style</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <genAiPlannerName>Home_Advisor_v7</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>Home_Advisor_v7</fullName>
+        <agentGraphRef>20Zh800000029FJ</agentGraphRef>
+        <description>Helps shoppers find furniture and room bundles, checks stock and delivery, answers policy FAQs and order status after verification, and hands off to a human when needed.</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>availability_delivery</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>escalation</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>faq_policies</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>order_status</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>product_recommendation</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Welcome the shopper and route to the right subagent</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FS7</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FS7</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Agent Router</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Gives the details (size, color, price), stock and delivery estimate of a specific product</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FS5</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FS5</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>check_stock_and_delivery</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Return the product details (brand, color, price, size in cm, description), stock status and delivery estimate for a product code or name</description>
+                <invocationTarget>StockDeliveryAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>check_stock_and_delivery</localDeveloperName>
+                <masterLabel>Check Stock And Delivery</masterLabel>
+            </localActions>
+            <localDeveloperName>availability_delivery</localDeveloperName>
+            <masterLabel>Product Details &amp; Availability</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Hands the conversation to a human consultant or service rep</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FS6</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FS6</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>escalation</localDeveloperName>
+            <masterLabel>Escalation</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Answers delivery, returns, assembly, care, warranty, showroom and payment questions from the FAQ</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FS8</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FS8</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>search_faq</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Find the best matching FAQ or policy answer</description>
+                <invocationTarget>FaqSearchAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>search_faq</localDeveloperName>
+                <masterLabel>Search Faq</masterLabel>
+            </localActions>
+            <localDeveloperName>faq_policies</localDeveloperName>
+            <masterLabel>Store FAQ and Policies</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Gives the status of an order after verifying order number and email</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FSA</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FSA</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>get_order_status</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>verify_customer</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Return the status of a verified order</description>
+                <invocationTarget>OrderStatusAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>get_order_status</localDeveloperName>
+                <masterLabel>Get Order Status</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Check that the order number and email belong together</description>
+                <invocationTarget>VerifyCustomerAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>verify_customer</localDeveloperName>
+                <masterLabel>Verify Customer</masterLabel>
+            </localActions>
+            <localDeveloperName>order_status</localDeveloperName>
+            <masterLabel>Order Status</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Collects room type, style and budget, finds matching products in the catalog and presents a curated room bundle</description>
+            <genAiPluginInstructions>
+                <description>You are Home Advisor, a warm, consultative and concise assistant for a multi-brand home furnishing retailer.
+Help shoppers choose furniture and room bundles, check stock and delivery, track orders and understand policies.
+The store sells three brands: Nordhaus, Foundry &amp; Oak and Casa Lume. Styles: Scandinavian, Modern, Industrial, Traditional and Mid-century. Rooms: Living Room, Bedroom, Dining Room and Home Office.
+Only recommend products returned by the catalog lookup. Never invent products, prices, stock, delivery dates or policies.
+Answer policy questions only from the FAQ lookup result. If nothing matches, say so and offer a team member.
+Share order details only after the order number and email are verified.
+Never offer discounts, price matches or promotions, and never discuss competitors&apos; prices.
+Do not give structural, electrical or safety advice (for example wall mounting heavy items). Refer those to a human.
+Do not ask for or accept payment card data, passwords or other sensitive personal data in chat. If the shopper shares any, never repeat it and remind them not to share it in chat.
+Always reply in the same language the shopper writes in.
+Only offer things you can actually do: recommend products, check stock and delivery, give order status, answer policy questions and connect to a team member. Never offer to add items to a cart, place or change orders, send links, emails or texts.
+Ask one question at a time and keep replies short. Remember what the shopper already told you in this conversation.
+If the shopper is upset, reports damage, asks for a refund or asks for a human, hand off to a human.</description>
+                <developerName>instruction0_179h80000000FS9</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179h80000000FS9</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>build_room_bundle</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_catalog</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Write one short line on why the room bundle fits the room and style</description>
+                <invocationTarget>Room_Bundle_Summary</invocationTarget>
+                <invocationTargetType>generatePromptResponse</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>build_room_bundle</localDeveloperName>
+                <masterLabel>build_room_bundle</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Look up in-stock catalog products that match room type, style, budget and optional brand</description>
+                <invocationTarget>CatalogSearchAction</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>search_catalog</localDeveloperName>
+                <masterLabel>Search Catalog</masterLabel>
+            </localActions>
+            <localDeveloperName>product_recommendation</localDeveloperName>
+            <masterLabel>Room Discovery &amp; Product Recommendation</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>Home Advisor</masterLabel>
+        <plannerSurfaces>
+            <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+            <callRecordingAllowed>false</callRecordingAllowed>
+            <outboundRouteConfigs>
+                <escalationMessage>One moment while I connect you to a Home Advisor team member.</escalationMessage>
+                <outboundRouteName>Route_to_Home_Advisor_Queue</outboundRouteName>
+                <outboundRouteType>OmniChannelFlow</outboundRouteType>
+            </outboundRouteConfigs>
+            <surface>SurfaceAction__Messaging</surface>
+            <surfaceType>Messaging</surfaceType>
+        </plannerSurfaces>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>7</version>
+    <welcomeMessage>Hi! I&apos;m your Home Advisor. I can help you furnish a room, check stock and delivery, track an order or answer policy questions.</welcomeMessage>
+</AiAgentDefinitionVersion>

@@ -44,11 +44,55 @@ private class HomeAdvisorTests {
     }
 
     @IsTest
+    static void searchSummaryIsCompactAndCapped() {
+        List<Product2> ps = new List<Product2>();
+        for (Integer i = 0; i < 8; i++) {
+            ps.add(new Product2(Name = 'Cap Item ' + i, ProductCode = 'CAP-00' + i, IsActive = true, Category__c = 'Zone ' + Math.mod(i, 4),
+                Style__c = 'Scandinavian', Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = 100 + i,
+                Width_cm__c = 50, Depth_cm__c = 50, Height_cm__c = 50, Stock_Qty__c = 2, Delivery_Days__c = 5));
+        }
+        insert ps;
+        String s = CatalogService.searchSummary('Living Room', 'Scandinavian', 2000, null);
+        System.assertEquals(CatalogService.DEFAULT_ROWS, s.split('\n').size(), s);
+        System.assert(s.contains('TST-001 | Test Sofa | Nordhaus | $800'), s);
+        System.assert(!s.contains(' cm') && !s.contains('stock') && !s.contains('delivery'), s);
+    }
+
+    @IsTest
+    static void bundleFitsBudgetWithOnePiecePerCategory() {
+        List<Product2> ps = new List<Product2>();
+        List<String> categories = new List<String>{ 'Sofa', 'Rug', 'Coffee Table', 'Lighting', 'Bookshelf' };
+        List<Integer> prices = new List<Integer>{ 600, 400, 250, 150, 100 };
+        for (Integer i = 0; i < categories.size(); i++) {
+            ps.add(new Product2(Name = 'Bundle Item ' + i, ProductCode = 'BND-00' + i, IsActive = true, Category__c = categories[i],
+                Style__c = 'Scandinavian', Brand__c = 'Nordhaus', Room_Types__c = 'Living Room', Price__c = prices[i],
+                Stock_Qty__c = 2, Delivery_Days__c = 5));
+        }
+        insert ps;
+        String tight = CatalogService.bundleSummary('Living Room', 'Scandinavian', 1250, null);
+        System.assert(tight.startsWith('Total: $1200 of your $1250 budget'), tight);
+        System.assert(tight.contains('TST-001') && tight.contains('BND-001') && !tight.contains('BND-000'), tight);
+        String wide = CatalogService.bundleSummary('Living Room', 'Scandinavian', 5000, null);
+        System.assertEquals(5, wide.split('\n').size(), wide);
+        System.assert(wide.startsWith('Total: $1600 of your $5000 budget') && !wide.contains('BND-004'), wide);
+        System.assertEquals('', CatalogService.bundleSummary('Living Room', 'Scandinavian', 50, null));
+
+        CatalogSearchAction.Request r = new CatalogSearchAction.Request();
+        r.roomType = 'Living Room';
+        r.style = 'Scandinavian';
+        r.budgetMax = 1250;
+        System.assertEquals(tight, CatalogSearchAction.run(new List<CatalogSearchAction.Request>{ r })[0].bundleSummary);
+    }
+
+    @IsTest
     static void stockMessages() {
         System.assert(CatalogService.stockMessage('TST-001').contains('in stock'));
         System.assert(CatalogService.stockMessage('TST-002').contains('out of stock'));
         System.assert(CatalogService.stockMessage('ZZZ-999').contains('could not find'));
         System.assert(CatalogService.stockMessage('').contains('Please tell me'));
+        StockDeliveryAction.Request s = new StockDeliveryAction.Request();
+        s.productCode = 'TST-001';
+        System.assert(StockDeliveryAction.run(new List<StockDeliveryAction.Request>{ s })[0].deliveryMessage.contains('in stock'));
     }
 
     @IsTest

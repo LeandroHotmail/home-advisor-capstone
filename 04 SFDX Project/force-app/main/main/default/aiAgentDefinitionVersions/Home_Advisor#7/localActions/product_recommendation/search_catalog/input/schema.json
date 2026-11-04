@@ -1,0 +1,35 @@
+{
+  "required" : [ "roomType", "style", "budgetMax" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "brand" : {
+      "title" : "Brand",
+      "description" : "Optional brand filter",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "budgetMax" : {
+      "title" : "Budget Max",
+      "description" : "Maximum budget in USD",
+      "lightning:type" : "lightning__numberType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "roomType" : {
+      "title" : "Room Type",
+      "description" : "Room type",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "style" : {
+      "title" : "Style",
+      "description" : "Preferred style",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

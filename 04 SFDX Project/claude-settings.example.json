@@ -1,4 +1,9 @@
 {
+  "enabledPlugins": {
+    "salesforce-development@claude-plugins-official": true,
+    "agentforce-adlc@claude-plugins-official": true,
+    "salesforce-for-sales@synced": false
+  },
   "permissions": {
     "allow": [
       "Bash(sf --version)",
@@ -6,6 +11,9 @@
       "Bash(sf apex run test*)",
       "Bash(sf data query*)",
       "Bash(sf project retrieve*)",
+      "Bash(sf sobject describe*)",
+      "Bash(sf sobject list*)",
+      "Bash(sf agent validate*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
@@ -15,6 +23,8 @@
       "Bash(sf project deploy*)",
       "Bash(sf data import*)",
       "Bash(sf org assign permset*)",
+      "Bash(sf agent test run*)",
+      "Bash(sf agent activate*)",
       "Bash(git add*)",
       "Bash(git commit*)",
       "Bash(git push*)",

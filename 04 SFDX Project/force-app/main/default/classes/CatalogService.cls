@@ -4,8 +4,9 @@
  * In the MVP, replace the SOQL below with a callout to the retailer's real catalog API (Named Credential).
  */
 public with sharing class CatalogService {
-    public static final Integer DEFAULT_ROWS = 10;
+    public static final Integer DEFAULT_ROWS = 6;
     private static final Integer PER_CATEGORY = 2;
+    private static final Integer BUNDLE_PIECES = 4;
 
     public static List<Product2> search(String roomType, String style, Decimal budgetMax, String brand, Integer maxRows) {
         Integer lim = (maxRows == null || maxRows < 1 || maxRows > 20) ? DEFAULT_ROWS : maxRows;
@@ -38,9 +39,8 @@ public with sharing class CatalogService {
     }
 
     public static String formatLine(Product2 p) {
-        return p.ProductCode + ' | ' + p.Name + ' | ' + p.Brand__c + ' | $' + String.valueOf(p.Price__c.setScale(0))
-            + ' | ' + String.valueOf(p.Width_cm__c) + 'x' + String.valueOf(p.Depth_cm__c) + 'x' + String.valueOf(p.Height_cm__c) + ' cm'
-            + ' | stock ' + String.valueOf(p.Stock_Qty__c) + ' | delivery ' + String.valueOf(p.Delivery_Days__c) + ' days';
+        // Compact line for the bundle template; size, stock and delivery come from lookup_stock.
+        return p.ProductCode + ' | ' + p.Name + ' | ' + p.Brand__c + ' | $' + String.valueOf(p.Price__c.setScale(0));
     }
 
     public static String searchSummary(String roomType, String style, Decimal budgetMax, String brand) {
@@ -53,6 +53,38 @@ public with sharing class CatalogService {
             lines.add(formatLine(p));
         }
         return String.join(lines, '\n');
+    }
+
+    // Room bundle picked in Apex, so the total always fits the budget: one piece per category, the most expensive
+    // piece that still fits first (the sofa or bed anchors the room), up to BUNDLE_PIECES.
+    public static String bundleSummary(String roomType, String style, Decimal budgetMax, String brand) {
+        List<Product2> items = search(roomType, style, budgetMax, brand, 20);
+        Boolean hasBudget = budgetMax != null && budgetMax > 0;
+        Decimal cap = hasBudget ? budgetMax : 999999999;
+        Decimal total = 0;
+        Set<String> usedCategories = new Set<String>();
+        List<String> lines = new List<String>();
+        while (lines.size() < BUNDLE_PIECES) {
+            Product2 best;
+            for (Product2 p : items) {
+                if (!usedCategories.contains(p.Category__c) && total + p.Price__c <= cap
+                        && (best == null || p.Price__c > best.Price__c)) {
+                    best = p;
+                }
+            }
+            if (best == null) {
+                break;
+            }
+            lines.add(formatLine(best));
+            total += best.Price__c;
+            usedCategories.add(best.Category__c);
+        }
+        if (lines.isEmpty()) {
+            return '';
+        }
+        String head = 'Total: $' + String.valueOf(total.setScale(0))
+            + (hasBudget ? ' of your $' + String.valueOf(budgetMax.setScale(0)) + ' budget' : '');
+        return head + '\n' + String.join(lines, '\n');
     }
 
     public static String stockMessage(String productCode) {

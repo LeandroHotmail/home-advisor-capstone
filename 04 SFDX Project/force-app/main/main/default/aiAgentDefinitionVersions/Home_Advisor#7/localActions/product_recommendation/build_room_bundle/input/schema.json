@@ -1,0 +1,49 @@
+{
+  "required" : [ "Input:room_type", "Input:style", "Input:products", "Input:budget_max" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "Input:products" : {
+      "title" : "products",
+      "description" : "Room bundle returned by the catalog search (bundleSummary)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:budget_max" : {
+      "title" : "budget_max",
+      "description" : "Maximum total budget in USD for the room",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:style" : {
+      "title" : "style",
+      "description" : "Preferred style: Scandinavian, Modern, Industrial, Traditional or Mid-century",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "Input:room_type" : {
+      "title" : "room_type",
+      "description" : "Room being furnished: Living Room, Bedroom, Dining Room or Home Office",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "outputLanguage" : {
+      "title" : "Output language",
+      "description" : "Optional. Specify the response language using the appropriate two-character language code or five-character locale code (for example, en_US, en_GB, es, es_MX).",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "isPreviewOnly" : {
+      "title" : "Preview Only",
+      "description" : "Resolves the prompt template without generating an LLM response.",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

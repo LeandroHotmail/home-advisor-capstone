@@ -1,0 +1,14 @@
+{
+  "required" : [ "productCode" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "productCode" : {
+      "title" : "Product Code",
+      "description" : "Product code such as SOF-001, or part of the product name",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

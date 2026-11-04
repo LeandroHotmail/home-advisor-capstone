@@ -12,6 +12,8 @@ public with sharing class CatalogSearchAction {
     public class Response {
         @InvocableVariable(label='Products Summary' description='One line per matching in-stock product')
         public String productsSummary;
+        @InvocableVariable(label='Bundle Summary' description='Room bundle within budget: a total line, then one line per piece')
+        public String bundleSummary;
     }
     @InvocableMethod(label='Home Advisor: Search Catalog' description='Finds in-stock catalog products that match room type, style, budget and optional brand')
     public static List<Response> run(List<Request> requests) {
@@ -19,6 +21,7 @@ public with sharing class CatalogSearchAction {
         for (Request r : requests) {
             Response resp = new Response();
             resp.productsSummary = CatalogService.searchSummary(r.roomType, r.style, r.budgetMax, r.brand);
+            resp.bundleSummary = CatalogService.bundleSummary(r.roomType, r.style, r.budgetMax, r.brand);
             out.add(resp);
         }
         return out;
