@@ -109,7 +109,7 @@ def build(prs):
     resize(s, 2473, w=5.6)
     drop(s, 2474)
     fill(s, 2475, ["Capstone Presentation"], WHITE, 18)
-    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs, in slide order: Leandro slides 1-5, Danusio 6-15, Cael 16 (live demo, with Leandro driving the store site), Gabriel 17-19.")
+    notes(s, "Leandro: Open: who we are and the ask. 'Is this ready to proceed to UAT?' We will show it live and answer with evidence. Handoffs, in slide order: Leandro slides 1-5, Danusio 6-15, Gabriel 16 (live demo, with Leandro driving the store site), Cael 17-19.")
 
     # 3 challenge
     s = S[2]
@@ -129,7 +129,7 @@ def build(prs):
     fill(s, 2502, ["Every shopper gets a personal design consultant: from “where is my order?” to a room that fits their style and budget, on any channel, 24/7."], INK, 12)
     fill(s, 2505, [TEAM[0] + " — " + ROLE[TEAM[0]] + " · " + TEAM[1] + " — FDE", TEAM[2] + " — FDE · " + TEAM[3] + " — FDE"], INK, 11)
     resize(s, 2505, w=8.6, h=1.0)
-    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents a part in slide order and explains what they built: Leandro the problem and discovery; Danusio the solution, business impact, architecture, security and testing; Cael the live demo; Gabriel measuring success and the close.")
+    notes(s, "Leandro: Roles: Leandro is the Deployment Strategist (engagement, business case, deployment); Danusio, Gabriel and Cael are Forward Deployed Engineers (build, tests, demo). Every member presents a part in slide order and explains what they built: Leandro the problem and discovery; Danusio the solution, business impact, architecture, security and testing; Gabriel the live demo; Cael measuring success and the close.")
 
     # 5 discovery
     s = S[4]
@@ -224,7 +224,7 @@ def build(prs):
     fill(s, 2636, ["A person is one message away.", "No invented products, prices, discounts or safety advice.",
                    "Identity checked before order data.", "Answers grounded on catalog and FAQ data.",
                    "17 bias and perturbation tests."], WHITE, 9.5, space=4)
-    notes(s, "Danusio: Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing and fixed in agent Version 4: a budget rule in the Script and the prompt template.")
+    notes(s, "Danusio: Consequence scanning from the Trailhead method. The unintended negative (a bundle over budget) was found in testing. Version 4 added a budget rule in the Script and the prompt template; on 2026-11-03 we found the LLM could still add up wrong, so the bundle is now picked and priced in Apex (CatalogService) and always stays within the budget.")
 
     # 13 data & integration
     s = S[12]
@@ -256,14 +256,14 @@ def build(prs):
         resize(s, sid, y=2.0, h=0.85)
     resize(s, 2684, h=1.95)
     resize(s, 2686, h=1.35)
-    fill(s, 2686, [[("Version 5: ", True), ("140 cases 96% · subagent 96% · actions 96% · Trust & Safety 17/17. Golden set (accuracy KPI): 97%, 29 of 30.", False)],
-                   [("Found and fixed: ", True), ("84% → 96% in three versions: FAQ search fix in Apex, a product-details lookup, Script rules for brands, order changes and delivery dates.", False)],
-                   [("Latency: ", True), ("p95 4.7 s on the golden set, 8.0 s on all 140 (room bundles about 7 s); next: a shorter bundle prompt.", False)],
+    fill(s, 2686, [[("Version 5: ", True), ("140 cases 97% · subagent 95% · actions 96% · Trust & Safety 17/17. Golden set (accuracy KPI): 97%, 29 of 30.", False)],
+                   [("Found and fixed: ", True), ("84% → 97% in three versions: FAQ search fix in Apex, a product-details lookup, Script rules for brands, order changes and delivery dates.", False)],
+                   [("Latency: ", True), ("p95 4.7 s on the golden set, 7.9 s on all 140 (bundles about 7.5 s); bundle totals priced in Apex, 33/33 in budget.", False)],
                    [("AI-assisted code review: ", True), ("Claude Code wrote and reviewed Apex and tests (11/11); every change went through a PR.", False)]], WHITE, 9.5, space=3)
-    notes(s, "Danusio: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live.")
+    notes(s, "Danusio: Runs of 2026-10-30 and 31 in the Testing Center (Turn-Level, Live Mode). 140-case suite, responses: Version 3 84%, Version 4 96%, Version 5 96%. By category on Version 5: Functional 70/72, Edge 18/19, Guardrail 11/12, Adversarial 11/12, Regression 7/8, Trust and Safety 17/17. Golden set of 30 questions from the real mix of common cases (the 90% accuracy KPI): 70%, 87%, 97%. Biggest findings: FAQ search filtered out brand-specific care answers and dropped short words; there was no product-details lookup, so size and color questions failed; an order-change rule also sent delivery-date questions to a person. Each fixed in Apex or the Script and retested. Built-in safety topics (Prompt_Injection, Inappropriate_Content) stopped 7 attacks before our subagents. Example story: the agent once said it was transferring but did not call the tool; fixed by telling it to call escalate, then retested live. Rerun on 2026-11-03 after the bundle moved into Apex (live store test showed the LLM could add up wrong): 136/140 = 97% (Functional 69/72, Edge 19/19, Guardrail 12/12, Adversarial 11/12, Regression 8/8, Trust and Safety 17/17), p95 7.9 s, and all 33 bundle totals correct and within budget.")
 
     # 16 live demo
-    notes(S[15], "Cael: About 9 minutes, live on the store site; Leandro types in the chat. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
+    notes(S[15], "Gabriel: About 9 minutes, live on the store site; Leandro types in the chat. Follow the demo runbook (Home_Advisor_Demo_Runbook.html): bundle, stock, verified order, FAQ, context detour, discount refused, live handoff with a Case.")
 
     # 17 measuring success
     s = S[16]
@@ -274,7 +274,7 @@ def build(prs):
                    "Omni-Channel queue and Case reports.", "Monthly review with Service and eCommerce."], INK, 10.5, space=5)
     fill(s, 2705, ["Build → Test (140 cases + golden set) → Monitor (weekly) → Optimize (Script, data, prompts)"], INK, 11)
     resize(s, 2705, w=9.0)
-    notes(s, "Gabriel: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
+    notes(s, "Cael: How we will know the pilot works after go-live: the same KPIs as the business case. Deflection = chat sessions that end without a Case. Accuracy = golden set of 30 questions from real common cases, rerun on every Script change.")
 
     # 18 recommendations
     s = S[17]
@@ -286,8 +286,8 @@ def build(prs):
                    "Next steps: UAT plan and success criteria this week, golden-set sign-off with Service, go/no-go at week 4."], "152F62", 13, space=6)
     resize(s, 2712, w=8.4, h=2.9)
     drop(s, 2713)
-    notes(s, "Gabriel: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
-    notes(S[18], "Gabriel: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
+    notes(s, "Cael: Close on the ask from slide 1: is this ready to proceed to UAT? Yes, with three steps. Then hand over to the panel for questions.")
+    notes(S[18], "Cael: Thank the panel; open for questions. Panel Q&A answers are in the demo runbook.")
 
 
 if __name__ == "__main__":
