@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolved_by_agent_no_Case</fullName>
+    <columns>Name</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>Case</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case</field>
+        <operation>equals</operation>
+        <value></value>
+    </filters>
+    <label>Resolved by agent (no Case)</label>
+    <sharedTo>
+        <allInternalUsers>AllInternalUsers</allInternalUsers>
+    </sharedTo>
+</ListView>
