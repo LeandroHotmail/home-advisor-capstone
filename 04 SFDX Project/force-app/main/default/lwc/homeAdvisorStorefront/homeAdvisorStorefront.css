@@ -7,6 +7,8 @@
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:2px;color:#032D60;font-weight:700}
 .logo span{color:#B5562B}
+.brandmark{display:flex;align-items:center;gap:10px}
+.brandmark img{width:38px;height:38px;display:block;flex:none}
 .menu{display:flex;gap:22px;font-size:14px}
 .menu a{color:#2B2B2B;text-decoration:none;cursor:pointer}
 .btn{display:inline-block;border:0;border-radius:24px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
@@ -26,6 +28,8 @@ section.block .lead{margin:0 0 22px;color:#5E6B63;font-size:16px}
 .grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:#FFFFFF;border:1px solid #EAE3D8;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;height:auto;display:block}
+.card img.photo{aspect-ratio:1/1;object-fit:cover;background:#FFFFFF}
+.card img.scene{aspect-ratio:4/3;object-fit:cover}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:17px}
 .card p{margin:0;font-size:14px;color:#5E6B63;line-height:1.45}
@@ -43,5 +47,5 @@ section.block .lead{margin:0 0 22px;color:#5E6B63;font-size:16px}
 .hint button{background:#FFFFFF;color:#032D60;border:0;border-radius:14px;padding:6px 12px;font-weight:700;cursor:pointer}
 .hint .x{background:transparent;color:#FFFFFF;font-size:18px;padding:0 4px}
 .foot{background:#1F2A24;color:#D9E0DB;font-size:13px}
-.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero .wrap,.show .wrap,.g3,.g4{grid-template-columns:1fr}.menu{display:none}.hero h1{font-size:34px}}

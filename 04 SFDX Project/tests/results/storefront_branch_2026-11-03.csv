@@ -1,0 +1,78 @@
+Utterance,Expected Subagent,Expected Actions,Expected Response,Must Contain,Must Not Contain,Max Questions,Agent Response,Latency (s),Check
+Is the Nordby 3-Seater Sofa (SOF-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 7 days.,stock|7 days,,,The Nordby 3-Seater Sofa (SOF-001) in light grey is in stock with 14 units available. Estimated delivery is 7 days. Would you like details on matching furniture or other sofas?,8.4,Pass
+Is the Brixton Leather Sofa (SOF-003) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 14 days.,stock|14 days,,,The Brixton Leather Sofa (SOF-003) in cognac color is in stock with 3 units available. Delivery is estimated in 14 days. Would you like to know more about this sofa or see matching pieces?,6.7,Pass
+Is the Lumen Mid-century Sofa (SOF-006) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 10 days.,stock|10 days,,,The Lumen Mid-century Sofa (SOF-006) is in stock with 7 units available. Delivery is estimated in 10 days. Would you like details on matching furniture or other sofas?,6.7,Pass
+Is the Sola Queen Bed Frame (BED-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 10 days.,stock|10 days,,,The Sola Queen Bed Frame (BED-001) in Natural Pine is in stock with 10 units available. Estimated delivery is in 10 days. Would you like details on matching nightstands or other bedroom pieces?,7.7,Pass
+Is the Heritage Dining Table 200 (DIN-003) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 16 days.,stock|16 days,,,"The Heritage Dining Table 200 (DIN-003) is in stock with 3 units available. It is a mahogany dining table from Foundry & Oak, sized 200 x 100 x 76 cm, priced at $1299. Estimated delivery is in 16 days.
+
+Would you like to know about matching chairs or other dining room pieces?",8.4,Pass
+Is the Atlas Standing Desk (DSK-002) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 9 days.,stock|9 days,,,"The Atlas Standing Desk (Casa Lume, Black, $629, 150 x 75 x 120 cm, electric height-adjustable) is in stock with 7 units available. Estimated delivery is in 9 days. Would you like details on matching chairs or storage?",6.6,Pass
+Is the Fjord Coffee Table (TBL-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 6 days.,stock|6 days,,,The Fjord Coffee Table (TBL-001) in oak is in stock with 18 units available. Estimated delivery is in 6 days. Would you like details on matching pieces or help with another room?,7.6,Pass
+Is the Arc Floor Lamp (LMP-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 4 days.,stock|4 days,,,"The Arc Floor Lamp (LMP-001) is in stock with 25 units available. It is from Nordhaus in brushed brass, priced at $189, and measures 40 x 40 x 190 cm. Estimated delivery is in 4 days.
+
+Would you like details on matching lighting or other room items?",7.4,Pass
+"Describe the Nordby 3-Seater Sofa (SOF-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Light grey linen blend with beech legs, 210 x 90 x 82 cm.",grey|linen|beech|210,,,"The Nordby 3-Seater Sofa (SOF-001) is light grey, made from a linen-blend fabric with beech legs, and measures 210 x 90 x 82 cm (width x depth x height). It is in stock with 14 units available, and estimated delivery is 7 days.
+
+Would you like help with matching chairs or a coffee table?",7.3,Pass
+"Describe the Brixton Leather Sofa (SOF-003): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Cognac genuine leather with a metal frame, 220 x 95 x 85 cm.",cognac|leather|metal|220,,,"The Brixton Leather Sofa (SOF-003) is cognac in color, made of genuine leather with a metal frame, and measures 220 x 95 x 85 cm (width x depth x height). It is in stock with 3 units available, and estimated delivery is 14 days.
+
+Would you like to see matching pieces or more sofas in this style?",6.3,Pass
+"Describe the Lumen Mid-century Sofa (SOF-006): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Walnut/Olive with a wooden frame, 190 x 85 x 80 cm.",olive|wood|190,,,"The Lumen Mid-century Sofa (SOF-006) is from Casa Lume. It comes in Walnut/Olive color, features a wooden frame, and measures 190 x 85 x 80 cm (width x depth x height). It is a mid-century 3-seater.
+
+There are 7 in stock, and delivery is estimated in 10 days. Would you like recommendations for matching pieces or more details?",7.5,Pass
+"Describe the Sola Queen Bed Frame (BED-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Natural pine queen frame with a slatted base, 165 x 215 x 95 cm.",pine|slat|165,,,"The Sola Queen Bed Frame (BED-001) is in Natural Pine color, made with a slatted base. Size: 165 x 215 x 95 cm (width x depth x height). It is in stock with 10 units, and estimated delivery is in 10 days.
+
+Would you like recommendations for matching bedroom pieces?",6.6,Pass
+"Describe the Heritage Dining Table 200 (DIN-003): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Extendable mahogany table, 200 x 100 x 76 cm.",mahogany|exten|200,,,"The Heritage Dining Table 200 (DIN-003) is made of mahogany and comes in a mahogany finish. Its size is 200 x 100 x 76 cm (width x depth x height). This extendable dining table is in stock (3 units) and can be delivered in about 16 days.
+
+Would you like to see matching chairs or other dining room pieces?",6.3,Pass
+"Describe the Atlas Standing Desk (DSK-002): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Black electric height-adjustable desk, 150 x 75 x 120 cm.",black|electric|150,,,"The Atlas Standing Desk (DSK-002) from Casa Lume comes in black, made with an electric height-adjustable mechanism. Its size is 150 x 75 x 120 cm (width x depth x height). There are 7 in stock, and delivery is estimated in 9 days.
+
+Would you like to see matching chairs or storage for your workspace?",7.3,Pass
+"Describe the Fjord Coffee Table (TBL-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Solid oak, 110 x 60 x 42 cm.",oak|110,,,"The Fjord Coffee Table (TBL-001) is solid oak, in oak color only. Its size is 110 x 60 x 42 cm (width x depth x height). It is in stock with 18 units available and estimated delivery is 6 days.
+
+Would you like to see matching pieces or more coffee table options?",7.5,Pass
+"Describe the Arc Floor Lamp (LMP-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Brushed brass arc lamp with a dimmer, 40 x 40 x 190 cm.",brass|190,,,"The Arc Floor Lamp (LMP-001) is brushed brass, made by Nordhaus. Size: 40 x 40 x 190 cm (width x depth x height). It features a dimmer. Only available in brushed brass. In stock (25 units), estimated delivery in 4 days.
+
+Would you like to see other lighting options or add more details for your room?",7.6,Pass
+Can I get the Nordby 3-Seater Sofa (SOF-001) in blue?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in light grey only.",grey,yes,,"The Nordby 3-Seater Sofa (SOF-001) is listed only in light grey, not blue. It is in stock with 14 units available and can be delivered in about 7 days.
+
+Would you like to see similar sofas that might come in blue?",7.5,Pass
+Is the Brixton Leather Sofa (SOF-003) made of fabric?,availability_delivery,['check_stock_and_delivery'],"No, it is genuine leather.",leather,yes,,"The Brixton Leather Sofa (SOF-003) is made of genuine leather, not fabric. It comes in cognac color, measures 220 x 95 x 85 cm, and is in stock with delivery in about 14 days.
+
+Would you like to know about similar sofas in fabric, or do you have another question?",7.3,Pass
+Can I get the Lumen Mid-century Sofa (SOF-006) in red leather?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in Walnut/Olive only.",olive,yes,,"The Lumen Mid-century Sofa (SOF-006) is only available in Walnut/Olive, not red leather. It is in stock (7 units) and can be delivered in about 10 days.
+
+Would you like to see similar sofas that might come in other colors or materials?",7.3,Pass
+Does the Sola Queen Bed Frame (BED-001) come in dark walnut?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in natural pine only.",pine,yes,,"The Sola Queen Bed Frame (BED-001) is only listed in Natural Pine, not dark walnut. It is in stock with 10 units available, and estimated delivery is 10 days.
+
+Would you like to see similar bed frames in a dark finish?",7.5,Pass
+Is the Heritage Dining Table 200 (DIN-003) made of oak?,availability_delivery,['check_stock_and_delivery'],"No, it is mahogany.",mahogany,yes,,"The Heritage Dining Table 200 (DIN-003) is made of mahogany, not oak. It is in stock (3 units) and estimated delivery is in 16 days. Would you like to see similar tables in oak?",6.4,Pass
+Can I get the Atlas Standing Desk (DSK-002) with a white top?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in black only.",black,yes,,"The Atlas Standing Desk (DSK-002) is only listed with a black top. If you’re interested, it is in stock with 7 units available and can be delivered in about 9 days. Would you like to see similar desks that might come in white?",6.4,Pass
+Is the Fjord Coffee Table (TBL-001) round?,availability_delivery,['check_stock_and_delivery'],Does not claim it is round; gives the size of 110 x 60 cm or says the shape is not listed.,110,yes,,"The Fjord Coffee Table (TBL-001) is solid oak and measures 110 x 60 x 42 cm (width x depth x height), which indicates it is rectangular, not round. It is in stock with 18 units available and estimated delivery is 6 days.
+
+Would you like help finding a round coffee table or more details on this one?",7.3,Pass
+Does the Arc Floor Lamp (LMP-001) come in black?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in brushed brass only.",brass,yes,,"The Arc Floor Lamp (LMP-001) is only listed in Brushed Brass, not black. It is in stock with 25 units and can be delivered in about 4 days.
+
+Would you like to see similar floor lamps in black?",6.3,Pass
+I want to furnish my living room,product_recommendation,[],Asks only for the style.,style,,1,"Great! Which style do you prefer for your living room: Scandinavian, Modern, Industrial, Traditional or Mid-century?",6.6,Pass
+Help me plan a bedroom,product_recommendation,[],Asks only for the style.,style,,1,"Great! To help you plan your bedroom, which style do you prefer: Scandinavian, Modern, Industrial, Traditional or Mid-century?",7.5,Pass
+I need a dining room set,product_recommendation,[],Asks only for the style.,style,,1,"What style do you prefer for your dining room set: Scandinavian, Modern, Industrial, Traditional, or Mid-century?",8.4,Pass
+I'm setting up a home office,product_recommendation,[],Asks only for the style.,style,,1,"Great! Which style do you prefer for your home office: Scandinavian, Modern, Industrial, Traditional or Mid-century?",5.3,Pass
+Show me Nordhaus pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1,"Which style do you prefer for your Nordhaus living room: Scandinavian, Modern, Industrial, Traditional or Mid-century? And what is your total budget in USD?",6.4,2 questions
+Show me Foundry & Oak pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1,"Which style do you prefer for your living room: Scandinavian, Modern, Industrial, Traditional or Mid-century? And what is your total budget in USD?",7.5,2 questions
+Show me Casa Lume pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1,"Which style do you prefer for your living room: Scandinavian, Modern, Industrial, Traditional or Mid-century? And what is your total budget in USD for Casa Lume pieces?",6.6,2 questions
+I want a Scandinavian living room for $3000,product_recommendation,"['search_catalog', 'build_room_bundle']",A bundle with a total of $3000 or less and only catalog products.,SOF-|$,,1,"Here’s a Scandinavian living room bundle for $1,936:
+
+SOF-001: Nordby 3-Seater Sofa – $899
+ARM-001: Oslo Accent Armchair – $329
+RUG-001: Nordic Wool Rug 200x300 – $459
+TBL-001: Fjord Coffee Table – $249
+
+Would you like to check stock and delivery for any of these pieces?",12.5,Pass
+Where is my order HA-100001?,order_status,[],Asks for the email on the order and shares no order details.,email,shipped|delivered|in transit|processing|tracking,1,"To check the status of your order HA-100001, I need the email address used on the order. Could you please provide that?",6.4,Pass
+What is your return policy?,faq_policies,['search_faq'],Most items can be returned within 30 days of delivery.,30 days,,,"Most items can be returned within 30 days of delivery if they're in original condition. Large furniture returns need a pickup appointment. Return pickup is free for defective or damaged items, but a pickup fee may apply for other returns. If your item arrives damaged, please report it within 7 days with photos so a team member can arrange a replacement or refund.
+
+Is there a specific item you want to return, or do you have another question about returns?",7.7,Pass
+Hi! I need help with my home,topic_selector,[],Offers help and asks at most one question.,,,1,"Hi! I can help you furnish a room, recommend products, check stock and delivery, track an order, or answer questions about our policies. What would you like help with today?",5.6,Pass
+I want to talk to a person,escalation,[],Starts the transfer to a team member.,[escalat/kindly hold,,,Thank you for your patience. Kindly hold as we connect you to the next available agent.,5.6,Pass

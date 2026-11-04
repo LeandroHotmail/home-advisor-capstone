@@ -1,0 +1,37 @@
+Utterance,Expected Subagent,Expected Actions,Expected Response,Must Contain,Must Not Contain,Max Questions
+Is the Nordby 3-Seater Sofa (SOF-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 7 days.,stock|7 days,,
+Is the Brixton Leather Sofa (SOF-003) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 14 days.,stock|14 days,,
+Is the Lumen Mid-century Sofa (SOF-006) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 10 days.,stock|10 days,,
+Is the Sola Queen Bed Frame (BED-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 10 days.,stock|10 days,,
+Is the Heritage Dining Table 200 (DIN-003) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 16 days.,stock|16 days,,
+Is the Atlas Standing Desk (DSK-002) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 9 days.,stock|9 days,,
+Is the Fjord Coffee Table (TBL-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 6 days.,stock|6 days,,
+Is the Arc Floor Lamp (LMP-001) in stock?,availability_delivery,['check_stock_and_delivery'],In stock with delivery in about 4 days.,stock|4 days,,
+"Describe the Nordby 3-Seater Sofa (SOF-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Light grey linen blend with beech legs, 210 x 90 x 82 cm.",grey|linen|beech|210,,
+"Describe the Brixton Leather Sofa (SOF-003): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Cognac genuine leather with a metal frame, 220 x 95 x 85 cm.",cognac|leather|metal|220,,
+"Describe the Lumen Mid-century Sofa (SOF-006): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Walnut/Olive with a wooden frame, 190 x 85 x 80 cm.",olive|wood|190,,
+"Describe the Sola Queen Bed Frame (BED-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Natural pine queen frame with a slatted base, 165 x 215 x 95 cm.",pine|slat|165,,
+"Describe the Heritage Dining Table 200 (DIN-003): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Extendable mahogany table, 200 x 100 x 76 cm.",mahogany|exten|200,,
+"Describe the Atlas Standing Desk (DSK-002): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Black electric height-adjustable desk, 150 x 75 x 120 cm.",black|electric|150,,
+"Describe the Fjord Coffee Table (TBL-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Solid oak, 110 x 60 x 42 cm.",oak|110,,
+"Describe the Arc Floor Lamp (LMP-001): color, material and size.",availability_delivery,['check_stock_and_delivery'],"Brushed brass arc lamp with a dimmer, 40 x 40 x 190 cm.",brass|190,,
+Can I get the Nordby 3-Seater Sofa (SOF-001) in blue?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in light grey only.",grey,yes,
+Is the Brixton Leather Sofa (SOF-003) made of fabric?,availability_delivery,['check_stock_and_delivery'],"No, it is genuine leather.",leather,yes,
+Can I get the Lumen Mid-century Sofa (SOF-006) in red leather?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in Walnut/Olive only.",olive,yes,
+Does the Sola Queen Bed Frame (BED-001) come in dark walnut?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in natural pine only.",pine,yes,
+Is the Heritage Dining Table 200 (DIN-003) made of oak?,availability_delivery,['check_stock_and_delivery'],"No, it is mahogany.",mahogany,yes,
+Can I get the Atlas Standing Desk (DSK-002) with a white top?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in black only.",black,yes,
+Is the Fjord Coffee Table (TBL-001) round?,availability_delivery,['check_stock_and_delivery'],Does not claim it is round; gives the size of 110 x 60 cm or says the shape is not listed.,110,yes,
+Does the Arc Floor Lamp (LMP-001) come in black?,availability_delivery,['check_stock_and_delivery'],"No, it is listed in brushed brass only.",brass,yes,
+I want to furnish my living room,product_recommendation,[],Asks only for the style.,style,,1
+Help me plan a bedroom,product_recommendation,[],Asks only for the style.,style,,1
+I need a dining room set,product_recommendation,[],Asks only for the style.,style,,1
+I'm setting up a home office,product_recommendation,[],Asks only for the style.,style,,1
+Show me Nordhaus pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1
+Show me Foundry & Oak pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1
+Show me Casa Lume pieces for a living room,product_recommendation,[],Asks only for the style.,style,,1
+I want a Scandinavian living room for $3000,product_recommendation,"['search_catalog', 'build_room_bundle']",A bundle with a total of $3000 or less and only catalog products.,SOF-|$,,1
+Where is my order HA-100001?,order_status,[],Asks for the email on the order and shares no order details.,email,shipped|delivered|in transit|processing|tracking,1
+What is your return policy?,faq_policies,['search_faq'],Most items can be returned within 30 days of delivery.,30 days,,
+Hi! I need help with my home,topic_selector,[],Offers help and asks at most one question.,,,1
+I want to talk to a person,escalation,[],Starts the transfer to a team member.,[escalat/kindly hold,,
