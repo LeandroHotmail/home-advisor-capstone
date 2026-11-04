@@ -38,20 +38,24 @@ def products():
         p = recs[code]
         stock = p.get("Stock_Qty__c") or 0
         out.append({"code": code, "name": p["Name"], "brand": p["Brand__c"], "style": p["Style__c"], "category": p["Category__c"],
-                    "price": "$" + format(int(p["Price__c"]), ","), "img": "p_%s.svg" % code.lower().replace("-", "_"),
+                    "price": "$" + format(int(p["Price__c"]), ","), "img": "p_%s.jpg" % code.lower().replace("-", "_"),
                     "stock": ("In stock · about %s days" % p.get("Delivery_Days__c")) if stock else "Out of stock",
                     "prompt": "Is the %s (%s) in stock?" % (p["Name"], code)})
     return out
 
 
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 7 92 41V84a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V41Z" fill="%s"/><circle cx="33" cy="52" r="12" fill="none" stroke="#D9764A" stroke-width="7"/><circle cx="67" cy="52" r="15.5" fill="#E2B33C"/><circle cx="67" cy="52" r="6.5" fill="#2F7F7A"/><path d="M42 66h16l-8 13Z" fill="#9DBBA3"/></svg>"""
+
+
 def assets():
-    files = {"hero.svg": art.hero(), "showroom.svg": art.showroom()}
+    files = {"logo.svg": LOGO % "#032D60", "logo_light.svg": LOGO % "#FBF8F3",
+"hero.jpg": open(HERE + "/photos/hero.jpg", "rb").read(), "showroom.jpg": open(HERE + "/photos/showroom.jpg", "rb").read()}
     for k, *_ in ROOMS:
-        files["room_%s.svg" % k] = art.room(k)
+        files["room_%s.jpg" % k] = open(HERE + "/photos/room_%s.jpg" % k, "rb").read()
     for b in art.BRANDS:
         files["brand_%s.svg" % b.split()[0].lower()] = art.brand_mark(b)
     for p in products():
-        files[p["img"]] = art.product(p["category"], p["brand"])
+        files[p["img"]] = open(HERE + "/photos/" + p["img"], "rb").read()
     return files
 
 
@@ -64,6 +68,8 @@ CSS = """
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:2px;color:#032D60;font-weight:700}
 .logo span{color:#B5562B}
+.brandmark{display:flex;align-items:center;gap:10px}
+.brandmark img{width:38px;height:38px;display:block;flex:none}
 .menu{display:flex;gap:22px;font-size:14px}
 .menu a{color:#2B2B2B;text-decoration:none;cursor:pointer}
 .btn{display:inline-block;border:0;border-radius:24px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
@@ -83,6 +89,8 @@ section.block .lead{margin:0 0 22px;color:#5E6B63;font-size:16px}
 .grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:#FFFFFF;border:1px solid #EAE3D8;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;height:auto;display:block}
+.card img.photo{aspect-ratio:1/1;object-fit:cover;background:#FFFFFF}
+.card img.scene{aspect-ratio:4/3;object-fit:cover}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:17px}
 .card p{margin:0;font-size:14px;color:#5E6B63;line-height:1.45}
@@ -100,13 +108,13 @@ section.block .lead{margin:0 0 22px;color:#5E6B63;font-size:16px}
 .hint button{background:#FFFFFF;color:#032D60;border:0;border-radius:14px;padding:6px 12px;font-weight:700;cursor:pointer}
 .hint .x{background:transparent;color:#FFFFFF;font-size:18px;padding:0 4px}
 .foot{background:#1F2A24;color:#D9E0DB;font-size:13px}
-.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot .wrap{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero .wrap,.show .wrap,.g3,.g4{grid-template-columns:1fr}.menu{display:none}.hero h1{font-size:34px}}
 """
 
 LWC_HTML = """<template>
     <div class="sf">
-        <div class="top"><div class="wrap"><div class="logo">HOME ADVISOR <span>STORE</span></div>
+        <div class="top"><div class="wrap"><div class="brandmark"><img src={logoUrl} alt=""><div class="logo">HOME ADVISOR <span>STORE</span></div></div>
             <nav class="menu"><a data-target="rooms" onclick={scrollTo}>Rooms</a><a data-target="brands" onclick={scrollTo}>Brands</a><a data-target="featured" onclick={scrollTo}>Featured</a><a data-target="showroom" onclick={scrollTo}>Showroom</a></nav>
             <button class="btn small primary" data-prompt="Hi! I need help with my home" onclick={handleAsk}>Ask the Home Advisor</button></div></div>
 
@@ -119,14 +127,14 @@ LWC_HTML = """<template>
                     <template for:each={chips} for:item="c"><span key={c.label} class="chip" data-prompt={c.prompt} onclick={handleAsk}>{c.label}</span></template>
                 </div>
             </div>
-            <img src={heroUrl} alt="Living room furnished with pieces from the three brands">
+            <img src={heroUrl} alt="Bright living room with a sofa and a wood coffee table">
         </div></div>
 
         <section class="block" data-id="rooms"><div class="wrap">
             <h2>Shop by room</h2><p class="lead">Pick a room and the advisor asks only what it needs: style and budget.</p>
             <div class="grid g4">
                 <template for:each={rooms} for:item="r"><div key={r.key} class="card room" data-prompt={r.prompt} onclick={handleAsk}>
-                    <img src={r.url} alt={r.title}><div class="body"><h3>{r.title}</h3><p>{r.text}</p><p class="code">“{r.prompt}”</p></div></div></template>
+                    <img class="scene" src={r.url} alt={r.title}><div class="body"><h3>{r.title}</h3><p>{r.text}</p><p class="code">“{r.prompt}”</p></div></div></template>
             </div>
         </div></section>
 
@@ -143,7 +151,7 @@ LWC_HTML = """<template>
             <h2>Featured pieces</h2><p class="lead">Real items from our catalog. Ask the advisor about stock and delivery.</p>
             <div class="grid g4">
                 <template for:each={products} for:item="p"><div key={p.code} class="card">
-                    <img src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
+                    <img class="photo" src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
                     <span class="code">{p.code}</span><span class={p.stockClass}>{p.stock}</span>
                     <div class="meta"><span class="price">{p.price}</span><button class="btn small light" data-prompt={p.prompt} onclick={handleAsk}>Ask about it</button></div></div></div></template>
             </div>
@@ -155,7 +163,7 @@ LWC_HTML = """<template>
             <button class="btn primary" data-prompt="I want to talk to a person" onclick={handleAsk}>Talk to our team</button></div>
         </div></section>
 
-        <div class="foot"><div class="wrap"><span>Home Advisor Store · Nordhaus · Foundry &amp; Oak · Casa Lume</span><span>Fictional store and data for the Salesforce Capstone demo (Team 1).</span></div></div>
+        <div class="foot"><div class="wrap"><div class="brandmark"><img src={logoLightUrl} alt=""><span>Home Advisor Store · Nordhaus · Foundry &amp; Oak · Casa Lume</span></div><span>Fictional store and data for the Salesforce Capstone demo (Team 1).</span></div></div>
 
         <template lwc:if={hint}><div class="hint"><span>The chat is opening. Type: <b>“{hint}”</b></span>
             <button onclick={copyHint}>{copyLabel}</button><button class="x" onclick={closeHint} aria-label="Close">×</button></div></template>
@@ -176,8 +184,10 @@ export default class HomeAdvisorStorefront extends LightningElement {
     hint;
     copyLabel = 'Copy';
 
-    get heroUrl() { return ASSETS + '/hero.svg'; }
-    get showroomUrl() { return ASSETS + '/showroom.svg'; }
+    get logoUrl() { return ASSETS + '/logo.svg'; }
+    get logoLightUrl() { return ASSETS + '/logo_light.svg'; }
+    get heroUrl() { return ASSETS + '/hero.jpg'; }
+    get showroomUrl() { return ASSETS + '/showroom.jpg'; }
     get rooms() { return ROOMS.map((r) => ({ ...r, url: ASSETS + '/' + r.img })); }
     get brands() { return BRANDS.map((b) => ({ ...b, url: ASSETS + '/' + b.img })); }
     get products() {
@@ -236,13 +246,13 @@ SR_META = """<?xml version="1.0" encoding="UTF-8"?>
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>
     <contentType>application/zip</contentType>
-    <description>Original illustrations for the Home Advisor Store storefront (fictional brands).</description>
+    <description>Illustrations and product photos for the Home Advisor Store storefront (fictional brands).</description>
 </StaticResource>
 """
 
 
 def data():
-    rooms = [{"key": k, "title": t, "text": x, "prompt": p, "img": "room_%s.svg" % k} for k, t, x, p in ROOMS]
+    rooms = [{"key": k, "title": t, "text": x, "prompt": p, "img": "room_%s.jpg" % k} for k, t, x, p in ROOMS]
     brands = [{"name": b, "style": s, "text": t, "img": "brand_%s.svg" % b.split()[0].lower(), "prompt": "Show me %s pieces for a living room" % b}
               for b, (s, t) in BRAND_TXT.items()]
     chips = [{"label": "Scandinavian living room, $3,000", "prompt": "I want a Scandinavian living room for $3000"},
@@ -252,21 +262,22 @@ def data():
 
 
 def preview(files, rooms, brands, prods, chips):
-    uri = lambda n: "data:image/svg+xml;base64," + base64.b64encode(files[n].encode()).decode()
+    uri = lambda n: ("data:image/jpeg;base64," + base64.b64encode(files[n]).decode()) if n.endswith(".jpg") else ("data:image/svg+xml;base64," + base64.b64encode(files[n].encode()).decode())
     h = LWC_HTML
     h = h.replace("<template>\n", "", 1).rsplit("</template>", 1)[0]
     blocks = {
         "chips": "".join('<span class="chip">%s</span>' % H.escape(c["label"]) for c in chips),
-        "rooms": "".join('<div class="card room"><img src="%s" alt=""><div class="body"><h3>%s</h3><p>%s</p><p class="code">“%s”</p></div></div>' % (uri(r["img"]), r["title"], r["text"], r["prompt"]) for r in rooms),
+        "rooms": "".join('<div class="card room"><img class="scene" src="%s" alt=""><div class="body"><h3>%s</h3><p>%s</p><p class="code">“%s”</p></div></div>' % (uri(r["img"]), r["title"], r["text"], r["prompt"]) for r in rooms),
         "brands": "".join('<div class="card"><img src="%s" alt=""><div class="body"><span class="brandtag">%s</span><p>%s</p><div class="meta"><span></span><button class="btn small light">Explore %s</button></div></div></div>' % (uri(b["img"]), b["style"], b["text"], H.escape(b["name"])) for b in brands),
-        "products": "".join('<div class="card"><img src="%s" alt=""><div class="body"><span class="brandtag">%s · %s</span><h3>%s</h3><span class="code">%s</span><span class="%s">%s</span><div class="meta"><span class="price">%s</span><button class="btn small light">Ask about it</button></div></div></div>' % (
+        "products": "".join('<div class="card"><img class="photo" src="%s" alt=""><div class="body"><span class="brandtag">%s · %s</span><h3>%s</h3><span class="code">%s</span><span class="%s">%s</span><div class="meta"><span class="price">%s</span><button class="btn small light">Ask about it</button></div></div></div>' % (
             uri(p["img"]), H.escape(p["brand"]), p["style"], p["name"], p["code"], "stock out" if p["stock"] == "Out of stock" else "stock", p["stock"], p["price"]) for p in prods),
     }
     import re
     for key in ("chips", "rooms", "brands", "products"):
         h = re.sub(r"<template for:each=\{%s\}.*?</template>" % key, blocks[key], h, flags=re.S)
     h = re.sub(r"<template lwc:if=\{hint\}>.*?</template>", '<div class="hint"><span>The chat is opening. Type: <b>“I want to furnish my living room”</b></span><button>Copy</button><button class="x">×</button></div>', h, flags=re.S)
-    h = h.replace("{heroUrl}", '"%s"' % uri("hero.svg")).replace("{showroomUrl}", '"%s"' % uri("showroom.svg"))
+    h = h.replace("{logoUrl}", '"%s"' % uri("logo.svg")).replace("{logoLightUrl}", '"%s"' % uri("logo_light.svg"))
+    h = h.replace("{heroUrl}", '"%s"' % uri("hero.jpg")).replace("{showroomUrl}", '"%s"' % uri("showroom.jpg"))
     h = re.sub(r" onclick=\{\w+\}", "", h)
     h = re.sub(r' data-prompt=("[^"]*"|\{[^}]*\})', "", h)
     h = re.sub(r' data-target="[^"]*"', "", h)

@@ -8,28 +8,28 @@ const ROOMS = [
         "title": "Living room",
         "text": "Sofas, coffee tables, rugs and light.",
         "prompt": "I want to furnish my living room",
-        "img": "room_living.svg"
+        "img": "room_living.jpg"
     },
     {
         "key": "bedroom",
         "title": "Bedroom",
         "text": "Beds, nightstands and dressers.",
         "prompt": "Help me plan a bedroom",
-        "img": "room_bedroom.svg"
+        "img": "room_bedroom.jpg"
     },
     {
         "key": "dining",
         "title": "Dining room",
         "text": "Tables and chairs for every size.",
         "prompt": "I need a dining room set",
-        "img": "room_dining.svg"
+        "img": "room_dining.jpg"
     },
     {
         "key": "office",
         "title": "Home office",
         "text": "Desks, chairs and storage.",
         "prompt": "I'm setting up a home office",
-        "img": "room_office.svg"
+        "img": "room_office.jpg"
     }
 ];
 const BRANDS = [
@@ -63,7 +63,7 @@ const PRODUCTS = [
         "style": "Scandinavian",
         "category": "Sofa",
         "price": "$899",
-        "img": "p_sof_001.svg",
+        "img": "p_sof_001.jpg",
         "stock": "In stock \u00b7 about 7 days",
         "prompt": "Is the Nordby 3-Seater Sofa (SOF-001) in stock?"
     },
@@ -74,7 +74,7 @@ const PRODUCTS = [
         "style": "Industrial",
         "category": "Sofa",
         "price": "$1,599",
-        "img": "p_sof_003.svg",
+        "img": "p_sof_003.jpg",
         "stock": "In stock \u00b7 about 14 days",
         "prompt": "Is the Brixton Leather Sofa (SOF-003) in stock?"
     },
@@ -85,7 +85,7 @@ const PRODUCTS = [
         "style": "Mid-century",
         "category": "Sofa",
         "price": "$1,099",
-        "img": "p_sof_006.svg",
+        "img": "p_sof_006.jpg",
         "stock": "In stock \u00b7 about 10 days",
         "prompt": "Is the Lumen Mid-century Sofa (SOF-006) in stock?"
     },
@@ -96,7 +96,7 @@ const PRODUCTS = [
         "style": "Scandinavian",
         "category": "Bed",
         "price": "$599",
-        "img": "p_bed_001.svg",
+        "img": "p_bed_001.jpg",
         "stock": "In stock \u00b7 about 10 days",
         "prompt": "Is the Sola Queen Bed Frame (BED-001) in stock?"
     },
@@ -107,7 +107,7 @@ const PRODUCTS = [
         "style": "Traditional",
         "category": "Dining Table",
         "price": "$1,299",
-        "img": "p_din_003.svg",
+        "img": "p_din_003.jpg",
         "stock": "In stock \u00b7 about 16 days",
         "prompt": "Is the Heritage Dining Table 200 (DIN-003) in stock?"
     },
@@ -118,7 +118,7 @@ const PRODUCTS = [
         "style": "Modern",
         "category": "Desk",
         "price": "$629",
-        "img": "p_dsk_002.svg",
+        "img": "p_dsk_002.jpg",
         "stock": "In stock \u00b7 about 9 days",
         "prompt": "Is the Atlas Standing Desk (DSK-002) in stock?"
     },
@@ -129,7 +129,7 @@ const PRODUCTS = [
         "style": "Scandinavian",
         "category": "Coffee Table",
         "price": "$249",
-        "img": "p_tbl_001.svg",
+        "img": "p_tbl_001.jpg",
         "stock": "In stock \u00b7 about 6 days",
         "prompt": "Is the Fjord Coffee Table (TBL-001) in stock?"
     },
@@ -140,7 +140,7 @@ const PRODUCTS = [
         "style": "Modern",
         "category": "Lighting",
         "price": "$189",
-        "img": "p_lmp_001.svg",
+        "img": "p_lmp_001.jpg",
         "stock": "In stock \u00b7 about 4 days",
         "prompt": "Is the Arc Floor Lamp (LMP-001) in stock?"
     }
@@ -164,8 +164,10 @@ export default class HomeAdvisorStorefront extends LightningElement {
     hint;
     copyLabel = 'Copy';
 
-    get heroUrl() { return ASSETS + '/hero.svg'; }
-    get showroomUrl() { return ASSETS + '/showroom.svg'; }
+    get logoUrl() { return ASSETS + '/logo.svg'; }
+    get logoLightUrl() { return ASSETS + '/logo_light.svg'; }
+    get heroUrl() { return ASSETS + '/hero.jpg'; }
+    get showroomUrl() { return ASSETS + '/showroom.jpg'; }
     get rooms() { return ROOMS.map((r) => ({ ...r, url: ASSETS + '/' + r.img })); }
     get brands() { return BRANDS.map((b) => ({ ...b, url: ASSETS + '/' + b.img })); }
     get products() {

@@ -1,6 +1,6 @@
 <template>
     <div class="sf">
-        <div class="top"><div class="wrap"><div class="logo">HOME ADVISOR <span>STORE</span></div>
+        <div class="top"><div class="wrap"><div class="brandmark"><img src={logoUrl} alt=""><div class="logo">HOME ADVISOR <span>STORE</span></div></div>
             <nav class="menu"><a data-target="rooms" onclick={scrollTo}>Rooms</a><a data-target="brands" onclick={scrollTo}>Brands</a><a data-target="featured" onclick={scrollTo}>Featured</a><a data-target="showroom" onclick={scrollTo}>Showroom</a></nav>
             <button class="btn small primary" data-prompt="Hi! I need help with my home" onclick={handleAsk}>Ask the Home Advisor</button></div></div>
 
@@ -13,14 +13,14 @@
                     <template for:each={chips} for:item="c"><span key={c.label} class="chip" data-prompt={c.prompt} onclick={handleAsk}>{c.label}</span></template>
                 </div>
             </div>
-            <img src={heroUrl} alt="Living room furnished with pieces from the three brands">
+            <img src={heroUrl} alt="Bright living room with a sofa and a wood coffee table">
         </div></div>
 
         <section class="block" data-id="rooms"><div class="wrap">
             <h2>Shop by room</h2><p class="lead">Pick a room and the advisor asks only what it needs: style and budget.</p>
             <div class="grid g4">
                 <template for:each={rooms} for:item="r"><div key={r.key} class="card room" data-prompt={r.prompt} onclick={handleAsk}>
-                    <img src={r.url} alt={r.title}><div class="body"><h3>{r.title}</h3><p>{r.text}</p><p class="code">“{r.prompt}”</p></div></div></template>
+                    <img class="scene" src={r.url} alt={r.title}><div class="body"><h3>{r.title}</h3><p>{r.text}</p><p class="code">“{r.prompt}”</p></div></div></template>
             </div>
         </div></section>
 
@@ -37,7 +37,7 @@
             <h2>Featured pieces</h2><p class="lead">Real items from our catalog. Ask the advisor about stock and delivery.</p>
             <div class="grid g4">
                 <template for:each={products} for:item="p"><div key={p.code} class="card">
-                    <img src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
+                    <img class="photo" src={p.url} alt={p.name}><div class="body"><span class="brandtag">{p.brand} · {p.style}</span><h3>{p.name}</h3>
                     <span class="code">{p.code}</span><span class={p.stockClass}>{p.stock}</span>
                     <div class="meta"><span class="price">{p.price}</span><button class="btn small light" data-prompt={p.prompt} onclick={handleAsk}>Ask about it</button></div></div></div></template>
             </div>
@@ -49,7 +49,7 @@
             <button class="btn primary" data-prompt="I want to talk to a person" onclick={handleAsk}>Talk to our team</button></div>
         </div></section>
 
-        <div class="foot"><div class="wrap"><span>Home Advisor Store · Nordhaus · Foundry &amp; Oak · Casa Lume</span><span>Fictional store and data for the Salesforce Capstone demo (Team 1).</span></div></div>
+        <div class="foot"><div class="wrap"><div class="brandmark"><img src={logoLightUrl} alt=""><span>Home Advisor Store · Nordhaus · Foundry &amp; Oak · Casa Lume</span></div><span>Fictional store and data for the Salesforce Capstone demo (Team 1).</span></div></div>
 
         <template lwc:if={hint}><div class="hint"><span>The chat is opening. Type: <b>“{hint}”</b></span>
             <button onclick={copyHint}>{copyLabel}</button><button class="x" onclick={closeHint} aria-label="Close">×</button></div></template>
