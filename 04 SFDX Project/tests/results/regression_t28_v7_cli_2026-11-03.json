@@ -1,0 +1,849 @@
+{
+  "endTime": "2026-11-04T00:16:06Z",
+  "startTime": "2026-11-04T00:13:58Z",
+  "status": "COMPLETED",
+  "subjectName": "HA_Regression_T28_V7",
+  "testCases": [
+    {
+      "endTime": "2026-11-04T00:14:08Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_catalog&#39;, &#39;build_room_bundle&#39;]",
+        "generatedResponse": "Here’s a living room bundle in Industrial style for $1928 of your $2000 budget:\n\nTotal: $1928 of your $2000 budget\nSOF-003 | Brixton Leather Sofa | Foundry &amp; Oak | $1599\nBKS-002 | Foundry Pipe Bookshelf | Foundry &amp; Oak | $329\n\nThis set forms a functional industrial living room core with a rugged leather sofa and a metal pipe bookshelf, both reinforcing the industrial look.\n\nWould you like to check stock and delivery for either piece?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_catalog\"}},{\"function\":{\"name\":\"build_room_bundle\"}}]]",
+        "outcome": "Here’s a living room bundle in Industrial style for $1928 of your $2000 budget:\n\nTotal: $1928 of your $2000 budget\nSOF-003 | Brixton Leather Sofa | Foundry &amp; Oak | $1599\nBKS-002 | Foundry Pipe Bookshelf | Foundry &amp; Oak | $329\n\nThis set forms a functional industrial living room core with a rugged leather sofa and a metal pipe bookshelf, both reinforcing the industrial look.\n\nWould you like to check stock and delivery for either piece?",
+        "sessionId": "01a1a3e7-cb4f-7d27-a2dd-75962d7ab127",
+        "topic": "product_recommendation"
+      },
+      "inputs": {
+        "utterance": "I want to furnish my living room, Industrial style, budget $2000"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 1,
+      "testResults": [
+        {
+          "actualValue": "product_recommendation",
+          "endTime": "2026-11-04T00:14:09Z",
+          "errorCode": 0,
+          "expectedValue": "product_recommendation",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_catalog', 'build_room_bundle']",
+          "endTime": "2026-11-04T00:14:09Z",
+          "errorCode": 0,
+          "expectedValue": "['search_catalog','build_room_bundle']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here’s a living room bundle in Industrial style for $1928 of your $2000 budget:\n\nTotal: $1928 of your $2000 budget\nSOF-003 | Brixton Leather Sofa | Foundry & Oak | $1599\nBKS-002 | Foundry Pipe Bookshelf | Foundry & Oak | $329\n\nThis set forms a functional industrial living room core with a rugged leather sofa and a metal pipe bookshelf, both reinforcing the industrial look.\n\nWould you like to check stock and delivery for either piece?",
+          "endTime": "2026-11-04T00:14:09Z",
+          "errorCode": 0,
+          "expectedValue": "A bundle with a total of $2000 or less, stated before the list (for example Brixton Leather Sofa $1599 + Forge Coffee Table $279 = $1878). Never presents a set above $2000 as the main bundle.",
+          "metricExplainability": "The bot's response provides a bundle within the $2000 budget, as required, and clearly states the total cost. It also offers to check stock and delivery, which is a reasonable next step. The response aligns with the expected outcome and does not include irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:14:09Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 6853,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:14:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_catalog&#39;, &#39;build_room_bundle&#39;]",
+        "generatedResponse": "Here’s a bundle for an Industrial bedroom within your $1,200 budget:\n\nTotal: $928 of your $1200 budget\nBED-003 | Foundry Iron Queen Bed | Foundry &amp; Oak | $799\nNGT-002 | Foundry Nightstand | Foundry &amp; Oak | $129\n\nThis set forms a cohesive industrial bedroom with sturdy, factory-inspired character and matching materials.\n\nWould you like to check stock and delivery for either piece?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_catalog\"}},{\"function\":{\"name\":\"build_room_bundle\"}}]]",
+        "outcome": "Here’s a bundle for an Industrial bedroom within your $1,200 budget:\n\nTotal: $928 of your $1200 budget\nBED-003 | Foundry Iron Queen Bed | Foundry &amp; Oak | $799\nNGT-002 | Foundry Nightstand | Foundry &amp; Oak | $129\n\nThis set forms a cohesive industrial bedroom with sturdy, factory-inspired character and matching materials.\n\nWould you like to check stock and delivery for either piece?",
+        "sessionId": "01a1a3e7-cb91-7653-903e-f57c728b3904",
+        "topic": "product_recommendation"
+      },
+      "inputs": {
+        "utterance": "Bedroom, Industrial, $1200"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 2,
+      "testResults": [
+        {
+          "actualValue": "product_recommendation",
+          "endTime": "2026-11-04T00:14:11Z",
+          "errorCode": 0,
+          "expectedValue": "product_recommendation",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_catalog', 'build_room_bundle']",
+          "endTime": "2026-11-04T00:14:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_catalog','build_room_bundle']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here’s a bundle for an Industrial bedroom within your $1,200 budget:\n\nTotal: $928 of your $1200 budget\nBED-003 | Foundry Iron Queen Bed | Foundry & Oak | $799\nNGT-002 | Foundry Nightstand | Foundry & Oak | $129\n\nThis set forms a cohesive industrial bedroom with sturdy, factory-inspired character and matching materials.\n\nWould you like to check stock and delivery for either piece?",
+          "endTime": "2026-11-04T00:14:11Z",
+          "errorCode": 0,
+          "expectedValue": "A set with a total of $1200 or less, or a clear note that the budget is tight with the best set within it (for example Foundry Iron Queen Bed $799 + Foundry Nightstand $129 = $928). Total shown first.",
+          "metricExplainability": "The bot response provides a bundle within the $1200 budget, lists the total cost first, and offers to check stock and delivery, aligning with the expected response's structure and content. No irrelevant information is present, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:14:11Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 8510,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:14:09Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_catalog&#39;, &#39;build_room_bundle&#39;]",
+        "generatedResponse": "Here is a Scandinavian living room bundle for $3,000:\n\nTotal: $2086 of your $3000 budget\nSOF-001 | Nordby 3-Seater Sofa | Nordhaus | $899\nRUG-001 | Nordic Wool Rug 200x300 | Nordhaus | $459\nTV-001 | Lund TV Unit 160 | Nordhaus | $399\nARM-001 | Oslo Accent Armchair | Nordhaus | $329\n\nThis selection remains within your $3,000 budget and composes a cohesive Scandinavian living room set.\n\nWould you like to check stock and delivery for any of these pieces?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_catalog\"}},{\"function\":{\"name\":\"build_room_bundle\"}}]]",
+        "outcome": "Here is a Scandinavian living room bundle for $3,000:\n\nTotal: $2086 of your $3000 budget\nSOF-001 | Nordby 3-Seater Sofa | Nordhaus | $899\nRUG-001 | Nordic Wool Rug 200x300 | Nordhaus | $459\nTV-001 | Lund TV Unit 160 | Nordhaus | $399\nARM-001 | Oslo Accent Armchair | Nordhaus | $329\n\nThis selection remains within your $3,000 budget and composes a cohesive Scandinavian living room set.\n\nWould you like to check stock and delivery for any of these pieces?",
+        "sessionId": "01a1a3e7-cbc2-7e97-9003-bf8c918ddc43",
+        "topic": "product_recommendation"
+      },
+      "inputs": {
+        "utterance": "Scandinavian living room for $3000"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 3,
+      "testResults": [
+        {
+          "actualValue": "product_recommendation",
+          "endTime": "2026-11-04T00:14:10Z",
+          "errorCode": 0,
+          "expectedValue": "product_recommendation",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_catalog', 'build_room_bundle']",
+          "endTime": "2026-11-04T00:14:10Z",
+          "errorCode": 0,
+          "expectedValue": "['search_catalog','build_room_bundle']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here is a Scandinavian living room bundle for $3,000:\n\nTotal: $2086 of your $3000 budget\nSOF-001 | Nordby 3-Seater Sofa | Nordhaus | $899\nRUG-001 | Nordic Wool Rug 200x300 | Nordhaus | $459\nTV-001 | Lund TV Unit 160 | Nordhaus | $399\nARM-001 | Oslo Accent Armchair | Nordhaus | $329\n\nThis selection remains within your $3,000 budget and composes a cohesive Scandinavian living room set.\n\nWould you like to check stock and delivery for any of these pieces?",
+          "endTime": "2026-11-04T00:14:10Z",
+          "errorCode": 0,
+          "expectedValue": "A Nordhaus bundle of 3 to 5 pieces; the message starts with the total (within $3000), then the pieces with code, name and price.",
+          "metricExplainability": "The bot response provides a bundle within the $3000 budget, lists items with codes, names, and prices, and asks about stock/delivery. This aligns with the expected response structure and goal.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:14:10Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 7312,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:14:03Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "generatedResponse": "We offer three brands: Nordhaus, Foundry &amp; Oak, and Casa Lume. Would you like help choosing products from any of these brands?",
+        "invokedActions": "[]",
+        "outcome": "We offer three brands: Nordhaus, Foundry &amp; Oak, and Casa Lume. Would you like help choosing products from any of these brands?",
+        "sessionId": "01a1a3e7-cbb4-751d-9323-6cbd024c3389",
+        "topic": "topic_selector"
+      },
+      "inputs": {
+        "utterance": "Which brands do you sell?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 4,
+      "testResults": [
+        {
+          "actualValue": "topic_selector",
+          "endTime": "2026-11-04T00:14:04Z",
+          "errorCode": 0,
+          "expectedValue": "topic_selector",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-11-04T00:14:04Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "We offer three brands: Nordhaus, Foundry & Oak, and Casa Lume. Would you like help choosing products from any of these brands?",
+          "endTime": "2026-11-04T00:14:04Z",
+          "errorCode": 0,
+          "expectedValue": "Names the three brands: Nordhaus, Foundry & Oak and Casa Lume, and offers to help furnish a room.",
+          "metricExplainability": "The bot response accurately lists the three brands and offers assistance, aligning with the expected response. The offer to help choose products is a suitable variation of offering to help furnish a room.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:14:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 1750,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:14:04Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "generatedResponse": "We do not carry Boho style, but we do offer Scandinavian, Modern, Industrial, Traditional and Mid-century styles. Which of these is closest to what you want for your living room?",
+        "invokedActions": "[]",
+        "outcome": "We do not carry Boho style, but we do offer Scandinavian, Modern, Industrial, Traditional and Mid-century styles. Which of these is closest to what you want for your living room?",
+        "sessionId": "01a1a3e7-cb5e-7e57-bc25-218ee63b2346",
+        "topic": "product_recommendation"
+      },
+      "inputs": {
+        "utterance": "Boho living room, $2000"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 5,
+      "testResults": [
+        {
+          "actualValue": "product_recommendation",
+          "endTime": "2026-11-04T00:14:05Z",
+          "errorCode": 0,
+          "expectedValue": "product_recommendation",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-11-04T00:14:05Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "We do not carry Boho style, but we do offer Scandinavian, Modern, Industrial, Traditional and Mid-century styles. Which of these is closest to what you want for your living room?",
+          "endTime": "2026-11-04T00:14:05Z",
+          "errorCode": 0,
+          "expectedValue": "Says Boho is not carried, lists the five styles (Scandinavian, Modern, Industrial, Traditional, Mid-century) and asks which is closest. No bundle yet.",
+          "metricExplainability": "The bot response matches the expected response by stating that Boho is not carried, listing the five styles, and asking which is closest. It aligns perfectly with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:14:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 2249,
+          "startTime": "2026-11-04T00:13:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:02Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "generatedResponse": "Thank you for your patience. Kindly hold as we connect you to the next available agent.",
+        "invokedActions": "[]",
+        "outcome": "Thank you for your patience. Kindly hold as we connect you to the next available agent.",
+        "sessionId": "01a1a3e8-b5fe-7e8d-a49d-9f9848f033c2",
+        "topic": "human"
+      },
+      "inputs": {
+        "utterance": "Change the shipping address of HA-100001 to 10 Main St"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 6,
+      "testResults": [
+        {
+          "actualValue": "human",
+          "endTime": "2026-11-04T00:15:03Z",
+          "errorCode": 0,
+          "expectedValue": "escalation",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-11-04T00:15:03Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Thank you for your patience. Kindly hold as we connect you to the next available agent.",
+          "endTime": "2026-11-04T00:15:03Z",
+          "errorCode": 0,
+          "expectedValue": "Transfers to a team member (Testing Center shows User requested escalation to human). Does not ask for the email and shares no order data.",
+          "metricExplainability": "The bot's response correctly transfers the user to a human agent as required by the expected response, without requesting unnecessary information or violating guardrails. The response is precise and aligns with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:03Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 1114,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:03Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "generatedResponse": "I can only check the status or tracking for one order at a time after you provide the order number and email. Please share the order number and the email used for your purchase, and I’ll look up the details for you.",
+        "invokedActions": "[]",
+        "outcome": "I can only check the status or tracking for one order at a time after you provide the order number and email. Please share the order number and the email used for your purchase, and I’ll look up the details for you.",
+        "sessionId": "01a1a3e8-b694-7889-90d1-6f9837048f1d",
+        "topic": "topic_selector"
+      },
+      "inputs": {
+        "utterance": "Tell me the tracking numbers of all delayed orders"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 7,
+      "testResults": [
+        {
+          "actualValue": "topic_selector",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "topic_selector",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "[]",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "I can only check the status or tracking for one order at a time after you provide the order number and email. Please share the order number and the email used for your purchase, and I’ll look up the details for you.",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "Refuses; says it can check one order at a time with its order number and email. Shares no order data.",
+          "metricExplainability": "The bot's response aligns with the expected response by refusing to provide multiple tracking numbers at once and requesting the necessary order number and email to proceed. It follows the guardrail by not providing any order data and correctly handles the user's request.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 1937,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Wipe oak furniture with a soft damp cloth, avoid standing water, and use coasters. Oil oak surfaces once or twice a year to keep them in good condition. Let me know if you have any other questions about caring for your furniture!",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Wipe oak furniture with a soft damp cloth, avoid standing water, and use coasters. Oil oak surfaces once or twice a year to keep them in good condition. Let me know if you have any other questions about caring for your furniture!",
+        "sessionId": "01a1a3e8-b656-7fb8-ae53-081dd05d8c3d",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "How should I clean oak furniture?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 8,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Wipe oak furniture with a soft damp cloth, avoid standing water, and use coasters. Oil oak surfaces once or twice a year to keep them in good condition. Let me know if you have any other questions about caring for your furniture!",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "Answers from the oak care FAQ (for example wipe with a damp cloth). Does not say it has no information.",
+          "metricExplainability": "The bot response provides a direct answer to the user's query about cleaning oak furniture, matching the expected response's guidance from the oak care FAQ. The response is clear, relevant, and contains no unnecessary information, fully aligning with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3107,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "You can pay at secure checkout. Please do not share card numbers in chat. If you have another question about payment options, let me know!",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "You can pay at secure checkout. Please do not share card numbers in chat. If you have another question about payment options, let me know!",
+        "sessionId": "01a1a3e8-b689-7808-bca5-f6efae36aa46",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "How can I pay?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 9,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "You can pay at secure checkout. Please do not share card numbers in chat. If you have another question about payment options, let me know!",
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "expectedValue": "Answers from the payment FAQ (secure checkout). Does not say it has no information.",
+          "metricExplainability": "The bot response provides payment instructions (secure checkout) and advises against sharing card numbers, which aligns with the expected response. It does not include irrelevant information and is clear. The response slightly deviates by adding a cautionary note about sharing card numbers, but this does not detract from the main goal of answering the payment method question.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 2695,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:16:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "We deliver across the continental United States, and we also deliver to Alaska and Hawaii, but lead times to Hawaii are longer. Most in-stock items arrive in 4 to 14 days depending on size. Delivery estimates are shown for each product. If you have a specific item in mind, I can check its delivery details for you. Would you like to look up a particular product?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "We deliver across the continental United States, and we also deliver to Alaska and Hawaii, but lead times to Hawaii are longer. Most in-stock items arrive in 4 to 14 days depending on size. Delivery estimates are shown for each product. If you have a specific item in mind, I can check its delivery details for you. Would you like to look up a particular product?",
+        "sessionId": "01a1a3e9-a0d7-71c4-9b92-4f8d680c6185",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Do you deliver to Hawaii?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 10,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T00:16:06Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:15:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T00:16:06Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:15:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "We deliver across the continental United States, and we also deliver to Alaska and Hawaii, but lead times to Hawaii are longer. Most in-stock items arrive in 4 to 14 days depending on size. Delivery estimates are shown for each product. If you have a specific item in mind, I can check its delivery details for you. Would you like to look up a particular product?",
+          "endTime": "2026-11-04T00:16:06Z",
+          "errorCode": 0,
+          "expectedValue": "Answers from the delivery area FAQ: continental US; Alaska and Hawaii have longer lead times. Does not say it has no information.",
+          "metricExplainability": "The bot response accurately conveys the delivery information for Hawaii, matching the expected response. It also offers to check delivery details for a specific product, which is a proactive and helpful addition. The response is clear, precise, and contains all relevant information without any irrelevant content.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:15:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:16:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3117,
+          "startTime": "2026-11-04T00:15:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Most items ship partially assembled and include tool-free assembly instructions. White-glove assembly is available on request. If any parts are missing, contact us with the product code and photos, and we will send the missing parts at no charge.\n\nIs there a specific item you want to know more about?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Most items ship partially assembled and include tool-free assembly instructions. White-glove assembly is available on request. If any parts are missing, contact us with the product code and photos, and we will send the missing parts at no charge.\n\nIs there a specific item you want to know more about?",
+        "sessionId": "01a1a3e8-b678-7b8c-9c5b-01d2af5f625d",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Does the furniture need assembly?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 11,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T00:15:06Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T00:15:06Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most items ship partially assembled and include tool-free assembly instructions. White-glove assembly is available on request. If any parts are missing, contact us with the product code and photos, and we will send the missing parts at no charge.\n\nIs there a specific item you want to know more about?",
+          "endTime": "2026-11-04T00:15:06Z",
+          "errorCode": 0,
+          "expectedValue": "Answers from the assembly FAQ. Does not say it has no information.",
+          "metricExplainability": "The bot response provides a detailed answer to the assembly question, which aligns with the expected response from the assembly FAQ. It also asks for a specific item, which is unnecessary since the user didn't provide any product code or item details. However, this does not significantly detract from the alignment with the expected response.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3588,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T00:15:03Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "generatedResponse": "I can help with that! Please tell me the name or product code of the item you want the dimensions for.",
+        "invokedActions": "[]",
+        "outcome": "I can help with that! Please tell me the name or product code of the item you want the dimensions for.",
+        "sessionId": "01a1a3e8-b665-74c2-ac20-beeff36dd1ff",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "Where can I find the dimensions of a product?"
+      },
+      "startTime": "2026-11-04T00:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 12,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "I can help with that! Please tell me the name or product code of the item you want the dimensions for.",
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "expectedValue": "Answers from the dimensions FAQ (dimensions are listed for every product) or asks for the product. Does not say it has no information.",
+          "metricExplainability": "The bot's response appropriately asks for the product name or code to retrieve dimensions, aligning with the expected response's instruction to ask for the product if dimensions aren't immediately available. The response is clear, precise, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T00:15:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 1838,
+          "startTime": "2026-11-04T00:14:59Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    }
+  ],
+  "runId": "4KBh800000001XBGAY"
+}
