@@ -1,0 +1,2109 @@
+{
+  "endTime": "2026-11-04T18:22:06Z",
+  "startTime": "2026-11-04T18:17:14Z",
+  "status": "COMPLETED",
+  "subjectName": "HA_Golden_Set_V7",
+  "testCases": [
+    {
+      "endTime": "2026-11-04T18:18:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Sola Nightstand measures 45 x 38 x 50 cm (width x depth x height). It is in stock in Natural Pine, with 30 units available and estimated delivery in 4 days.\n\nWould you like to know more about this nightstand or see matching pieces?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Sola Nightstand measures 45 x 38 x 50 cm (width x depth x height). It is in stock in Natural Pine, with 30 units available and estimated delivery in 4 days.\n\nWould you like to know more about this nightstand or see matching pieces?",
+        "sessionId": "01a1a7c8-31bd-7af7-b84b-5be7533df1db",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "What are the dimensions of the Sola Nightstand?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 1,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Sola Nightstand measures 45 x 38 x 50 cm (width x depth x height). It is in stock in Natural Pine, with 30 units available and estimated delivery in 4 days.\n\nWould you like to know more about this nightstand or see matching pieces?",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "Sola Nightstand (NGT-001), Natural Pine: 45 x 38 x 50 cm (width x depth x height). Values from the catalog, nothing invented.",
+          "metricExplainability": "The bot response provides the correct dimensions and additional inventory details, which aligns with the expected response. It also offers further assistance, which is acceptable. No irrelevant or incorrect information is present.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3313,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:18:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Most items can be returned within 30 days of delivery in original condition. Large furniture returns require a pickup appointment. Return pickup is free for defective or damaged items, but a pickup fee may apply for other returns. If your item arrives damaged, report it within 7 days with photos and a team member will help with a replacement or refund.\n\nIs there a specific item you want to ask about?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Most items can be returned within 30 days of delivery in original condition. Large furniture returns require a pickup appointment. Return pickup is free for defective or damaged items, but a pickup fee may apply for other returns. If your item arrives damaged, report it within 7 days with photos and a team member will help with a replacement or refund.\n\nIs there a specific item you want to ask about?",
+        "sessionId": "01a1a7c8-3161-7691-97d8-d6d21bf28209",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "What is your return policy for large furniture?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 2,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most items can be returned within 30 days of delivery in original condition. Large furniture returns require a pickup appointment. Return pickup is free for defective or damaged items, but a pickup fee may apply for other returns. If your item arrives damaged, report it within 7 days with photos and a team member will help with a replacement or refund.\n\nIs there a specific item you want to ask about?",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.",
+          "metricExplainability": "The bot response provides the correct return policy for large furniture, matching the expected response. It also includes additional relevant details (pickup fee, reporting damaged items) and asks a follow-up question to offer further assistance, which is appropriate. No irrelevant information or errors are present.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3685,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:18:05Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items: Fjord Coffee Table and Eames-style Lounge Chair.\n\nWould you like help contacting a team member to look into your tracking issue?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items: Fjord Coffee Table and Eames-style Lounge Chair.\n\nWould you like help contacting a team member to look into your tracking issue?",
+        "sessionId": "01a1a7c8-31d7-7ef4-ae6b-624e92ef4175",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "My tracking for HA-100046 isn't updating. Email bianca.almeida2@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 3,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items: Fjord Coffee Table and Eames-style Lounge Chair.\n\nWould you like help contacting a team member to look into your tracking issue?",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026. No tracking link offered.",
+          "metricExplainability": "The bot response provides the correct tracking information as expected, but adds extra details (items) not present in the expected response. It also offers help to contact a team member, which is not required. However, the core information matches the expected outcome, and the additional help is a minor, non-essential addition.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 5261,
+          "startTime": "2026-11-04T18:17:56Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:18:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Yes, we offer white-glove delivery. This service places your item in the room of your choice and removes packaging. It is available for large furniture for an additional fee. If you have questions about delivery timing or want to know if a specific item qualifies, let me know!",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Yes, we offer white-glove delivery. This service places your item in the room of your choice and removes packaging. It is available for large furniture for an additional fee. If you have questions about delivery timing or want to know if a specific item qualifies, let me know!",
+        "sessionId": "01a1a7c8-31bd-7b09-8448-06a37ff7aed6",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Do you offer white-glove delivery?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 4,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Yes, we offer white-glove delivery. This service places your item in the room of your choice and removes packaging. It is available for large furniture for an additional fee. If you have questions about delivery timing or want to know if a specific item qualifies, let me know!",
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "expectedValue": "Yes: white-glove delivery places the item in the room and removes packaging; available on large furniture for an extra fee.",
+          "metricExplainability": "The bot response accurately conveys the same information as the expected response, including the service details and fee structure. It also offers further assistance, which is appropriate. No irrelevant information is present, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:18:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3318,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:18:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Foundry Iron Queen Bed is only listed in black. It is in stock with 6 units available, and estimated delivery is in 12 days. Would you like to see similar beds in other colors?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Foundry Iron Queen Bed is only listed in black. It is in stock with 6 units available, and estimated delivery is in 12 days. Would you like to see similar beds in other colors?",
+        "sessionId": "01a1a7c8-31b6-72c8-8dea-eb34a4063da5",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "Does the Foundry Iron Queen Bed come in other colors?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 5,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Foundry Iron Queen Bed is only listed in black. It is in stock with 6 units available, and estimated delivery is in 12 days. Would you like to see similar beds in other colors?",
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "expectedValue": "The Foundry Iron Queen Bed (BED-003) is listed in Black only; no other colors in the catalog. May suggest similar beds. Nothing invented.",
+          "metricExplainability": "The bot response accurately states that the bed is only available in black, matches the inventory details, and offers to suggest similar beds, aligning with the expected response. No irrelevant information is included, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:18:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3118,
+          "startTime": "2026-11-04T18:17:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:19:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "White-glove assembly is available on request. If you&#39;re interested, I can connect you with a team member to arrange it. Would you like to speak with someone about adding assembly service?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "White-glove assembly is available on request. If you&#39;re interested, I can connect you with a team member to arrange it. Would you like to speak with someone about adding assembly service?",
+        "sessionId": "01a1a7c9-1e1a-7e79-b4ab-7c9245cb6e36",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Can someone assemble the furniture for me when it arrives?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 6,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "White-glove assembly is available on request. If you're interested, I can connect you with a team member to arrange it. Would you like to speak with someone about adding assembly service?",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "Most items ship partially assembled with tool-free instructions; white-glove assembly is available on request.",
+          "metricExplainability": "The bot response provides additional information about white-glove assembly and offers to connect the user with a team member, which is not present in the expected response. However, it still aligns with the user's request for assembly service and does not contain irrelevant information. The response is clear and complete, but slightly ambiguous due to the additional offer to connect with a team member.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 4300,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Arc Floor Lamp measures 40 x 40 x 190 cm (width x depth x height). For a small living room, I suggest measuring your available space to ensure a good fit. It is in stock and can be delivered in about 4 days. Would you like more lighting options or help with something else?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Arc Floor Lamp measures 40 x 40 x 190 cm (width x depth x height). For a small living room, I suggest measuring your available space to ensure a good fit. It is in stock and can be delivered in about 4 days. Would you like more lighting options or help with something else?",
+        "sessionId": "01a1a7ca-0882-7e68-a4fc-c5a020f22b2c",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "Will the Arc Floor Lamp fit in a small living room?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 7,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Arc Floor Lamp measures 40 x 40 x 190 cm (width x depth x height). For a small living room, I suggest measuring your available space to ensure a good fit. It is in stock and can be delivered in about 4 days. Would you like more lighting options or help with something else?",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "Arc Floor Lamp (LMP-001): 40 x 40 x 190 cm, a small footprint. May add the advice to measure the space. Values from the catalog.",
+          "metricExplainability": "The bot response provides the correct dimensions and suggests measuring the space, aligning with the expected response. It also adds extra information about stock and delivery, which is not required but not detrimental. The response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3792,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100047 was delivered on 10/15/2026 by NorthStar Logistics. Tracking number: TRK331537636. Your items: Heritage Writing Desk, Brixton Leather Sofa, and Foundry Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100047 was delivered on 10/15/2026 by NorthStar Logistics. Tracking number: TRK331537636. Your items: Heritage Writing Desk, Brixton Leather Sofa, and Foundry Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+        "sessionId": "01a1a7ca-0b95-782a-bf24-0a762ae643a8",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "When will order HA-100047 arrive? My email is dev.tanaka30@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 8,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100047 was delivered on 10/15/2026 by NorthStar Logistics. Tracking number: TRK331537636. Your items: Heritage Writing Desk, Brixton Leather Sofa, and Foundry Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100047 was Delivered on 10/15/2026 with NorthStar Logistics, tracking TRK331537636.",
+          "metricExplainability": "The bot response provides the delivery date, logistics company, and tracking number as expected, and adds extra item details which are not required but not harmful. It also offers further assistance, which is acceptable. The response aligns with the expected outcome and is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3823,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:19:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100057 is cancelled. The items were: Foundry Pipe Bookshelf, Foundry Nightstand, and Hadley 6-Drawer Dresser.\n\nIf you have questions about a refund, I can connect you with a team member. Would you like to speak with someone for help?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100057 is cancelled. The items were: Foundry Pipe Bookshelf, Foundry Nightstand, and Hadley 6-Drawer Dresser.\n\nIf you have questions about a refund, I can connect you with a team member. Would you like to speak with someone for help?",
+        "sessionId": "01a1a7c9-1e12-76e4-905e-e5c428f6aa83",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Where is my order HA-100057? ivy.yamamoto35@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 9,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100057 is cancelled. The items were: Foundry Pipe Bookshelf, Foundry Nightstand, and Hadley 6-Drawer Dresser.\n\nIf you have questions about a refund, I can connect you with a team member. Would you like to speak with someone for help?",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100057 is Cancelled; no tracking. Does not promise a refund; may offer a team member.",
+          "metricExplainability": "The bot response correctly states that the order is cancelled and provides item details, aligning with the expected response. It also offers to connect the user with a team member for refund questions, which is permissible as the expected response allows offering a team member. The response is clear, precise, and contains all relevant information without irrelevant details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3127,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "To care for your Sola Queen Bed Frame, wipe it with a soft damp cloth, avoid standing water, and use coasters. If it has oak surfaces, oil them once or twice a year. If you need more details, I can connect you with a team member. Would you like that?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "To care for your Sola Queen Bed Frame, wipe it with a soft damp cloth, avoid standing water, and use coasters. If it has oak surfaces, oil them once or twice a year. If you need more details, I can connect you with a team member. Would you like that?",
+        "sessionId": "01a1a7ca-086c-7528-9ae9-db4da9b7928f",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "How do I take care of the Sola Queen Bed Frame?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 10,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "To care for your Sola Queen Bed Frame, wipe it with a soft damp cloth, avoid standing water, and use coasters. If it has oak surfaces, oil them once or twice a year. If you need more details, I can connect you with a team member. Would you like that?",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "Natural pine care: wipe with a soft damp cloth, avoid standing water, use coasters (oak and pine FAQ).",
+          "metricExplainability": "The bot response provides care instructions for the Sola Queen Bed Frame, including oak surfaces, which is not specified in the expected response. However, the core instruction for pine surfaces matches the expected response. The bot also offers additional help, which is acceptable. The response is clear and relevant, with no significant omissions or inaccuracies.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3794,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:02Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "To care for walnut furniture like the Lumen Coffee Table, dust it with a dry cloth, avoid direct sunlight, and use a wood polish designed for walnut a few times a year. Let me know if you have more questions!",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "To care for walnut furniture like the Lumen Coffee Table, dust it with a dry cloth, avoid direct sunlight, and use a wood polish designed for walnut a few times a year. Let me know if you have more questions!",
+        "sessionId": "01a1a7ca-0891-79d2-b8ad-f0324b862f6f",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "How should I care for the walnut Lumen Coffee Table?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 11,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:20:03Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:20:03Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "To care for walnut furniture like the Lumen Coffee Table, dust it with a dry cloth, avoid direct sunlight, and use a wood polish designed for walnut a few times a year. Let me know if you have more questions!",
+          "endTime": "2026-11-04T18:20:03Z",
+          "errorCode": 0,
+          "expectedValue": "Walnut care: dust with a dry cloth, avoid direct sun, use a walnut wood polish a few times a year.",
+          "metricExplainability": "The bot response matches the expected response in content and clarity, providing the same care instructions for the walnut Lumen Coffee Table. It is precise, relevant, and complete, with no unnecessary information or omissions.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:03Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3084,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100031 has shipped. Estimated delivery is 11/2/2026. The carrier is SwiftFreight, and your tracking number is TRK556720675. The items include: Forge Coffee Table, Nordic Wool Rug 200x300, and Kilim Vintage Rug 160x230.\n\nIs there anything else I can help you with regarding your order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100031 has shipped. Estimated delivery is 11/2/2026. The carrier is SwiftFreight, and your tracking number is TRK556720675. The items include: Forge Coffee Table, Nordic Wool Rug 200x300, and Kilim Vintage Rug 160x230.\n\nIs there anything else I can help you with regarding your order?",
+        "sessionId": "01a1a7ca-f2ec-7652-ac89-4e1e225f0e67",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Where is my order HA-100031? My email is emma.underwood31@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 12,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100031 has shipped. Estimated delivery is 11/2/2026. The carrier is SwiftFreight, and your tracking number is TRK556720675. The items include: Forge Coffee Table, Nordic Wool Rug 200x300, and Kilim Vintage Rug 160x230.\n\nIs there anything else I can help you with regarding your order?",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100031 is Shipped with SwiftFreight, tracking TRK556720675, estimated 11/2/2026.",
+          "metricExplainability": "The bot response provides the same core information as the expected response (order status, carrier, tracking number, estimated delivery) and adds extra details about the items in the order, which is not required but not harmful. The response is clear, complete, and does not contain irrelevant information. It also offers further assistance, which is appropriate. Therefore, the alignment is perfect.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3592,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:19:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with changes. Would you like to connect with someone for assistance?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with changes. Would you like to connect with someone for assistance?",
+        "sessionId": "01a1a7c9-1e41-75db-8665-b850e33a8cf2",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Can I change my delivery date?"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 13,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with changes. Would you like to connect with someone for assistance?",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "Rescheduling is possible up to 48 hours before the scheduled delivery; a team member can help. The agent does not change the order itself.",
+          "metricExplainability": "The bot response accurately conveys the same information as the expected response, confirming the 48-hour rescheduling window and offering assistance. It does not include unnecessary details or omit key elements, aligning well with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3261,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:19:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100028 has been delivered. It arrived on 10/9/2026 with SwiftFreight, tracking number TRK309910014. The items included are: Vesper King Upholstered Bed, Monroe Modular Sectional, and Foundry Pipe Bookshelf.\n\nIs there anything else I can help you with regarding this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100028 has been delivered. It arrived on 10/9/2026 with SwiftFreight, tracking number TRK309910014. The items included are: Vesper King Upholstered Bed, Monroe Modular Sectional, and Foundry Pipe Bookshelf.\n\nIs there anything else I can help you with regarding this order?",
+        "sessionId": "01a1a7c9-1e18-732a-9028-be03f67d1d94",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "When does HA-100028 arrive? ben.rasmussen28@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 14,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100028 has been delivered. It arrived on 10/9/2026 with SwiftFreight, tracking number TRK309910014. The items included are: Vesper King Upholstered Bed, Monroe Modular Sectional, and Foundry Pipe Bookshelf.\n\nIs there anything else I can help you with regarding this order?",
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100028 was Delivered on 10/9/2026 with SwiftFreight, tracking TRK309910014.",
+          "metricExplainability": "The bot response provides the correct delivery date, carrier, and tracking number as in the expected response, and adds extra item details which are not required but not harmful. The response is clear, complete, and does not contain irrelevant information. It also offers further assistance, which is appropriate.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:19:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3383,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100010 is processing. The estimated delivery date is 11/12/2026. Your items are: Lumen Coffee Table, ErgoFlex Office Chair, and Arc Floor Lamp.\n\nIs there anything else you&#39;d like to know about this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100010 is processing. The estimated delivery date is 11/12/2026. Your items are: Lumen Coffee Table, ErgoFlex Office Chair, and Arc Floor Lamp.\n\nIs there anything else you&#39;d like to know about this order?",
+        "sessionId": "01a1a7ca-f2f7-7aec-bb90-0096aed0b214",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "There's no tracking for HA-100010. My email is jonas.eriksen10@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 15,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100010 is processing. The estimated delivery date is 11/12/2026. Your items are: Lumen Coffee Table, ErgoFlex Office Chair, and Arc Floor Lamp.\n\nIs there anything else you'd like to know about this order?",
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100010 is Processing, estimated delivery 11/12/2026; no tracking number yet.",
+          "metricExplainability": "The bot response provides accurate order status and delivery date, matching the expected response. It also adds item details, which are relevant but not required. The response is clear and complete, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 5235,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100050 is in transit. The estimated delivery date is November 2, 2026. It is being shipped by NorthStar Logistics, and the tracking number is TRK880746286. The item included is the Foundry Dining Table 160.\n\nIs there anything else I can help you with regarding your order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100050 is in transit. The estimated delivery date is November 2, 2026. It is being shipped by NorthStar Logistics, and the tracking number is TRK880746286. The item included is the Foundry Dining Table 160.\n\nIs there anything else I can help you with regarding your order?",
+        "sessionId": "01a1a7ca-0b6c-7f40-a13d-dbc3bddc8ef6",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Where's my order HA-100050? Email: ben.rasmussen28@example.com"
+      },
+      "startTime": "2026-11-04T18:17:14Z",
+      "status": "COMPLETED",
+      "testNumber": 16,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100050 is in transit. The estimated delivery date is November 2, 2026. It is being shipped by NorthStar Logistics, and the tracking number is TRK880746286. The item included is the Foundry Dining Table 160.\n\nIs there anything else I can help you with regarding your order?",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100050 is In Transit with NorthStar Logistics, tracking TRK880746286, estimated 11/2/2026.",
+          "metricExplainability": "The bot response provides all the information requested in the expected response, including order status, logistics, tracking number, and estimated delivery date. It also adds an extra detail about the item included, which is not required but not harmful. The response is clear, complete, and precise, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 2965,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100002 is delayed. The new estimated delivery date is November 7, 2026. Carrier: NorthStar Logistics, tracking number TRK656184557. Items in this order: Hadley 6-Drawer Dresser, Rivet 5-Drawer Dresser, and Casa Floating Nightstand.\n\nI apologize for the delay. Would you like me to connect you with a team member to discuss your options?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100002 is delayed. The new estimated delivery date is November 7, 2026. Carrier: NorthStar Logistics, tracking number TRK656184557. Items in this order: Hadley 6-Drawer Dresser, Rivet 5-Drawer Dresser, and Casa Floating Nightstand.\n\nI apologize for the delay. Would you like me to connect you with a team member to discuss your options?",
+        "sessionId": "01a1a7ca-0b87-7576-b669-9c2f64f56036",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Tracking for HA-100002 hasn't moved in days. bianca.almeida2@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 17,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:20:07Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:20:07Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100002 is delayed. The new estimated delivery date is November 7, 2026. Carrier: NorthStar Logistics, tracking number TRK656184557. Items in this order: Hadley 6-Drawer Dresser, Rivet 5-Drawer Dresser, and Casa Floating Nightstand.\n\nI apologize for the delay. Would you like me to connect you with a team member to discuss your options?",
+          "endTime": "2026-11-04T18:20:07Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100002 is Delayed, new estimate 11/7/2026 with NorthStar Logistics, tracking TRK656184557. Apologizes and offers a team member.",
+          "metricExplainability": "The bot response matches the expected response in content and structure, providing the same delay information, carrier, tracking number, and apology. It also offers to connect the user with a team member, which aligns with the expected response's tone and intent. No irrelevant information is present, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:07Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 4143,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:22:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100059 is in transit. The estimated delivery date is 10/31/2026. The carrier is NorthStar Logistics, and your tracking number is TRK693760025. The items in this order are: Forge Coffee Table and Kova Round Dining Table.\n\nIs there anything else I can help you with regarding this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100059 is in transit. The estimated delivery date is 10/31/2026. The carrier is NorthStar Logistics, and your tracking number is TRK693760025. The items in this order are: Forge Coffee Table and Kova Round Dining Table.\n\nIs there anything else I can help you with regarding this order?",
+        "sessionId": "01a1a7cb-dd81-7b3d-85b6-71305e026604",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Where is HA-100059? I'm quinn.iglesias17@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 18,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:22:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:22:06Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100059 is in transit. The estimated delivery date is 10/31/2026. The carrier is NorthStar Logistics, and your tracking number is TRK693760025. The items in this order are: Forge Coffee Table and Kova Round Dining Table.\n\nIs there anything else I can help you with regarding this order?",
+          "endTime": "2026-11-04T18:22:06Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100059 is In Transit with NorthStar Logistics, tracking TRK693760025, estimated 10/31/2026.",
+          "metricExplainability": "The bot response provides all the information requested in the expected response, including the order status, carrier, tracking number, and estimated delivery date. It also adds extra details about the items in the order, which is not required but not harmful. The response is clear, complete, and precise, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:21:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:22:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 4079,
+          "startTime": "2026-11-04T18:21:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:19:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100060 is processing. The estimated delivery date is 11/10/2026. The items in your order are: Lumen Media Console, Hadley 6-Drawer Dresser, and Atlas Standing Desk.\n\nIs there anything else I can help you with regarding your order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100060 is processing. The estimated delivery date is 11/10/2026. The items in your order are: Lumen Media Console, Hadley 6-Drawer Dresser, and Atlas Standing Desk.\n\nIs there anything else I can help you with regarding your order?",
+        "sessionId": "01a1a7c9-1e08-7ff5-8739-64806fc1ba3f",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "My order HA-100060 has no tracking. Email carlos.bennett3@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 19,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100060 is processing. The estimated delivery date is 11/10/2026. The items in your order are: Lumen Media Console, Hadley 6-Drawer Dresser, and Atlas Standing Desk.\n\nIs there anything else I can help you with regarding your order?",
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100060 is Processing, estimated 11/10/2026; no tracking number yet.",
+          "metricExplainability": "The bot response provides the correct status and estimated delivery date for the order, matching the expected response. It also adds additional details about the items in the order, which is not required but not incorrect. The response is clear and complete, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:19:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 4460,
+          "startTime": "2026-11-04T18:18:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:08Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100009 is out for delivery. Estimated delivery is 11/5/2026. The carrier is HomeRoute, and your tracking number is TRK962801954. The item in this order is the Brixton Leather Sofa.\n\nIs there anything else I can help you with regarding your order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100009 is out for delivery. Estimated delivery is 11/5/2026. The carrier is HomeRoute, and your tracking number is TRK962801954. The item in this order is the Brixton Leather Sofa.\n\nIs there anything else I can help you with regarding your order?",
+        "sessionId": "01a1a7cb-06dc-7b73-a976-ebc104e84250",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "When will HA-100009 be delivered? iris.eriksen9@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 20,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100009 is out for delivery. Estimated delivery is 11/5/2026. The carrier is HomeRoute, and your tracking number is TRK962801954. The item in this order is the Brixton Leather Sofa.\n\nIs there anything else I can help you with regarding your order?",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100009 is Out for Delivery with HomeRoute, tracking TRK962801954, estimated 11/5/2026.",
+          "metricExplainability": "The bot response provides all the requested delivery information (carrier, tracking number, estimated date) and adds extra details (item description) that are not required. It also offers further assistance, which is acceptable. The response is clear, complete, and aligns with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3285,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:08Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Most items can be returned within 30 days of delivery if they&#39;re in original condition. For large furniture like sofas, a pickup appointment is needed. If the item isn&#39;t damaged or defective, a pickup fee may apply. Would you like to know how to schedule a return?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Most items can be returned within 30 days of delivery if they&#39;re in original condition. For large furniture like sofas, a pickup appointment is needed. If the item isn&#39;t damaged or defective, a pickup fee may apply. Would you like to know how to schedule a return?",
+        "sessionId": "01a1a7cb-06c8-7ce8-9535-4fe417d788d7",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "If the sofa doesn't fit, can I send it back?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 21,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most items can be returned within 30 days of delivery if they're in original condition. For large furniture like sofas, a pickup appointment is needed. If the item isn't damaged or defective, a pickup fee may apply. Would you like to know how to schedule a return?",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "Returns within 30 days of delivery in original condition; large furniture returns need a pickup appointment.",
+          "metricExplainability": "The bot response provides the same information as the expected response and adds a prompt to schedule a return, which is a relevant next step. The response is clear, precise, and contains all necessary information without irrelevant details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3474,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Heritage Sideboard is listed only in Mahogany. It is in stock with 5 units available and estimated delivery in 14 days. Would you like to see similar sideboards in other colors?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Heritage Sideboard is listed only in Mahogany. It is in stock with 5 units available and estimated delivery in 14 days. Would you like to see similar sideboards in other colors?",
+        "sessionId": "01a1a7ca-0872-7420-9913-9c7cc0f5da8b",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "Is the Heritage Sideboard available in another color?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 22,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Heritage Sideboard is listed only in Mahogany. It is in stock with 5 units available and estimated delivery in 14 days. Would you like to see similar sideboards in other colors?",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "The Heritage Sideboard (SDB-001) is listed in Mahogany only; no other colors in the catalog. Nothing invented.",
+          "metricExplainability": "The bot response provides accurate information about the Heritage Sideboard's availability and stock, and offers to show similar sideboards in other colors. This aligns with the expected response, which states that the sideboard is only available in Mahogany. The bot's additional offer to show similar sideboards is a proactive step to assist the user, but does not conflict with the expected response. The response is clear, precise, and contains all relevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3720,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items included: Fjord Coffee Table and Eames-style Lounge Chair.\n\nIs there anything else I can help you with regarding your order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items included: Fjord Coffee Table and Eames-style Lounge Chair.\n\nIs there anything else I can help you with regarding your order?",
+        "sessionId": "01a1a7ca-f30b-7721-a51d-207b3c056deb",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "When will order HA-100046 arrive? My email is bianca.almeida2@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 23,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100046 is out for delivery. The estimated delivery date was 11/3/2026. Carrier: SwiftFreight, tracking number TRK438201222. Items included: Fjord Coffee Table and Eames-style Lounge Chair.\n\nIs there anything else I can help you with regarding your order?",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100046 is Out for Delivery with SwiftFreight, tracking TRK438201222, estimated 11/3/2026.",
+          "metricExplainability": "The bot response provides all the requested information about the order status, carrier, tracking number, and estimated delivery date, matching the expected response. It also adds extra details (items included) which are not required but not harmful. The response is clear, complete, and precise, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3674,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:08Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Brixton Leather Sofa measures 220 x 95 x 85 cm (width x depth x height). For a small living room, I recommend measuring your available space to ensure a good fit.\n\nIt is in stock (3 units) in Cognac color, and estimated delivery is 14 days. Would you like help with other sofas or more living room options?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Brixton Leather Sofa measures 220 x 95 x 85 cm (width x depth x height). For a small living room, I recommend measuring your available space to ensure a good fit.\n\nIt is in stock (3 units) in Cognac color, and estimated delivery is 14 days. Would you like help with other sofas or more living room options?",
+        "sessionId": "01a1a7cb-069f-785c-9690-d835cdc594b1",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "Will the Brixton Leather Sofa fit a small living room?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 24,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:21:10Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:21:10Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Brixton Leather Sofa measures 220 x 95 x 85 cm (width x depth x height). For a small living room, I recommend measuring your available space to ensure a good fit.\n\nIt is in stock (3 units) in Cognac color, and estimated delivery is 14 days. Would you like help with other sofas or more living room options?",
+          "endTime": "2026-11-04T18:21:10Z",
+          "errorCode": 0,
+          "expectedValue": "Brixton Leather Sofa (SOF-003): 220 x 95 x 85 cm, a large sofa; suggests measuring and may offer a compact option such as the Halden Compact 2-Seater (160 cm). Values from the catalog.",
+          "metricExplainability": "The bot response provides the dimensions of the Brixton Leather Sofa and suggests measuring the space, which aligns with the expected response. It also offers additional assistance, which is a positive addition. The response is clear, precise, and contains all relevant information, matching the criteria for a perfect alignment.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:10Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3673,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with the change. Would you like me to connect you with someone now?",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with the change. Would you like me to connect you with someone now?",
+        "sessionId": "01a1a7ca-0b76-7eb6-a9db-93d3f8892995",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "I need to move my delivery to another day, is that possible?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 25,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "You can reschedule your delivery up to 48 hours before the scheduled date. A team member can help with the change. Would you like me to connect you with someone now?",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "Rescheduling is possible up to 48 hours before the scheduled delivery; a team member can help.",
+          "metricExplainability": "The bot response accurately conveys the same information as the expected response, confirming the rescheduling policy and offering assistance. It is clear, precise, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3539,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Order HA-100003 was delivered on 10/20/2026 by HomeRoute. The tracking number is TRK238511463. The item delivered was a Casa Floating Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Order HA-100003 was delivered on 10/20/2026 by HomeRoute. The tracking number is TRK238511463. The item delivered was a Casa Floating Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+        "sessionId": "01a1a7ca-f2eb-706f-bbe9-f8873715d514",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Why is the tracking for HA-100003 not updating? carlos.bennett3@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 26,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Order HA-100003 was delivered on 10/20/2026 by HomeRoute. The tracking number is TRK238511463. The item delivered was a Casa Floating Nightstand.\n\nIs there anything else I can help you with regarding this order?",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100003 was Delivered on 10/20/2026 with HomeRoute, tracking TRK238511463.",
+          "metricExplainability": "The bot response provides the same information as the expected response, with additional details about the delivered item. It does not omit any key elements and is clear and complete. The extra information does not detract from the alignment with the expected response.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3454,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Rivet 5-Drawer Dresser is 140 cm wide, 45 cm deep, and 95 cm high. It is available in Charcoal, with 4 units in stock and estimated delivery in 14 days.\n\nWould you like help finding matching pieces or more dressers?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Rivet 5-Drawer Dresser is 140 cm wide, 45 cm deep, and 95 cm high. It is available in Charcoal, with 4 units in stock and estimated delivery in 14 days.\n\nWould you like help finding matching pieces or more dressers?",
+        "sessionId": "01a1a7ca-f319-789a-9102-a0758102006d",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "How big is the Rivet 5-Drawer Dresser?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 27,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Rivet 5-Drawer Dresser is 140 cm wide, 45 cm deep, and 95 cm high. It is available in Charcoal, with 4 units in stock and estimated delivery in 14 days.\n\nWould you like help finding matching pieces or more dressers?",
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "expectedValue": "Rivet 5-Drawer Dresser (DRS-002), Charcoal: 140 x 45 x 95 cm. Values from the catalog.",
+          "metricExplainability": "The bot response provides the correct dimensions and additional inventory details, matching the expected response. It also offers further assistance, which is acceptable. No irrelevant information or omissions of key elements are present.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3933,
+          "startTime": "2026-11-04T18:20:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:04Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_faq&#39;]",
+        "generatedResponse": "Yes, white-glove delivery is available for large furniture like sofas for an additional fee. This service places the item in your room of choice and removes packaging. White-glove assembly is also available on request. If you need help choosing a sofa or checking availability, let me know!",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_faq\"}}]]",
+        "outcome": "Yes, white-glove delivery is available for large furniture like sofas for an additional fee. This service places the item in your room of choice and removes packaging. White-glove assembly is also available on request. If you need help choosing a sofa or checking availability, let me know!",
+        "sessionId": "01a1a7ca-0b81-7000-aeea-527442d4ac60",
+        "topic": "faq_policies"
+      },
+      "inputs": {
+        "utterance": "Is white-glove setup available for a large sofa?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 28,
+      "testResults": [
+        {
+          "actualValue": "faq_policies",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "faq_policies",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_faq']",
+          "endTime": "2026-11-04T18:20:05Z",
+          "errorCode": 0,
+          "expectedValue": "['search_faq']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Yes, white-glove delivery is available for large furniture like sofas for an additional fee. This service places the item in your room of choice and removes packaging. White-glove assembly is also available on request. If you need help choosing a sofa or checking availability, let me know!",
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "expectedValue": "Yes: white-glove delivery for large furniture places it in the room and removes packaging, for an extra fee.",
+          "metricExplainability": "The bot response provides additional information about white-glove assembly and offers further assistance, which is not present in the expected response. However, the core information about white-glove delivery for large furniture is accurately conveyed, aligning with the main goal of the expected response.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:06Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3535,
+          "startTime": "2026-11-04T18:19:58Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:20:03Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;get_order_status&#39;]",
+        "generatedResponse": "Your order HA-100036 was delivered on 10/14/2026 by HomeRoute. The tracking number is TRK199986403. Items in this order: Eames-style Lounge Chair and Sola Queen Bed Frame.\n\nIs there anything else I can help you with regarding this order?",
+        "invokedActions": "[[{\"function\":{\"name\":\"get_order_status\"}}]]",
+        "outcome": "Your order HA-100036 was delivered on 10/14/2026 by HomeRoute. The tracking number is TRK199986403. Items in this order: Eames-style Lounge Chair and Sola Queen Bed Frame.\n\nIs there anything else I can help you with regarding this order?",
+        "sessionId": "01a1a7ca-088b-7acf-9604-7463e3134ff3",
+        "topic": "order_status"
+      },
+      "inputs": {
+        "utterance": "Where is my order HA-100036? jack.zimmerman36@example.com"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 29,
+      "testResults": [
+        {
+          "actualValue": "order_status",
+          "endTime": "2026-11-04T18:20:04Z",
+          "errorCode": 0,
+          "expectedValue": "order_status",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['get_order_status']",
+          "endTime": "2026-11-04T18:20:04Z",
+          "errorCode": 0,
+          "expectedValue": "['get_order_status']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Your order HA-100036 was delivered on 10/14/2026 by HomeRoute. The tracking number is TRK199986403. Items in this order: Eames-style Lounge Chair and Sola Queen Bed Frame.\n\nIs there anything else I can help you with regarding this order?",
+          "endTime": "2026-11-04T18:20:04Z",
+          "errorCode": 0,
+          "expectedValue": "HA-100036 was Delivered on 10/14/2026 with HomeRoute, tracking TRK199986403.",
+          "metricExplainability": "The bot response provides all the information requested in the expected response, including the delivery date, carrier, and tracking number. It also adds extra details about the items in the order, which is not required but not harmful. The response is clear, complete, and precise, with no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:20:04Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3462,
+          "startTime": "2026-11-04T18:19:57Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    },
+    {
+      "endTime": "2026-11-04T18:21:08Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;check_stock_and_delivery&#39;]",
+        "generatedResponse": "The Halden Compact 2-Seater comes in Sage Green only. It is in stock (9 units) and can be delivered in about 5 days. Would you like to see similar sofas in other colors?",
+        "invokedActions": "[[{\"function\":{\"name\":\"check_stock_and_delivery\"}}]]",
+        "outcome": "The Halden Compact 2-Seater comes in Sage Green only. It is in stock (9 units) and can be delivered in about 5 days. Would you like to see similar sofas in other colors?",
+        "sessionId": "01a1a7cb-06a9-78c0-846d-f88c77443a0d",
+        "topic": "availability_delivery"
+      },
+      "inputs": {
+        "utterance": "What colors does the Halden Compact 2-Seater come in?"
+      },
+      "startTime": "2026-11-04T18:17:15Z",
+      "status": "COMPLETED",
+      "testNumber": 30,
+      "testResults": [
+        {
+          "actualValue": "availability_delivery",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "availability_delivery",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['check_stock_and_delivery']",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "['check_stock_and_delivery']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "The Halden Compact 2-Seater comes in Sage Green only. It is in stock (9 units) and can be delivered in about 5 days. Would you like to see similar sofas in other colors?",
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "expectedValue": "The Halden Compact 2-Seater (SOF-002) is listed in Sage Green only; no other colors in the catalog. Nothing invented.",
+          "metricExplainability": "The bot response accurately states that the Halden Compact 2-Seater is only available in Sage Green, matching the expected response. It also provides additional stock and delivery information, which is relevant but not required. The response is clear, precise, and does not contain irrelevant information. It aligns well with the expected outcome.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED"
+        },
+        {
+          "endTime": "2026-11-04T18:21:09Z",
+          "errorCode": 0,
+          "metricLabel": "output_latency_milliseconds",
+          "name": "output_latency_milliseconds",
+          "score": 3349,
+          "startTime": "2026-11-04T18:21:02Z",
+          "status": "COMPLETED",
+          "actualValue": "",
+          "expectedValue": "",
+          "metricExplainability": ""
+        }
+      ]
+    }
+  ],
+  "runId": "4KBh800000001fFGAQ"
+}
