@@ -77,6 +77,19 @@
         <columnSize>Medium</columnSize>
         <components>
             <componentType>Table</componentType>
+            <dashboardTableColumn>
+                <column>CASE_NUMBER</column>
+            </dashboardTableColumn>
+            <dashboardTableColumn>
+                <column>SUBJECT</column>
+            </dashboardTableColumn>
+            <dashboardTableColumn>
+                <column>STATUS</column>
+            </dashboardTableColumn>
+            <dashboardTableColumn>
+                <column>CREATED_DATE</column>
+                <sortBy>RowValueDescending</sortBy>
+            </dashboardTableColumn>
             <displayUnits>Auto</displayUnits>
             <footer>Sorted by date, newest first</footer>
             <header>Latest Handoffs</header>

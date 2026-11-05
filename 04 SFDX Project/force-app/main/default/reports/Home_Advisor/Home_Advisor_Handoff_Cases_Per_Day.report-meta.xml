@@ -25,7 +25,7 @@
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
         <field>CREATED_DATE</field>
-        <sortOrder>Desc</sortOrder>
+        <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Home Advisor - Handoff cases per day</name>
     <reportType>CaseList</reportType>
