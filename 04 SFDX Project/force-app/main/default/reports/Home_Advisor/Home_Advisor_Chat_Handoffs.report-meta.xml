@@ -12,7 +12,7 @@
     <columns>
         <field>CREATED_DATE</field>
     </columns>
-    <description>All Cases created by the Home Advisor agent chat handoff (Subject = "Home Advisor chat handoff", Origin = Web).</description>
+    <description>All Cases created by the Home Advisor agent chat handoff (Subject = &quot;Home Advisor chat handoff&quot;, Origin = Web).</description>
     <filter>
         <criteriaItems>
             <column>SUBJECT</column>
@@ -32,7 +32,16 @@
     </filter>
     <format>Tabular</format>
     <name>Home Advisor - Chat handoffs</name>
+    <params>
+        <name>units</name>
+        <value>m</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
     <reportType>CaseList</reportType>
+    <rowLimit>10</rowLimit>
     <scope>organization</scope>
     <showDetails>true</showDetails>
     <showGrandTotal>true</showGrandTotal>
