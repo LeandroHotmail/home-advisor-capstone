@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>MessagingSession</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>Messaging Sessions for Home Advisor observability reporting.</description>
+    <label>Home Advisor Messaging Sessions</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>StartTime</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>EndTime</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>AgentType</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>MessagingSession</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Case</field>
+            <table>MessagingSession</table>
+        </columns>
+        <masterLabel>Messaging Session Fields</masterLabel>
+    </sections>
+</ReportType>

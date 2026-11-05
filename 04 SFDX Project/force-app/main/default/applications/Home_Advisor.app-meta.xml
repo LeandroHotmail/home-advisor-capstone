@@ -6,8 +6,10 @@
     </brand>
     <description>Home Advisor Capstone (Team 1): the records the Home Advisor agent reads. Accounts and Contacts (shoppers), Products (catalog), Demo Orders (order status), Policy FAQs (policies) and Cases (deflection baseline).</description>
     <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
     <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Home Advisor</label>
     <navType>Standard</navType>
     <tabs>standard-home</tabs>
@@ -18,5 +20,6 @@
     <tabs>standard-Account</tabs>
     <tabs>standard-Case</tabs>
     <tabs>standard-report</tabs>
+    <tabs>standard-dashboard</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

@@ -22,6 +22,7 @@
     </profileActionOverrides>
     <tabs>standard-MessagingSession</tabs>
     <tabs>standard-Case</tabs>
+    <tabs>standard-dashboard</tabs>
     <tabs>Demo_Order__c</tabs>
     <tabs>standard-Product2</tabs>
     <tabs>Policy_FAQ__c</tabs>
@@ -50,6 +51,9 @@
         </mappings>
         <mappings>
             <tab>standard-Product2</tab>
+        </mappings>
+        <mappings>
+            <tab>standard-dashboard</tab>
         </mappings>
     </workspaceConfig>
 </CustomApplication>
